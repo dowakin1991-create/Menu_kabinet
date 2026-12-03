@@ -86,8 +86,8 @@ export function createHandler(deps={authenticate,access,document,buildPushPayloa
         });
         if(!await deps.document(env,`schedules/${data.month}`))throw new ApiError('failed-precondition','Спочатку збережіть графік.');
         const now=Date.now();
-        const rate=await db.prepare("INSERT INTO rate(id,at) VALUES('team',?) ON CONFLICT(id) DO UPDATE SET at=excluded.at WHERE rate.at < ? RETURNING at").bind(now,now-60000).first();
-        if(!rate)throw new ApiError('resource-exhausted','Зачекайте хвилину перед наступною розсилкою.',429);
+        const rate=await db.prepare("INSERT INTO rate(id,at) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET at=excluded.at WHERE rate.at < ? RETURNING at").bind(`team-${uid}`,now,now-5000).first();
+        if(!rate)throw new ApiError('resource-exhausted','Зачекайте кілька секунд перед наступною розсилкою.',429);
         const count=await db.prepare('SELECT COUNT(*) AS n FROM devices').first();
         if(count.n>500)throw new ApiError('resource-exhausted','Перевищено ліміт пристроїв команди.',429);
         const jobId=crypto.randomUUID();
