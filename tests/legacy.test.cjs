@@ -71,9 +71,13 @@ test('compact event badges fit schedule cells and new-schedule dropdown is remov
  assert.equal((ui.match(/'ГЕН\.'/g)||[]).length,2);
  assert.equal((ui.match(/'БЕНК\.'/g)||[]).length,2);
  assert.match(ui,/window\.notifyTeam =/);
+ assert.match(ui,/async function notifyTeamEvent/);
+ assert.match(ui,/await notifyTeamEvent\(month,'banquet'/);
+ assert.match(ui,/await notifyTeamEvent\(month,'cleaning'/);
+ assert.match(ui,/cancel-cleaning/);
  for(const html of [admin,viewer]){
    assert.match(html,/event-labels\.css\?v=20261110\.1/);
-            assert.match(html,/js\\/legacy-ui\\.js\\?v=20261203\\.5/);
+            assert.match(html,/js\/legacy-ui\.js\?v=20261203\.5/);
  }
  assert.match(css,/max-width:calc\(100% - 2px\)/);
  assert.match(css,/white-space:nowrap/);
