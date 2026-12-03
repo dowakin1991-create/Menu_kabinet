@@ -369,7 +369,10 @@ function renderDaySettings() {
     button(highlighting?'🟩 Зняти виділення стовпця':'🟩 Виділити стовпець','green',()=>window.toggleColFromSettings());
     if(active){
       const msg=document.createElement('p');msg.className='day-action-note';msg.textContent=type==='cleaning'?'🧹 Заплановано генеральне прибирання':'🎉 Заплановано бенкет';actions.append(msg);
-      if(type==='banquet')button('📸 Додати фото чеку','gold',()=>file.click());
+      if(type==='banquet'){
+         button('📸 Додати фото чеку','gold',()=>file.click());
+         button('📤 Поширити бенкет','neutral',()=>window.shareBanquet());
+       }
       button('🗑 Скасувати '+(type==='cleaning'?'генеральне прибирання':'бенкет'),'danger',()=>window.deleteBanquet());
       if(type==='cleaning')button('🎉 Додати бенкет','gold',()=>{if(confirm('Замінити прибирання на бенкет?'))window.showBanquetChoices();});
       else button('🧹 Додати генеральне прибирання','pink',()=>{if(confirm('Замінити бенкет на прибирання? Фото чеків цього бенкету буде від’єднано.'))window.markCleaning();});
@@ -460,8 +463,10 @@ window.handleBanquetUpload = action(async event => {
 });
 const noticeTitles={'schedule-added':'Графік додано',schedule:'Графік змінено',banquet:'Додано Бенкет',cleaning:'Додано генеральне прибирання','cancel-banquet':'Бенкет скасовано','cancel-cleaning':'Генеральне прибирання скасовано'};
 function noticeText(n) {
- const date=n.kind==='schedule-added'?`${monthNames[currentDate.getMonth()].toLowerCase()} ${String(n.day).padStart(2,'0')}-${String(n.endDay).padStart(2,'0')}`:`${String(n.day).padStart(2,'0')}.${String(currentDate.getMonth()+1).padStart(2,'0')}`;
- return `${noticeTitles[n.kind]} ${n.kind==='schedule-added'?'на ':''}${date}.`;
+  const month=String(currentDate.getMonth()+1).padStart(2,'0');
+  if(n.kind==='schedule' && n.endDay && n.endDay>n.day) return 'Графік змінено з '+String(n.day).padStart(2,'0')+'.'+month+' по '+String(n.endDay).padStart(2,'0')+'.'+month+'.';
+  const date=n.kind==='schedule-added'?monthNames[currentDate.getMonth()].toLowerCase()+' '+String(n.day).padStart(2,'0')+'-'+String(n.endDay).padStart(2,'0'):String(n.day).padStart(2,'0')+'.'+month;
+  return noticeTitles[n.kind]+' '+(n.kind==='schedule-added'?'на ':'')+date+'.';
 }
 function openNoticeEditor(notices,month,fromJournal=false) {
  const modal=$('notice-editor-modal'),list=$('notice-editor-list'),send=$('notice-editor-send');
@@ -476,6 +481,10 @@ function openNoticeEditor(notices,month,fromJournal=false) {
      const remove=document.createElement('button');remove.type='button';remove.textContent='✕';remove.setAttribute('aria-label','Прибрати: '+noticeText(item));
      remove.addEventListener('click',()=>{const i=selected.indexOf(item);if(i!==-1)selected.splice(i,1);redraw();});
      row.append(label,remove);list.append(row);
+   }
+   if(selected.length>3){
+     const more=document.createElement('button');more.type='button';more.className='text-button';more.textContent=showAll?'Згорнути список':'Показати всі дії ('+selected.length+')';
+     more.addEventListener('click',()=>{showAll=!showAll;redraw();});list.append(more);
    }
    send.disabled=!selected.length;
    $('notice-editor-count').textContent=selected.length?`Пунктів: ${selected.length}. Одне push-повідомлення.`:'Немає вибраних змін.';
@@ -501,9 +510,14 @@ window.notifyNewSchedule = action(async half => {
 window.notifyTeam = action(async () => {
   if (!allowed || !isAdmin(currentUser())) return;
   const journal=changeJournal(getDocId()),notices=[];
-  for(const day of journal.shifts)notices.push({kind:'schedule',day:Number(day)});
+  const shiftDays=[...journal.shifts].map(Number).filter(Number.isInteger).sort((a,b)=>a-b);
+  for(let i=0;i<shiftDays.length;){
+    const start=shiftDays[i];let end=start;
+    while(i+1<shiftDays.length && shiftDays[i+1]===end+1){i++;end=shiftDays[i];}
+    notices.push({kind:'schedule',day:start,...(end>start?{endDay:end}:{})});i++;
+  }
   for(const [day,oldType] of journal.banquets){const event=banquets[day];notices.push({kind:event?.active?(event.type==='cleaning'?'cleaning':'banquet'):(oldType==='cleaning'?'cancel-cleaning':'cancel-banquet'),day:Number(day)});}
-  const unique=[...new Map(notices.map(item=>[`${item.kind}:${item.day}`,item])).values()].sort((a,b)=>a.day-b.day);
+  const unique=[...new Map(notices.map(item=>[`${item.kind}:${item.day}`,item])).values()].sort((a,b)=>b.day-a.day);
   if(!unique.length)return toast('Немає нових змін для сповіщення.','error');
   openNoticeEditor(unique,getDocId(),true);
 });
