@@ -15,7 +15,7 @@ self.addEventListener('push', event => {
       return self.registration.showNotification(title,{body,icon:new URL('IMG_9802.png',self.registration.scope).href,tag:'kabinet-account-'+data.accountEvent+'-'+Date.now(),data:{target}});
     }
     const month=typeof data?.month==='string'&&/^20\d\d-(0[1-9]|1[0-2])$/.test(data.month)?data.month:null;
-    const kinds={'schedule-added':'Графік додано',schedule:'Графік змінено',banquet:'Додано Бенкет',cleaning:'Додано генеральне прибирання','cancel-banquet':'Бенкет скасовано','cancel-cleaning':'Генеральне прибирання скасовано'};
+    const kinds={'schedule-added':'Графік додано',schedule:'Графік змінено',banquet:'🎉 Заплановано бенкет',cleaning:'Додано генеральне прибирання','cancel-banquet':'Бенкет скасовано','cancel-cleaning':'Генеральне прибирання скасовано'};
     const notices=Array.isArray(data?.notices)?data.notices.filter(n=>month&&n&&Object.hasOwn(kinds,n.kind)&&Number.isInteger(n.day)&&n.day>0&&n.day<=new Date(Number(month.slice(0,4)),Number(month.slice(5,7)),0).getDate()&&(!n.endDay||(['schedule','schedule-added'].includes(n.kind)&&Number.isInteger(n.endDay)&&n.endDay>=n.day&&n.endDay<=new Date(Number(month.slice(0,4)),Number(month.slice(5,7)),0).getDate()))).slice(0,31):[];
     if(!notices.length) return self.registration.showNotification('KABINET',{body:'Графік оновлено. Відкрийте кабінет, щоб переглянути зміни.',icon:new URL('IMG_9802.png',self.registration.scope).href,tag:'kabinet-schedule',renotify:true});
     const monthNames=['січень','лютий','березень','квітень','травень','червень','липень','серпень','вересень','жовтень','листопад','грудень'];
@@ -23,7 +23,7 @@ self.addEventListener('push', event => {
       const dateText=kind==='schedule-added'&&endDay
         ? `${monthNames[Number(month.slice(5,7))-1]} ${String(day).padStart(2,'0')}-${String(endDay).padStart(2,'0')}`
         : `${String(day).padStart(2,'0')}.${month.slice(5,7)}`;
-      return `${kinds[kind]} ${kind==='schedule-added'?'на ':''}${dateText}.`;
+      return `${kinds[kind]} ${kind==='schedule-added'?'на ':kind==='banquet'?'на ':''}${dateText}.`;
     });
     const target=new URL('index.html',self.registration.scope);
     target.searchParams.set('month',month);
