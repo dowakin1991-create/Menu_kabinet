@@ -371,7 +371,7 @@ function renderDaySettings() {
       const msg=document.createElement('p');msg.className='day-action-note';msg.textContent=type==='cleaning'?'🧹 Заплановано генеральне прибирання':'🎉 Заплановано бенкет';actions.append(msg);
       if(type==='banquet'){
          button('📸 Додати фото чеку','gold',()=>file.click());
-         button('📤 Поширити бенкет','neutral',()=>window.shareBanquet());
+         button('🔔 Сповістити команду про бенкет','neutral',()=>window.shareBanquet());
        }
       button('🗑 Скасувати '+(type==='cleaning'?'генеральне прибирання':'бенкет'),'danger',()=>window.deleteBanquet());
       if(type==='cleaning')button('🎉 Додати бенкет','gold',()=>{if(confirm('Замінити прибирання на бенкет?'))window.showBanquetChoices();});
