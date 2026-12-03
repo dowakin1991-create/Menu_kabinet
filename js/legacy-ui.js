@@ -371,7 +371,7 @@ function renderDaySettings() {
       const msg=document.createElement('p');msg.className='day-action-note';msg.textContent=type==='cleaning'?'🧹 Заплановано генеральне прибирання':'🎉 Заплановано бенкет';actions.append(msg);
       if(type==='banquet'){
          button('📸 Додати фото чеку','gold',()=>file.click());
-         button('🔔 Сповістити команду про бенкет','neutral',()=>window.shareBanquet());
+         button('🔔 Надіслати сповіщення повторно','neutral',()=>window.shareBanquet());
        }
       button('🗑 Скасувати '+(type==='cleaning'?'генеральне прибирання':'бенкет'),'danger',()=>window.deleteBanquet());
       if(type==='cleaning')button('🎉 Додати бенкет','gold',()=>{if(confirm('Замінити прибирання на бенкет?'))window.showBanquetChoices();});
@@ -421,20 +421,31 @@ window.shareBanquet = action(async () => {
   } catch(error) { toast(error.message||'Не вдалося сповістити команду.','error'); }
 });
 
+async function notifyTeamEvent(month,kind,day) {
+  try {
+    const summary=await notifySchedule(month,[{kind,day}]);
+    toast(summary);
+  } catch(error) {
+    toast('Подію збережено, але push не надіслано: '+(error.message||'помилка сервісу сповіщень.'),'error');
+  }
+}
 window.markBanquetNoPhoto = action(async () => {
   const month=getDocId(),day=currentSettingsDay;if(!admin || !day)return;
   await updateSchedule(month,draft=>{draft.banquets[day]={...(draft.banquets[day]||{}),active:true,type:'banquet'};});
   recordChange(month,'banquets',day,'banquet');daySettingsStage='main';
+  await notifyTeamEvent(month,'banquet',Number(day));
 });
 window.markCleaning = action(async () => {
   const month=getDocId(),day=currentSettingsDay;if(!admin||!day)return;
   await updateSchedule(month,draft=>{draft.banquets[day]={active:true,type:'cleaning',note:'',links:[],receiptIds:[],time:'',guests:null};});
   daySettingsStage='main';recordChange(month,'banquets',day,'cleaning');toast('Генеральне прибирання додано.');
+  await notifyTeamEvent(month,'cleaning',Number(day));
 });
 window.deleteBanquet = action(async () => {
   const month=getDocId(),day=currentSettingsDay;
   if (!admin || !day || !confirm(`Скасувати ${banquets[day]?.type==='cleaning'?'генеральне прибирання':'бенкет'} повністю?`)) return;
   const oldType=banquets[day]?.type==='cleaning'?'cleaning':'banquet';await removeBanquet(month,day);recordChange(month,'banquets',day,oldType);
+  await notifyTeamEvent(month,oldType==='cleaning'?'cancel-cleaning':'cancel-banquet',Number(day));
 });
 window.handleBanquetUpload = action(async event => {
   const files=[...event.target.files],month=getDocId(),day=currentSettingsDay;
@@ -445,7 +456,10 @@ window.handleBanquetUpload = action(async event => {
     // Compress before creating a banquet: an invalid first file must not create an empty event.
     for (const file of files) {
       const image=await compressReceipt(file);
-      if (!saved && (!banquets[day]?.active || banquets[day]?.type==='cleaning')) await updateSchedule(month,draft=>{draft.banquets[day]={...(draft.banquets[day]?.type==='cleaning'?{}:draft.banquets[day]||{}),active:true,type:'banquet'};});
+      if (!saved && (!banquets[day]?.active || banquets[day]?.type==='cleaning')) {
+        await updateSchedule(month,draft=>{draft.banquets[day]={...(draft.banquets[day]?.type==='cleaning'?{}:draft.banquets[day]||{}),active:true,type:'banquet'};});
+        await notifyTeamEvent(month,'banquet',Number(day));
+      }
       await addReceipt(month,day,image);saved++;recordChange(month,'banquets',day);
     }
     daySettingsStage='main';toast(`Збережено фото: ${saved}.`);
