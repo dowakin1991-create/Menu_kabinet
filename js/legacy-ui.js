@@ -412,23 +412,14 @@ function renderPhotos(container,month,day,banquet,editable) {
   }
 }
 
-window.shareBanquet = async () => {
-  const day=currentSettingsDay, month=getDocId(), banquet=banquets[day];
-  if(!day || !banquet?.active || banquet.type==='cleaning') return;
-  const date=new Date(Number(month.slice(0,4)),Number(month.slice(5,7))-1,Number(day));
-  const dateLabel=new Intl.DateTimeFormat('uk-UA',{day:'2-digit',month:'long',year:'numeric'}).format(date);
-  const count=(banquet.receiptIds||[]).length+(banquet.links||[]).length;
-  const url=new URL('index.html',location.href);
-  url.searchParams.set('month',month);url.searchParams.set('day',String(day));
-  const text=`🎉 Заплановано бенкет\n📅 ${dateLabel}\n📎 Чеків/посилань: ${count}\n\nПереглянути в KABINET:`;
+window.shareBanquet = action(async () => {
+  const day=Number(currentSettingsDay),month=getDocId(),banquet=banquets[day];
+  if(!allowed || !isAdmin(currentUser()) || !day || !banquet?.active || banquet.type==='cleaning')return;
   try {
-    if(typeof navigator.share==='function') await navigator.share({title:'Бенкет · KABINET',text,url:url.href});
-    else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text+'\n'+url.href);toast('Інформацію про бенкет скопійовано.');}
-    else {prompt('Скопіюйте інформацію про бенкет:',text+'\n'+url.href);}
-  } catch(error) {
-    if(error?.name!=='AbortError') toast('Не вдалося поширити бенкет.','error');
-  }
-};
+    const summary=await notifySchedule(month,[{kind:'banquet',day}]);
+    toast(summary);
+  } catch(error) { toast(error.message||'Не вдалося сповістити команду.','error'); }
+});
 
 window.markBanquetNoPhoto = action(async () => {
   const month=getDocId(),day=currentSettingsDay;if(!admin || !day)return;
