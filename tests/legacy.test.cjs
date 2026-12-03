@@ -73,7 +73,7 @@ test('compact event badges fit schedule cells and new-schedule dropdown is remov
  assert.match(ui,/window\.notifyTeam =/);
  for(const html of [admin,viewer]){
    assert.match(html,/event-labels\.css\?v=20261110\.1/);
-            assert.match(html,/js\/legacy-ui\.js\?v=20261203\.2/);
+            assert.match(html,/js\\/legacy-ui\\.js\\?v=20261203\\.5/);
  }
  assert.match(css,/max-width:calc\(100% - 2px\)/);
  assert.match(css,/white-space:nowrap/);
