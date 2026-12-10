@@ -305,9 +305,16 @@ window.saveScheduleEdit=action(async()=>{
   const month=getDocId(),changes=[...scheduleEditedCells.values()];
   const draftById=new Map(scheduleEditDraft.map(e=>[String(e.id),e]));
   const notices=[];
-  for(const change of changes){
-    const recipients=scheduleEditDraft.filter(e=>shiftTypeForDay(e,change.day)!=='none').map(e=>String(e.id));
-    notices.push({kind:'schedule',day:change.day,targetEmployeeIds:recipients});
+  const daily=[...new Map(changes.map(change=>[change.day,change.day])).values()].sort((a,b)=>a-b).map(day=>({
+    day,
+    targetEmployeeIds:scheduleEditDraft.filter(e=>shiftTypeForDay(e,day)!=='none').map(e=>String(e.id))
+  }));
+  for(let i=0;i<daily.length;){
+    const first=daily[i],recipients=first.targetEmployeeIds;
+    let end=first.day,j=i;
+    while(j+1<daily.length&&daily[j+1].day===end+1&&JSON.stringify(daily[j+1].targetEmployeeIds)===JSON.stringify(recipients)){j++;end=daily[j].day;}
+    notices.push({kind:'schedule',day:first.day,...(end>first.day?{endDay:end}:{}),targetEmployeeIds:recipients});
+    i=j+1;
   }
   await updateSchedule(month,draft=>{
     for(const change of changes){

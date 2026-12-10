@@ -79,32 +79,24 @@ export function createHandler(deps={authenticate,access,document,buildPushPayloa
         if(typeof data.month!=='string'||!/^20\d\d-(0[1-9]|1[0-2])$/.test(data.month))throw new ApiError('invalid-argument','Некоректний місяць.');
         if(!Array.isArray(data.notices)||data.notices.length<1||data.notices.length>31)throw new ApiError('invalid-argument','Додайте від 1 до 31 опису змін.');
         const daysInMonth=new Date(Number(data.month.slice(0,4)),Number(data.month.slice(5,7)),0).getDate();
-        const schedule=await deps.document(env,`schedules/${data.month}`);
-        if(!schedule)throw new ApiError('failed-precondition','Спочатку збережіть графік.');
-        const roster=new Set((Array.isArray(schedule.employees)?schedule.employees:[]).map(employee=>String(employee?.id??'')));
-        const resolveIds=async ids=>{
-          if(!Array.isArray(ids)||ids.length>100||ids.some(id=>typeof id!=='string'||!id||id.length>128||id.includes('/') ))throw new ApiError('invalid-argument','Некоректний список працівників.');
-          const unique=[...new Set(ids)];
-          if(unique.some(id=>!roster.has(id)))throw new ApiError('invalid-argument','Працівник не належить до цього графіка.');
-          const uids=[];
-          for(const id of unique){const binding=await deps.document(env,`employeeAccess/${encodeURIComponent(id)}`);if(typeof binding?.uid==='string'&&binding.uid&&!uids.includes(binding.uid))uids.push(binding.uid);}
-          return uids;
-        };
-        const notices=[];
-        for(const item of data.notices){
+        const notices=data.notices.map(item=>{
           if(!item||!['schedule','schedule-added','banquet','cleaning','cancel-banquet','cancel-cleaning'].includes(item.kind)||!Number.isInteger(item.day)||item.day<1||item.day>daysInMonth)throw new ApiError('invalid-argument','Некоректна зміна графіка.');
           if(item.endDay !== undefined && (!['schedule','schedule-added'].includes(item.kind)||!Number.isInteger(item.endDay)||item.endDay<item.day||item.endDay>daysInMonth))throw new ApiError('invalid-argument','Некоректний діапазон дат.');
-          const notice={kind:item.kind,day:item.day,...(['schedule','schedule-added'].includes(item.kind)&&item.endDay!==undefined?{endDay:item.endDay}: {})};
-          if(item.targetEmployeeIds!==undefined)notice._targetUids=await resolveIds(item.targetEmployeeIds);
-          notices.push(notice);
-        }
+           return {kind:item.kind,day:item.day,...(['schedule','schedule-added'].includes(item.kind)&&item.endDay!==undefined?{endDay:item.endDay}: {})};
+        });
+        const schedule=await deps.document(env,`schedules/${data.month}`);
+        if(!schedule)throw new ApiError('failed-precondition','Спочатку збережіть графік.');
         let targetUids=null;
-        if(data.targetEmployeeIds!==undefined)targetUids=new Set(await resolveIds(data.targetEmployeeIds));
-        const noticeTargets=notices.filter(item=>Array.isArray(item._targetUids));
-        if(noticeTargets.length){
-          const union=new Set(noticeTargets.flatMap(item=>item._targetUids));
-          if(targetUids===null)targetUids=union;
-          else for(const uid of union)targetUids.add(uid);
+        if(data.targetEmployeeIds!==undefined) {
+          if(!Array.isArray(data.targetEmployeeIds)||data.targetEmployeeIds.length>100||data.targetEmployeeIds.some(id=>typeof id!=='string'||!id||id.length>128||id.includes('/')))throw new ApiError('invalid-argument','Некоректний список працівників.');
+          const roster=new Set((Array.isArray(schedule.employees)?schedule.employees:[]).map(employee=>String(employee?.id??'')));
+          const ids=[...new Set(data.targetEmployeeIds)];
+          if(ids.some(id=>!roster.has(id)))throw new ApiError('invalid-argument','Працівник не належить до цього графіка.');
+          targetUids=new Set();
+          for(const id of ids) {
+            const binding=await deps.document(env,`employeeAccess/${encodeURIComponent(id)}`);
+            if(typeof binding?.uid==='string'&&binding.uid)targetUids.add(binding.uid);
+          }
         }
         const now=Date.now();
         const rate=await db.prepare("INSERT INTO rate(id,at) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET at=excluded.at WHERE rate.at < ? RETURNING at").bind(`team-${uid}`,now,now-5000).first();
@@ -147,10 +139,7 @@ export function createHandler(deps={authenticate,access,document,buildPushPayloa
           const subscription=validateSubscription(JSON.parse(device.subscription));
           stage='encryption';
           const details=await db.prepare('SELECT month, notices FROM job_payload WHERE job=?').bind(data.jobId).first();
-          const storedNotices=details?JSON.parse(details.notices):[];
-          const visibleNotices=storedNotices.filter(item=>!Array.isArray(item._targetUids)||item._targetUids.includes(device.uid)).map(({_targetUids,...item})=>item);
-          if(details&&!visibleNotices.length){result.removed=0;await db.prepare("UPDATE deliveries SET status='skipped' WHERE job=? AND idx=?").bind(data.jobId,data.index).run();return reply({accepted:0,failed:0,removed:0,filtered:1});}
-          const payloadData=details?{title:'KABINET',month:details.month,notices:visibleNotices}:{title:'KABINET',body:'Графік оновлено. Відкрийте кабінет, щоб переглянути зміни.'};
+          const payloadData=details?{title:'KABINET',month:details.month,notices:JSON.parse(details.notices)}:{title:'KABINET',body:'Графік оновлено. Відкрийте кабінет, щоб переглянути зміни.'};
           const payload=await deps.buildPushPayload({data:JSON.stringify(payloadData),options:{ttl:3600}},subscription,vapid);
           stage='provider';
           const response=await deps.send(subscription.endpoint,payload);
