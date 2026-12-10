@@ -307,16 +307,23 @@ window.saveScheduleEdit=action(async()=>{
   const month=getDocId(),changes=[...scheduleEditedCells.values()];
   const draftById=new Map(scheduleEditDraft.map(e=>[String(e.id),e]));
   const notices=[];
-  const daily=[...new Map(changes.map(change=>[change.day,change.day])).values()].sort((a,b)=>a-b).map(day=>({
-    day,
-    targetEmployeeIds:scheduleEditDraft.filter(e=>shiftTypeForDay(e,day)!=='none').map(e=>String(e.id))
-  }));
-  for(let i=0;i<daily.length;){
-    const first=daily[i],recipients=first.targetEmployeeIds;
-    let end=first.day,j=i;
-    while(j+1<daily.length&&daily[j+1].day===end+1&&JSON.stringify(daily[j+1].targetEmployeeIds)===JSON.stringify(recipients)){j++;end=daily[j].day;}
-    notices.push({kind:'schedule',day:first.day,...(end>first.day?{endDay:end}:{}),targetEmployeeIds:recipients});
-    i=j+1;
+  const changedRecipients=new Set();
+  for(const change of changes){
+    const id=String(change.id);
+    const base=scheduleEditBase.find(e=>String(e.id)===id);
+    const next=draftById.get(id);
+    if(!base||!next)throw new Error('Працівника вже немає у графіку.');
+    const before=shiftTypeForDay(base,change.day);
+    const after=shiftTypeForDay(next,change.day);
+    if(before===after)continue;
+    // Notify only real additions/removals; a shift-type adjustment is not an add/remove.
+    if(before==='none'&&after!=='none'){
+      notices.push({kind:'schedule-added',day:change.day,targetEmployeeIds:[id]});
+      changedRecipients.add(id);
+    }else if(before!=='none'&&after==='none'){
+      notices.push({kind:'schedule-removed',day:change.day,targetEmployeeIds:[id]});
+      changedRecipients.add(id);
+    }
   }
   await updateSchedule(month,draft=>{
     for(const change of changes){
