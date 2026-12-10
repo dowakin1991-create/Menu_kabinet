@@ -57,9 +57,16 @@ function renderScheduleEditControls(){
   save.disabled=!scheduleEditChanges.size;
   if(status)status.textContent=scheduleEditMode?(scheduleEditChanges.size?`Незбережених змін: ${scheduleEditChanges.size}.`:'Режим редагування. Натискайте на клітинки графіка.'):'Зміни графіка зберігаються після натискання «Зберегти».';
 }
-function employeeWorksOnDay(employee,day){
-  return ['shifts','shiftsFirst','shiftsSecond','shiftsSoho','shiftsSupra'].some(key=>(employee?.[key]||[]).includes(day));
+function employeeShiftType(employee,day){
+  if(!employee)return 'none';
+  if((employee.shifts||[]).includes(day))return 'full';
+  if((employee.shiftsFirst||[]).includes(day))return 'first';
+  if((employee.shiftsSecond||[]).includes(day))return 'second';
+  if((employee.shiftsSoho||[]).includes(day))return 'soho';
+  if((employee.shiftsSupra||[]).includes(day))return 'supra';
+  return 'none';
 }
+function employeeWorksOnDay(employee,day){return employeeShiftType(employee,day)!=='none';}
 function scheduleNoticeDays(days){
   const notices=[];
   for(let i=0;i<days.length;){const start=days[i];let end=start;while(i+1<days.length&&days[i+1]===end+1){i++;end=days[i];}notices.push({kind:'schedule',day:start,...(end>start?{endDay:end}:{})});i++;}
@@ -295,7 +302,7 @@ window.setShiftType = action(async type => {
   for(const key of ['shifts','shiftsFirst','shiftsSecond','shiftsSoho','shiftsSupra'])emp[key]=(emp[key]||[]).filter(value=>value!==day);
   const field={full:'shifts',first:'shiftsFirst',second:'shiftsSecond',soho:'shiftsSoho',supra:'shiftsSupra'}[type];
   if(field)emp[field].push(day);
-  scheduleEditChanges.set(String(id)+':'+day,{id:String(id),day,type});
+  const original=scheduleEditBase?.find(item=>String(item.id)===String(id));\n  const key=String(id)+':'+day;\n  if(employeeShiftType(original,day)===type)scheduleEditChanges.delete(key);\n  else scheduleEditChanges.set(key,{id:String(id),day,type});
   hide('shiftModal');render();
 });
 window.startScheduleEditing=()=>{
