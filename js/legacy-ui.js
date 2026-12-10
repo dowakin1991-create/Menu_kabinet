@@ -29,7 +29,7 @@ let currentDate = notificationTarget ? new Date(Number(notificationTarget.month.
 let employees = [], banquets = {}, unsubscribe = null, generation = 0;
 let stopViewerAccess=null,stopApprovalAccess=null,viewerMode=false;
 let stopTeamAccess = null, accessGeneration = 0, boundEmployeeId = null;
-let ready = false, allowed = false, loadError = false, initialScrollDone = false;
+let ready = false, allowed = false, loadError = false, initialScrollDone = false;\nlet scheduleEditMode=false,scheduleEditBase=null,scheduleEditChanges=new Map();
 let activeColDay = null, activeRowEmpId = null, isRedDotMode = false;
 let daySettingsStage = 'main';
 let pendingAction = null, currentEditEmpId = null, currentEditDay = null, currentSettingsDay = null, currentReceiptDay = null;
@@ -112,7 +112,7 @@ function renderOwnerSelfBinding() {
 
 function closeAll() {
   document.querySelectorAll('.modal-overlay').forEach(node => { node.style.display = 'none'; });
-  pendingAction = null; currentEditEmpId = null; currentEditDay = null; currentSettingsDay = null; currentReceiptDay = null;
+  pendingAction = null; currentEditEmpId = null; currentEditDay = null; currentSettingsDay = null; currentReceiptDay = null;\n  scheduleEditMode=false;scheduleEditBase=null;scheduleEditChanges.clear();
 }
 function clearPrivateContent() {
   for (const id of ['header-row','body-row','h-row','b-row','infoModalName','receiptImagesContainer','legacy-receipts','resultImageContainer']) {
@@ -136,7 +136,7 @@ async function loadData() {
   }
   unsubscribe = subscribeSchedule(getDocId(), data => {
     if (ticket !== generation) return;
-    employees = data.employees; banquets = data.banquets; ready = true; loadError = false;
+    if(!scheduleEditMode) employees = data.employees;\n    banquets = data.banquets; ready = true; loadError = false;
     status(data.availabilityError ? 'Графік відкрито, але вихідні тимчасово недоступні (Firestore: availability).' : 'Дані актуальні', !!data.availabilityError); render(); renderOwnerSelfBinding(); if(admin)refreshOwnerUserDirectory();
     if($('personal-view')&&!$('personal-view').hidden)renderPersonalDashboard();
     if(!admin&&notificationTarget&&getDocId()===notificationTarget.month){focusNotificationDay(notificationTarget.day,notificationTarget.endDay,notificationTarget.days);history.replaceState(null,'',location.pathname+location.hash);}
@@ -252,7 +252,8 @@ window.handleCellClick = (id, day) => {
   if (!ready) return;
   const emp = findEmployee(id); if (!emp) return;
   if (admin) {
-    const hasShift = emp.shifts.includes(day) || emp.shiftsFirst.includes(day) || emp.shiftsSecond.includes(day) || (emp.shiftsSoho||[]).includes(day) || (emp.shiftsSupra||[]).includes(day);
+    if(!scheduleEditMode){toast('Спочатку натисніть «Редагувати графік».');return;}
+    const hasShift = employeeWorksOnDay(emp,day);
     currentEditEmpId = emp.id; currentEditDay = day;
     if (hasShift) show('shiftModal'); else window.setShiftType('full');
   } else if (isRedDotMode && boundEmployeeId && String(emp.id) === String(boundEmployeeId)) {
@@ -268,16 +269,50 @@ window.handleCellClick = (id, day) => {
   }
 };
 window.setShiftType = action(async type => {
-  if (!admin || currentEditEmpId === null || !currentEditDay) return;
-  const id = currentEditEmpId, day = currentEditDay, month = getDocId();
-  await updateSchedule(month, draft => {
-    const emp = draft.employees.find(e => String(e.id) === String(id));
-    if (!emp) throw new Error('Працівника вже видалено.');
-    for (const key of ['shifts','shiftsFirst','shiftsSecond','shiftsSoho','shiftsSupra']) emp[key] = emp[key].filter(d => d !== day);
-    const field = {full:'shifts',first:'shiftsFirst',second:'shiftsSecond',soho:'shiftsSoho',supra:'shiftsSupra'}[type];
-    if (field) emp[field].push(day);
+  if (!admin || !scheduleEditMode || currentEditEmpId === null || !currentEditDay) return;
+  const id=currentEditEmpId,day=Number(currentEditDay),emp=findEmployee(id);
+  if(!emp)throw new Error('Працівника вже видалено.');
+  for(const key of ['shifts','shiftsFirst','shiftsSecond','shiftsSoho','shiftsSupra'])emp[key]=(emp[key]||[]).filter(value=>value!==day);
+  const field={full:'shifts',first:'shiftsFirst',second:'shiftsSecond',soho:'shiftsSoho',supra:'shiftsSupra'}[type];
+  if(field)emp[field].push(day);
+  scheduleEditChanges.set(String(id)+':'+day,{id:String(id),day,type});
+  hide('shiftModal');render();
+});
+window.startScheduleEditing=()=>{
+  if(!admin||!allowed||!ready)return;
+  scheduleEditBase=JSON.parse(JSON.stringify(employees));scheduleEditChanges=new Map();scheduleEditMode=true;render();
+  toast('Режим редагування увімкнено. Зміни поки не збережені.');
+};
+window.cancelScheduleEditing=()=>{
+  if(!scheduleEditMode)return;
+  if(scheduleEditChanges.size&&!confirm('Скасувати всі незбережені зміни?'))return;
+  scheduleEditMode=false;scheduleEditChanges.clear();scheduleEditBase=null;loadData();
+};
+window.saveScheduleEditing=action(async()=>{
+  if(!admin||!scheduleEditMode||!scheduleEditChanges.size)return;
+  const month=getDocId(),changes=[...scheduleEditChanges.values()],days=[...new Set(changes.map(change=>change.day))].sort((a,b)=>a-b);
+  const editedEmployees=JSON.parse(JSON.stringify(employees)),baseEmployees=scheduleEditBase||[];
+  const affectedIds=new Set();
+  for(const day of days){
+    for(const employee of baseEmployees)if(employeeWorksOnDay(employee,day))affectedIds.add(String(employee.id));
+    for(const employee of editedEmployees)if(employeeWorksOnDay(employee,day))affectedIds.add(String(employee.id));
+  }
+  const committed=await updateSchedule(month,draft=>{
+    for(const change of changes){
+      const employee=draft.employees.find(item=>String(item.id)===change.id);
+      if(!employee)throw new Error('Один із працівників більше не існує. Оновіть графік і повторіть редагування.');
+      for(const key of ['shifts','shiftsFirst','shiftsSecond','shiftsSoho','shiftsSupra'])employee[key]=(employee[key]||[]).filter(day=>day!==change.day);
+      const field={full:'shifts',first:'shiftsFirst',second:'shiftsSecond',soho:'shiftsSoho',supra:'shiftsSupra'}[change.type];
+      if(field)employee[field].push(change.day);
+    }
   });
-  recordChange(month,'shifts',day); hide('shiftModal');
+  employees=committed.employees;banquets=committed.banquets;
+  scheduleEditMode=false;scheduleEditBase=null;scheduleEditChanges.clear();render();
+  const recipients=[...affectedIds];
+  try{
+    const summary=await notifySchedule(month,scheduleNoticeDays(days),recipients);
+    toast('Графік збережено. '+summary);
+  }catch(error){toast('Графік збережено, але push не надіслано: '+(error.message||'помилка сервісу.'),'error');}
 });
 window.addEmployee = action(async () => {
   if (!admin) return;
