@@ -19,10 +19,10 @@ await db.exec(await readFile(new URL('../schema.sql',import.meta.url),'utf8'));
 after(()=>sqlite.close());
 const origin='https://dowakin1991-create.github.io';
 const env={DB:db,ALLOWED_ORIGIN:origin,FIREBASE_SERVICE_ACCOUNT:'mock',VAPID_JSON:JSON.stringify({publicKey:'public',privateKey:'secret'})};
-let revoked=false,sendCount=0,providerStatus=201,encryptionFails=false;
+let revoked=false,sendCount=0,providerStatus=201,encryptionFails=false;\nconst documents=new Map([['schedules/2026-10',{employees:[]}]]);
 const handler=createHandler({
  authenticate:async(req,env,admin)=>{const uid=req.headers.get('Authorization');if(!uid)throw new ApiError('unauthenticated','Login',401);if(uid==='outsider'||(admin&&uid!=='owner'))throw new ApiError('permission-denied','Denied',403);return uid;},
- access:async(_,uid)=>uid==='owner'||(uid==='worker'&&!revoked),document:async()=>({}),
+ access:async(_,uid)=>uid==='owner'||(uid==='worker'&&!revoked),document:async(_,path)=>documents.get(path)||null,
  buildPushPayload:async()=>{if(encryptionFails)throw new TypeError('sensitive data');return {method:'POST',body:'encrypted'}},send:async()=>{sendCount++;return new Response(providerStatus===403?JSON.stringify({reason:'BadJwtToken',private:'sensitive data'}):null,{status:providerStatus})}
 });
 const call=async(route,uid,data={},customOrigin=origin)=>{
@@ -76,4 +76,19 @@ test('delivery diagnostics expose only safe codes, including encryption and prov
  const failed=await call('pushDeliver','owner',{jobId:job.id,index:3});
  assert.equal(failed.body.diagnostic,'encryption-TypeError');
  assert.ok(!JSON.stringify(failed.body).includes('sensitive'));
+});
+
+test('targeted schedule jobs include only devices belonging to affected roster employees',async()=>{
+ revoked=false;providerStatus=201;
+ documents.set('schedules/2026-10',{employees:[{id:'worker-a',shifts:[15],shiftsFirst:[],shiftsSecond:[]},{id:'worker-b',shifts:[],shiftsFirst:[16],shiftsSecond:[]}]});
+ documents.set('employeeAccess/worker-a',{uid:'worker'});
+ documents.set('employeeAccess/worker-b',{uid:'owner'});
+ await db.prepare("UPDATE rate SET at=0 WHERE id='team-owner'").run();
+ const job=await call('pushSchedule','owner',{month:'2026-10',notices:[{kind:'schedule',day:15}],targetEmployeeIds:['worker-a']});
+ assert.equal(job.status,200);assert.equal(job.body.targeted,true);assert.equal(job.body.total,9);
+ const rows=await db.prepare('SELECT DISTINCT devices.uid FROM deliveries JOIN devices ON devices.id=deliveries.device WHERE deliveries.job=?').bind(job.body.jobId).all();
+ assert.deepEqual(rows.results.map(row=>row.uid),['worker']);
+ await db.prepare("UPDATE rate SET at=0 WHERE id='team-owner'").run();
+ const invalid=await call('pushSchedule','owner',{month:'2026-10',notices:[{kind:'schedule',day:15}],targetEmployeeIds:['not-on-roster']});
+ assert.equal(invalid.status,400);
 });
