@@ -92,6 +92,8 @@ test('admin schedule editor stages changes until Save and targets affected shift
  assert.match(ui,/window\.startScheduleEditing=/);
  assert.match(ui,/window\.saveScheduleEditing=action/);
  assert.match(ui,/notifySchedule\(month,scheduleNoticeDays\(days\),recipients\)/);
+ assert.match(ui,/employeeShiftType\(original,day\)===type\)scheduleEditChanges\.delete\(key\)/);
+ assert.match(fs.readFileSync(path.join(root,'sw.js'),'utf8'),/kind==='schedule'&&endDay>day/);
  assert.match(ui,/for\(const employee of baseEmployees\)if\(employeeWorksOnDay\(employee,day\)\)/);
  assert.match(ui,/for\(const employee of editedEmployees\)if\(employeeWorksOnDay\(employee,day\)\)/);
 });
