@@ -37,7 +37,7 @@ const getDocId = () => monthId(currentDate);
 const findEmployee = id => employees.find(e => String(e.id) === String(id));
 const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeId = value => escapeHTML(JSON.stringify(value));
-const emptyMessage = () => loadError ? 'Не вдалося завантажити графік. Натисніть «Повторити».' : ready ? 'У цьому місяці ще немає працівників.' : '⏳ Завантаження графіка…';
+const dutyMarkup = (duty,isBanquet) => { const parts=String(duty).split(/\\s+/,2); const icon=parts.length>1?parts[0]:''; const label=parts.length>1?parts[1]:String(duty); return '<span class="duty-text" style="'+(isBanquet?'color: white;':'')+'"><span class="duty-icon">'+escapeHTML(icon)+'</span><span class="duty-label">'+escapeHTML(label)+'</span></span>'; };\nconst emptyMessage = () => loadError ? 'Не вдалося завантажити графік. Натисніть «Повторити».' : ready ? 'У цьому місяці ще немає працівників.' : '⏳ Завантаження графіка…';
 const show = id => { $(id).style.display = 'flex'; };
 const hide = id => { $(id).style.display = 'none'; };
 function status(text, error = false) {
@@ -678,12 +678,12 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape')closeAll();}
             
             let banquetLabel = isBanquet ? `<span class="${dayEvent.type==='cleaning'?'cleaning-label':'banquet-label'}" title="${dayEvent.type==='cleaning'?'Генеральне прибирання':'Бенкет'}">${dayEvent.type==='cleaning'?'ГЕН.':'БЕНК.'}</span>` : '';
 
-            headHtml += `<th data-day="${i}" class="${thClass}" style="line-height: 1.1; min-width: 50px; cursor: pointer;" onclick="handleHeaderClick(${i})">
-                <span class="day-number">${i}</span><br>
-                <span style="font-size: 0.65rem; font-weight: normal; opacity: 0.85;">${dayNames[dayIndex]}</span>
-                <span class="duty-text" style="${isBanquet ? 'color: white;' : ''}">${duty}</span>
+                                headHtml += `<th data-day="${i}" class="${thClass}" onclick="openDaySettings(${i})"><div class="day-head-stack">
+                <span class="day-number">${i}</span>
+                <span class="day-weekday">${dayNames[dayIndex]}</span>
+                ${dutyMarkup(duty,isBanquet)}
                 ${banquetLabel}
-            </th>`;
+            </div></th>`;
         }
         head.innerHTML = headHtml;
 
