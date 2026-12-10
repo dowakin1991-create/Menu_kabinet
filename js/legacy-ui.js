@@ -252,10 +252,12 @@ window.executeRedDot = action(async () => {
 });
 window.handleCellClick = (id, day) => {
   if (!ready) return;
-  const emp = findEmployee(id); if (!emp) return;
+  // While editing, read the latest staged value so repeated taps act on the visible draft.
+  const sourceEmployees = admin && scheduleEditMode ? scheduleEditDraft : employees;
+  const emp = sourceEmployees.find(item => String(item.id) === String(id)); if (!emp) return;
   if (admin) {
     if(!scheduleEditMode){toast('Спочатку натисніть «Редагувати графік».','error');return;}
-    const hasShift = emp.shifts.includes(day) || emp.shiftsFirst.includes(day) || emp.shiftsSecond.includes(day) || (emp.shiftsSoho||[]).includes(day) || (emp.shiftsSupra||[]).includes(day);
+    const hasShift = shiftTypeForDay(emp, day) !== 'none';
     currentEditEmpId = emp.id; currentEditDay = day;
     if (hasShift) show('shiftModal'); else window.setShiftType('full');
   } else if (isRedDotMode && boundEmployeeId && String(emp.id) === String(boundEmployeeId)) {
@@ -778,6 +780,8 @@ function dayHeaderMarkup(day, dayIndex, thClass, duty, banquetLabel, clickHandle
         const year = currentDate.getFullYear();
         const month = currentDate.getMonth();
         const daysInMonth = new Date(year, month + 1, 0).getDate();
+        // In batch-edit mode the table must render the draft, not the live Firebase snapshot.
+        const displayEmployees = scheduleEditMode ? scheduleEditDraft : employees;
 
         const head = document.getElementById('h-row');
         const body = document.getElementById('b-row');
@@ -803,12 +807,12 @@ function dayHeaderMarkup(day, dayIndex, thClass, duty, banquetLabel, clickHandle
         }
         head.innerHTML = headHtml;
 
-        if (employees.length === 0) {
+        if (displayEmployees.length === 0) {
             body.innerHTML = `<tr><td colspan="${daysInMonth + 1}" style="padding: 30px; text-align: center; color: #888; font-weight: bold;">${emptyMessage()}</td></tr>`;
             return;
         }
 
-        body.innerHTML = employees.map((emp, index) => {
+        body.innerHTML = displayEmployees.map((emp, index) => {
             const isLastRow = (index === employees.length - 1);
             const isRowHighlighted = (activeRowEmpId === emp.id);
             const worksOnActiveDay = activeColDay && (emp.shifts.includes(activeColDay) || emp.shiftsFirst.includes(activeColDay) || emp.shiftsSecond.includes(activeColDay) || (emp.shiftsSoho||[]).includes(activeColDay) || (emp.shiftsSupra||[]).includes(activeColDay));
