@@ -11,6 +11,7 @@ const db={
  prepare(sql){const stmt=sqlite.prepare(sql);let params=[];return {
  bind(...values){params=values;return this},
  first:async()=>stmt.get(...params)||null,
+ all:async()=>({results:stmt.all(...params)}),
  run:async()=>stmt.run(...params)
  }},
  async batch(statements){sqlite.exec('BEGIN');try{for(const stmt of statements)await stmt.run();sqlite.exec('COMMIT')}catch(e){sqlite.exec('ROLLBACK');throw e}}
@@ -19,7 +20,8 @@ await db.exec(await readFile(new URL('../schema.sql',import.meta.url),'utf8'));
 after(()=>sqlite.close());
 const origin='https://dowakin1991-create.github.io';
 const env={DB:db,ALLOWED_ORIGIN:origin,FIREBASE_SERVICE_ACCOUNT:'mock',VAPID_JSON:JSON.stringify({publicKey:'public',privateKey:'secret'})};
-let revoked=false,sendCount=0,providerStatus=201,encryptionFails=false;\nconst documents=new Map([['schedules/2026-10',{employees:[]}]]);
+let revoked=false,sendCount=0,providerStatus=201,encryptionFails=false;
+const documents=new Map([['schedules/2026-10',{employees:[]}]]);
 const handler=createHandler({
  authenticate:async(req,env,admin)=>{const uid=req.headers.get('Authorization');if(!uid)throw new ApiError('unauthenticated','Login',401);if(uid==='outsider'||(admin&&uid!=='owner'))throw new ApiError('permission-denied','Denied',403);return uid;},
  access:async(_,uid)=>uid==='owner'||(uid==='worker'&&!revoked),document:async(_,path)=>documents.get(path)||null,
