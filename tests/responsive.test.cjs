@@ -65,13 +65,13 @@ test('final interface polish is last stylesheet on both pages and preserves appl
 
 test('schedule date headers use fixed rows and place duty emoji above duty name',()=>{
  const js=fs.readFileSync(path.join(root,'js/legacy-ui.js'),'utf8');
- assert.match(js,/function dayHeaderMarkup\\(/);
+ assert.match(js,/function dayHeaderMarkup\(/);
  assert.match(js,/schedule-day-number/);
  assert.match(js,/schedule-day-name/);
  assert.match(js,/schedule-duty-icon/);
- assert.match(js,/dayHeaderMarkup\\(i, dayIndex, thClass, duty, banquetLabel, 'handleHeaderClick'\\)/);
- assert.match(js,/dayHeaderMarkup\\(i, dayIndex, thClass, duty, banquetLabel, 'openDaySettings'\\)/);
- assert.match(css,/grid-template-rows:\\s*1\\.25em 1\\.1em 21px/);
+ assert.match(js,/dayHeaderMarkup\(i, dayIndex, thClass, duty, banquetLabel, 'handleHeaderClick'\)/);
+ assert.match(js,/dayHeaderMarkup\(i, dayIndex, thClass, duty, banquetLabel, 'openDaySettings'\)/);
+ assert.match(css,/grid-template-rows:\s*1\.25em 1\.1em 21px/);
  assert.match(css,/schedule-event-slot/);
 });
 test('desktop workspace has proportionate header, toolbar, and centered unavailable indicators',()=>{
