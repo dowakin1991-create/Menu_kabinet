@@ -618,6 +618,21 @@ async function startWorker(){render();try{await ensureWorkerSession();}catch(err
 let lastRecoveryAt=0;
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&allowed&&!ready&&Date.now()-lastRecoveryAt>12000){lastRecoveryAt=Date.now();loadData();}});
 document.addEventListener('keydown',event=>{if(event.key==='Escape')closeAll();});
+function dayHeaderMarkup(day, dayIndex, thClass, duty, banquetLabel, clickHandler) {
+  const parts = String(duty || '').trim().split(/\s+/);
+  const dutyIcon = parts.shift() || '';
+  const dutyLabel = parts.join(' ');
+  return `<th data-day="${day}" class="${thClass}" style="min-width:50px;cursor:pointer" onclick="${clickHandler}(${day})">
+    <div class="schedule-day-header">
+      <span class="schedule-day-number">${day}</span>
+      <span class="schedule-day-name">${dayNames[dayIndex]}</span>
+      <span class="schedule-duty-icon" aria-hidden="true">${escapeHTML(dutyIcon)}</span>
+      <span class="duty-text">${escapeHTML(dutyLabel)}</span>
+      <span class="schedule-event-slot">${banquetLabel}</span>
+    </div>
+  </th>`;
+}
+
     function renderIndex() {
         const year = currentDate.getFullYear();
         const month = currentDate.getMonth();
@@ -643,12 +658,7 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape')closeAll();}
             
             let banquetLabel = isBanquet ? `<span class="${dayEvent.type==='cleaning'?'cleaning-label':'banquet-label'}" title="${dayEvent.type==='cleaning'?'Генеральне прибирання':'Бенкет'}">${dayEvent.type==='cleaning'?'ГЕН.':'БЕНК.'}</span>` : '';
 
-            headHtml += `<th data-day="${i}" class="${thClass}" style="line-height: 1.1; min-width: 50px; cursor: pointer;" onclick="handleHeaderClick(${i})">
-                <span class="day-number">${i}</span><br>
-                <span style="font-size: 0.65rem; font-weight: normal; opacity: 0.85;">${dayNames[dayIndex]}</span>
-                <span class="duty-text" style="${isBanquet ? 'color: white;' : ''}">${duty}</span>
-                ${banquetLabel}
-            </th>`;
+            headHtml += dayHeaderMarkup(i, dayIndex, thClass, duty, banquetLabel, 'handleHeaderClick');
         }
         head.innerHTML = headHtml;
 
@@ -723,12 +733,7 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape')closeAll();}
             
             let banquetLabel = isBanquet ? `<span class="${dayEvent.type==='cleaning'?'cleaning-label':'banquet-label'}" title="${dayEvent.type==='cleaning'?'Генеральне прибирання':'Бенкет'}">${dayEvent.type==='cleaning'?'ГЕН.':'БЕНК.'}</span>` : '';
 
-        headHtml += `<th data-day="${i}" class="${thClass}" style="line-height: 1.1; min-width: 50px; cursor: pointer;" onclick="openDaySettings(${i})">
-                <span class="day-number">${i}</span><br>
-                <span style="font-size: 0.65rem; font-weight: normal; opacity: 0.85;">${dayNames[dayIndex]}</span>
-                <span class="duty-text" style="${isBanquet ? 'color: white;' : ''}">${duty}</span>
-                ${banquetLabel}
-            </th>`;
+        headHtml += dayHeaderMarkup(i, dayIndex, thClass, duty, banquetLabel, 'openDaySettings');
         }
         head.innerHTML = headHtml;
 

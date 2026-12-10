@@ -287,3 +287,88 @@ body[data-page] .table-wrapper tbody td .unavail-marker {
 @media (prefers-reduced-motion:reduce) {
   body[data-page] .table-wrapper {scroll-behavior:auto}
 }
+
+
+/* Stable four-line date header: date, weekday, duty emoji, duty name. */
+body[data-page] .table-wrapper thead th:not(:first-child) {
+  height: 96px;
+  padding: 6px 2px 5px;
+  vertical-align: top;
+}
+.schedule-day-header {
+  display: grid;
+  grid-template-rows: 1.25em 1.1em 21px minmax(1.1em,auto) 13px;
+  justify-items: center;
+  align-content: start;
+  row-gap: 2px;
+  min-height: 88px;
+  width: 100%;
+  line-height: 1;
+  white-space: normal;
+}
+.schedule-day-number {
+  display: block;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+.schedule-day-name {
+  display: block;
+  font-size: .65rem;
+  line-height: 1.1;
+  font-weight: 400;
+  opacity: .88;
+}
+.schedule-duty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 21px;
+  min-height: 21px;
+  font-size: 19px;
+  line-height: 1;
+}
+.schedule-day-header .duty-text {
+  display: block;
+  align-self: start;
+  min-height: 1.1em;
+  margin: 0;
+  font-size: .55rem;
+  line-height: 1.1;
+  letter-spacing: .25px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.schedule-event-slot {
+  display: block;
+  min-height: 13px;
+  width: 100%;
+}
+.schedule-event-slot .banquet-label,
+.schedule-event-slot .cleaning-label {
+  display: block;
+  margin: 0;
+  padding: 1px 2px;
+  font-size: .48rem;
+  line-height: 1.1;
+}
+@media (max-width:600px) {
+  body[data-page] .table-wrapper thead th:not(:first-child) {
+    height: 91px;
+    padding: 5px 1px 4px;
+  }
+  .schedule-day-header {
+    grid-template-rows: 1.2em 1.05em 20px minmax(1.1em,auto) 12px;
+    row-gap: 2px;
+    min-height: 84px;
+  }
+  .schedule-duty-icon {height:20px;min-height:20px;font-size:18px}
+  .schedule-day-header .duty-text {font-size:.51rem;letter-spacing:0}
+}
+@media (min-width:960px) {
+  body[data-page] .table-wrapper thead th:not(:first-child) {height:104px;padding-top:8px}
+  .schedule-day-header {min-height:94px;grid-template-rows:1.3em 1.1em 23px minmax(1.1em,auto) 13px}
+  .schedule-duty-icon {height:23px;min-height:23px;font-size:21px}
+}
