@@ -149,7 +149,7 @@ export function createHandler(deps={authenticate,access,document,buildPushPayloa
           const details=await db.prepare('SELECT month, notices FROM job_payload WHERE job=?').bind(data.jobId).first();
           const storedNotices=details?JSON.parse(details.notices):[];
           const visibleNotices=storedNotices.filter(item=>!Array.isArray(item._targetUids)||item._targetUids.includes(device.uid)).map(({_targetUids,...item})=>item);
-          if(details&&!visibleNotices.length){result.removed=0;await db.prepare("UPDATE deliveries SET status='skipped' WHERE job=? AND idx=?").bind(data.jobId,data.index).run();return reply({accepted:0,failed:0,removed:0,skipped:1});}
+          if(details&&!visibleNotices.length){result.removed=0;await db.prepare("UPDATE deliveries SET status='skipped' WHERE job=? AND idx=?").bind(data.jobId,data.index).run();return reply({accepted:0,failed:0,removed:0,filtered:1});}
           const payloadData=details?{title:'KABINET',month:details.month,notices:visibleNotices}:{title:'KABINET',body:'Графік оновлено. Відкрийте кабінет, щоб переглянути зміни.'};
           const payload=await deps.buildPushPayload({data:JSON.stringify(payloadData),options:{ttl:3600}},subscription,vapid);
           stage='provider';
