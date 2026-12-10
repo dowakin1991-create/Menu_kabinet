@@ -130,7 +130,7 @@ export function subscribeSchedule(id, onData, onError) {
 
 export async function updateSchedule(id, mutate) {
   const reference = doc(db, "schedules", id);
-  await runTransaction(db, async transaction => {
+  return runTransaction(db, async transaction => {
     const snapshot = await transaction.get(reference);
     const draft = normalizeSchedule(snapshot.exists() ? snapshot.data() : {});
     await mutate(draft);
@@ -140,6 +140,7 @@ export async function updateSchedule(id, mutate) {
       schemaVersion: 2,
       updatedAt: serverTimestamp()
     });
+    return draft;
   });
 }
 
