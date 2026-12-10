@@ -29,7 +29,8 @@ let currentDate = notificationTarget ? new Date(Number(notificationTarget.month.
 let employees = [], banquets = {}, unsubscribe = null, generation = 0;
 let stopViewerAccess=null,stopApprovalAccess=null,viewerMode=false;
 let stopTeamAccess = null, accessGeneration = 0, boundEmployeeId = null;
-let ready = false, allowed = false, loadError = false, initialScrollDone = false;\nlet scheduleEditMode=false,scheduleEditBase=null,scheduleEditChanges=new Map();
+let ready = false, allowed = false, loadError = false, initialScrollDone = false;
+let scheduleEditMode=false,scheduleEditBase=null,scheduleEditChanges=new Map();
 let activeColDay = null, activeRowEmpId = null, isRedDotMode = false;
 let daySettingsStage = 'main';
 let pendingAction = null, currentEditEmpId = null, currentEditDay = null, currentSettingsDay = null, currentReceiptDay = null;
@@ -127,7 +128,8 @@ function renderOwnerSelfBinding() {
 
 function closeAll() {
   document.querySelectorAll('.modal-overlay').forEach(node => { node.style.display = 'none'; });
-  pendingAction = null; currentEditEmpId = null; currentEditDay = null; currentSettingsDay = null; currentReceiptDay = null;\n  scheduleEditMode=false;scheduleEditBase=null;scheduleEditChanges.clear();
+  pendingAction = null; currentEditEmpId = null; currentEditDay = null; currentSettingsDay = null; currentReceiptDay = null;
+  scheduleEditMode=false;scheduleEditBase=null;scheduleEditChanges.clear();
 }
 function clearPrivateContent() {
   for (const id of ['header-row','body-row','h-row','b-row','infoModalName','receiptImagesContainer','legacy-receipts','resultImageContainer']) {
@@ -151,7 +153,8 @@ async function loadData() {
   }
   unsubscribe = subscribeSchedule(getDocId(), data => {
     if (ticket !== generation) return;
-    if(!scheduleEditMode) employees = data.employees;\n    banquets = data.banquets; ready = true; loadError = false;
+    if(!scheduleEditMode) employees = data.employees;
+    banquets = data.banquets; ready = true; loadError = false;
     status(data.availabilityError ? 'Графік відкрито, але вихідні тимчасово недоступні (Firestore: availability).' : 'Дані актуальні', !!data.availabilityError); render(); renderOwnerSelfBinding(); if(admin)refreshOwnerUserDirectory();
     if($('personal-view')&&!$('personal-view').hidden)renderPersonalDashboard();
     if(!admin&&notificationTarget&&getDocId()===notificationTarget.month){focusNotificationDay(notificationTarget.day,notificationTarget.endDay,notificationTarget.days);history.replaceState(null,'',location.pathname+location.hash);}
