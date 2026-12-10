@@ -92,7 +92,7 @@ export function createHandler(deps={authenticate,access,document,buildPushPayloa
         };
         const notices=[];
         for(const item of data.notices){
-          if(!item||!['schedule','schedule-added','banquet','cleaning','cancel-banquet','cancel-cleaning'].includes(item.kind)||!Number.isInteger(item.day)||item.day<1||item.day>daysInMonth)throw new ApiError('invalid-argument','Некоректна зміна графіка.');
+          if(!item||!['schedule','schedule-added','schedule-removed','banquet','cleaning','cancel-banquet','cancel-cleaning'].includes(item.kind)||!Number.isInteger(item.day)||item.day<1||item.day>daysInMonth)throw new ApiError('invalid-argument','Некоректна зміна графіка.');
           if(item.endDay !== undefined && (!['schedule','schedule-added'].includes(item.kind)||!Number.isInteger(item.endDay)||item.endDay<item.day||item.endDay>daysInMonth))throw new ApiError('invalid-argument','Некоректний діапазон дат.');
           const notice={kind:item.kind,day:item.day,...(['schedule','schedule-added'].includes(item.kind)&&item.endDay!==undefined?{endDay:item.endDay}: {})};
           if(item.targetEmployeeIds!==undefined)notice._targetUids=await resolveIds(item.targetEmployeeIds);
