@@ -77,8 +77,21 @@ test('compact event badges fit schedule cells and new-schedule dropdown is remov
  assert.match(ui,/await notifyTeamEvent\(month,oldType==='cleaning'\?'cancel-cleaning':'cancel-banquet'/);
  for(const html of [admin,viewer]){
    assert.match(html,/event-labels\.css\?v=20261110\.1/);
-            assert.match(html,/js\/legacy-ui\.js\?v=20261203\.5/);
+            assert.match(html,/js\/legacy-ui\.js\?v=20261210\.1/);
  }
  assert.match(css,/max-width:calc\(100% - 2px\)/);
  assert.match(css,/white-space:nowrap/);
+});
+
+test('admin schedule editor stages changes until Save and targets affected shift employees',()=>{
+ const admin=fs.readFileSync(path.join(root,'admin.html'),'utf8');
+ const ui=fs.readFileSync(path.join(root,'js/legacy-ui.js'),'utf8');
+ assert.match(admin,/id="schedule-edit-start"/);
+ assert.match(admin,/id="schedule-edit-save"[^>]*hidden/);
+ assert.match(admin,/id="schedule-edit-cancel"[^>]*hidden/);
+ assert.match(ui,/window\.startScheduleEditing=/);
+ assert.match(ui,/window\.saveScheduleEditing=action/);
+ assert.match(ui,/notifySchedule\(month,scheduleNoticeDays\(days\),recipients\)/);
+ assert.match(ui,/for\(const employee of baseEmployees\)if\(employeeWorksOnDay\(employee,day\)\)/);
+ assert.match(ui,/for\(const employee of editedEmployees\)if\(employeeWorksOnDay\(employee,day\)\)/);
 });
