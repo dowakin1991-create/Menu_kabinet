@@ -262,6 +262,14 @@ body[data-page="admin"] #push-panel{display:none!important}
     </div>
     </details>
 
+    <div id="schedule-edit-toolbar" class="schedule-edit-toolbar">
+        <div class="schedule-edit-copy"><strong>Редагування графіка</strong><span id="schedule-edit-status" role="status">Зміни графіка зберігаються після натискання «Зберегти».</span></div>
+        <div class="schedule-edit-actions">
+            <button id="schedule-edit-start" type="button" onclick="startScheduleEditing()">✏️ Редагувати графік</button>
+            <button id="schedule-edit-save" type="button" onclick="saveScheduleEditing()" hidden disabled>💾 Зберегти</button>
+            <button id="schedule-edit-cancel" type="button" onclick="cancelScheduleEditing()" hidden>Скасувати</button>
+        </div>
+    </div>
     <div class="table-wrapper">
         <table id="admin-table">
             <thead><tr id="h-row"></tr></thead>
