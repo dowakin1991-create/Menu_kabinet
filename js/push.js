@@ -149,7 +149,8 @@ export async function notifySchedule(month, notices, targetEmployeeIds = undefin
       }
     }));
     let summary;
-    if (job.targeted && job.total===0) summary='Немає прив’язаних працівників зі змінами в обрані дні.';\n    else if (!result.accepted && !result.failed) summary='Немає активних підписок. Працівники мають увімкнути сповіщення на своїх пристроях.';
+    if (job.targeted && job.total===0) summary='Немає прив’язаних працівників зі змінами в обрані дні.';
+    else if (!result.accepted && !result.failed) summary='Немає активних підписок. Працівники мають увімкнути сповіщення на своїх пристроях.';
     else summary=`Передано службі сповіщень: ${result.accepted}. Помилок: ${result.failed}.`;
     if (diagnostics.size) summary+=' Код: '+[...diagnostics].join(', ')+'.';
     message(summary);
