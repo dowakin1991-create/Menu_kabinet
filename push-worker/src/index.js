@@ -113,14 +113,9 @@ export function createHandler(deps={authenticate,access,document,buildPushPayloa
         ];
         if(targetUids===null) {
           statements.push(db.prepare('INSERT INTO deliveries(job,idx,device) SELECT ?,ROW_NUMBER() OVER (ORDER BY id)-1,id FROM devices').bind(jobId));
-        } else {
-          const devices=new Set();
-          for(const targetUid of targetUids) {
-            const found=await db.prepare('SELECT id FROM devices WHERE uid=? LIMIT 10').bind(targetUid).all();
-            for(const device of found.results||[])devices.add(device.id);
-          }
-          let index=0;
-          for(const deviceId of devices)statements.push(db.prepare('INSERT INTO deliveries(job,idx,device) VALUES(?,?,?)').bind(jobId,index++,deviceId));
+        } else if(targetUids.size) {
+          const recipients=[...targetUids],placeholders=recipients.map(()=>'?').join(',');
+          statements.push(db.prepare(`INSERT INTO deliveries(job,idx,device) SELECT ?,ROW_NUMBER() OVER (ORDER BY id)-1,id FROM devices WHERE uid IN (${placeholders})`).bind(jobId,...recipients));
         }
         await db.batch(statements);
         const total=await db.prepare('SELECT COUNT(*) AS n FROM deliveries WHERE job=?').bind(jobId).first();
