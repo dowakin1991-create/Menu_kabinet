@@ -37,7 +37,7 @@ const getDocId = () => monthId(currentDate);
 const findEmployee = id => employees.find(e => String(e.id) === String(id));
 const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeId = value => escapeHTML(JSON.stringify(value));
-const dutyMarkup = (duty,isBanquet) => { const parts=String(duty).split(/\\s+/,2); const icon=parts.length>1?parts[0]:''; const label=parts.length>1?parts[1]:String(duty); return '<span class="duty-text" style="'+(isBanquet?'color: white;':'')+'"><span class="duty-icon">'+escapeHTML(icon)+'</span><span class="duty-label">'+escapeHTML(label)+'</span></span>'; };\nconst emptyMessage = () => loadError ? 'Не вдалося завантажити графік. Натисніть «Повторити».' : ready ? 'У цьому місяці ще немає працівників.' : '⏳ Завантаження графіка…';
+const dutyMarkup = (duty,isBanquet) => { const parts=String(duty).split(/\s+/,2); const icon=parts.length>1?parts[0]:''; const label=parts.length>1?parts[1]:String(duty); return '<span class="duty-text" style="'+(isBanquet?'color: white;':'')+'"><span class="duty-icon">'+escapeHTML(icon)+'</span><span class="duty-label">'+escapeHTML(label)+'</span></span>'; };
 const show = id => { $(id).style.display = 'flex'; };
 const hide = id => { $(id).style.display = 'none'; };
 function status(text, error = false) {
