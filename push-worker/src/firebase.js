@@ -30,11 +30,22 @@ async function google(env, url, options = {}) {
   if (!response.ok) throw new ApiError('unavailable', 'Перевірка прав тимчасово недоступна.', 503);
   return response.json();
 }
+function decodeFirestoreValue(value) {
+  if (!value || typeof value !== 'object') return null;
+  if ('stringValue' in value) return value.stringValue;
+  if ('booleanValue' in value) return value.booleanValue;
+  if ('integerValue' in value) return Number(value.integerValue);
+  if ('doubleValue' in value) return Number(value.doubleValue);
+  if ('nullValue' in value) return null;
+  if (value.arrayValue) return (value.arrayValue.values || []).map(decodeFirestoreValue);
+  if (value.mapValue) return Object.fromEntries(Object.entries(value.mapValue.fields || {}).map(([key, item]) => [key, decodeFirestoreValue(item)]));
+  return null;
+}
 export async function document(env, path) {
   const url = `https://firestore.googleapis.com/v1/projects/${env.FIREBASE_PROJECT}/databases/(default)/documents/${path}`;
   const result = await google(env, url);
   if (!result) return null;
-  return Object.fromEntries(Object.entries(result.fields || {}).map(([key, value]) => [key, value.stringValue ?? value.booleanValue ?? value.integerValue]));
+  return Object.fromEntries(Object.entries(result.fields || {}).map(([key, value]) => [key, decodeFirestoreValue(value)]));
 }
 export async function access(env, uid, adminOnly = false, claims) {
   if (typeof uid !== 'string' || !uid || uid.length > 128 || uid.includes('/')) return false;
