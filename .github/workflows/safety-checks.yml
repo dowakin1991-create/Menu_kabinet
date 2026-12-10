@@ -28,6 +28,10 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: JavaScript regression tests
         run: npm test
+      - name: Install push-worker dependencies
+        run: npm --prefix push-worker install --no-audit --no-fund
+      - name: Push-worker regression tests
+        run: npm run test:push
       - name: Firestore permissions in isolated emulator
         if: success() || failure()
         run: npm run test:rules
