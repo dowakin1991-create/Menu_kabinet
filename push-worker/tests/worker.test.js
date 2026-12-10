@@ -86,8 +86,9 @@ test('targeted schedule jobs include only devices belonging to affected roster e
  documents.set('employeeAccess/worker-a',{uid:'worker'});
  documents.set('employeeAccess/worker-b',{uid:'owner'});
  await db.prepare("UPDATE rate SET at=0 WHERE id='team-owner'").run();
+ const expected=await db.prepare("SELECT COUNT(*) AS n FROM devices WHERE uid='worker'").first();
  const job=await call('pushSchedule','owner',{month:'2026-10',notices:[{kind:'schedule',day:15}],targetEmployeeIds:['worker-a']});
- assert.equal(job.status,200);assert.equal(job.body.targeted,true);assert.equal(job.body.total,9);
+ assert.equal(job.status,200);assert.equal(job.body.targeted,true);assert.equal(job.body.total,expected.n);
  const rows=await db.prepare('SELECT DISTINCT devices.uid FROM deliveries JOIN devices ON devices.id=deliveries.device WHERE deliveries.job=?').bind(job.body.jobId).all();
  assert.deepEqual(rows.results.map(row=>row.uid),['worker']);
  await db.prepare("UPDATE rate SET at=0 WHERE id='team-owner'").run();
