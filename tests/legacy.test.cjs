@@ -83,6 +83,23 @@ test('compact event badges fit schedule cells and new-schedule dropdown is remov
  assert.match(css,/white-space:nowrap/);
 });
 
+test('banquet push recipients include only cabinet shifts and exclude SOHO/SUPRA',()=>{
+ const {context,run}=setup();
+ run(`employees=[
+  {id:'full',shifts:[11],shiftsFirst:[],shiftsSecond:[],shiftsSoho:[],shiftsSupra:[]},
+  {id:'first',shifts:[],shiftsFirst:[11],shiftsSecond:[],shiftsSoho:[],shiftsSupra:[]},
+  {id:'second',shifts:[],shiftsFirst:[],shiftsSecond:[11],shiftsSoho:[],shiftsSupra:[]},
+  {id:'soho',shifts:[],shiftsFirst:[],shiftsSecond:[],shiftsSoho:[11],shiftsSupra:[]},
+  {id:'supra',shifts:[],shiftsFirst:[],shiftsSecond:[],shiftsSoho:[],shiftsSupra:[11]},
+  {id:'other-day',shifts:[12],shiftsFirst:[],shiftsSecond:[],shiftsSoho:[],shiftsSupra:[]}
+ ];`);
+ const recipients=vm.runInContext('cabinetShiftEmployeeIds(11)',context);
+ assert.deepEqual(Array.from(recipients),['full','first','second']);
+ assert.match(source,/const recipients=\['banquet','cancel-banquet'\]\.includes\(kind\)\?cabinetShiftEmployeeIds\(day\):undefined/);
+ assert.match(source,/notifySchedule\(month,\[\{kind,day\}\],recipients\)/);
+ assert.match(source,/notifySchedule\(month,\[\{kind:'banquet',day\}\],recipients\)/);
+});
+
 test('admin batch edit is staged, saved once and can be cancelled',()=>{
  const admin=fs.readFileSync(path.join(root,'admin.html'),'utf8');
  const ui=fs.readFileSync(path.join(root,'js/legacy-ui.js'),'utf8');
