@@ -92,7 +92,7 @@ test('admin batch edit is staged, saved once and can be cancelled',()=>{
  assert.match(ui,/window\.cancelScheduleEdit=/);
  assert.match(ui,/await updateSchedule\(month,draft=>/);
  assert.match(ui,/Цей день уже змінив інший адміністратор/);
- assert.match(ui,/targetEmployeeIds:recipients/);
+ assert.match(ui,/kind:'schedule-added',day:change\.day,targetEmployeeIds:\[id\]/);\n assert.match(ui,/kind:'schedule-removed',day:change\.day,targetEmployeeIds:\[id\]/);\n assert.match(ui,/notifySchedule\(month,notices,\[\.\.\.changedRecipients\]\)/);
  // The visible table and repeated cell taps must use the staged draft while editing.
  assert.match(ui,/const displayEmployees = scheduleEditMode \? scheduleEditDraft : employees;/);
  assert.match(ui,/body\.innerHTML = displayEmployees\.map/);
