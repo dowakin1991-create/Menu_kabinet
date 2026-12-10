@@ -30,7 +30,6 @@ let employees = [], banquets = {}, unsubscribe = null, generation = 0;
 let stopViewerAccess=null,stopApprovalAccess=null,viewerMode=false;
 let stopTeamAccess = null, accessGeneration = 0, boundEmployeeId = null;
 let ready = false, allowed = false, loadError = false, initialScrollDone = false;
-let scheduleEditMode=false,scheduleEditBase=null,scheduleEditChanges=new Map();
 let activeColDay = null, activeRowEmpId = null, isRedDotMode = false;
 let daySettingsStage = 'main';
 let pendingAction = null, currentEditEmpId = null, currentEditDay = null, currentSettingsDay = null, currentReceiptDay = null;
@@ -38,7 +37,7 @@ const getDocId = () => monthId(currentDate);
 const findEmployee = id => employees.find(e => String(e.id) === String(id));
 const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeId = value => escapeHTML(JSON.stringify(value));
-const dutyMarkup = (duty,isBanquet) => { const parts=String(duty).split(/\s+/,2); const icon=parts.length>1?parts[0]:''; const label=parts.length>1?parts[1]:String(duty); return '<span class="duty-text" style="'+(isBanquet?'color: white;':'')+'"><span class="duty-icon">'+escapeHTML(icon)+'</span><span class="duty-label">'+escapeHTML(label)+'</span></span>'; };
+const emptyMessage = () => loadError ? 'Не вдалося завантажити графік. Натисніть «Повторити».' : ready ? 'У цьому місяці ще немає працівників.' : '⏳ Завантаження графіка…';
 const show = id => { $(id).style.display = 'flex'; };
 const hide = id => { $(id).style.display = 'none'; };
 function status(text, error = false) {
@@ -46,36 +45,9 @@ function status(text, error = false) {
   $('connection-status').className = error ? 'error' : '';
   $('retry-load').hidden = !error;
 }
-function emptyMessage(){
-  if(loadError)return 'Не вдалося завантажити графік. Натисніть «Повторити».';
-  if(!ready)return 'Завантаження графіка…';
-  return 'Працівників ще не додано.';
-}
 function render() {
   $('month-label').textContent = `${monthNames[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
-  if (admin) { renderScheduleEditControls(); renderAdmin(); } else renderIndex();
-}
-function renderScheduleEditControls(){
-  const start=$('schedule-edit-start'),save=$('schedule-edit-save'),cancel=$('schedule-edit-cancel'),status=$('schedule-edit-status');
-  if(!start||!save||!cancel)return;
-  start.hidden=scheduleEditMode;save.hidden=!scheduleEditMode;cancel.hidden=!scheduleEditMode;
-  save.disabled=!scheduleEditChanges.size;
-  if(status)status.textContent=scheduleEditMode?(scheduleEditChanges.size?`Незбережених змін: ${scheduleEditChanges.size}.`:'Режим редагування. Натискайте на клітинки графіка.'):'Зміни графіка зберігаються після натискання «Зберегти».';
-}
-function employeeShiftType(employee,day){
-  if(!employee)return 'none';
-  if((employee.shifts||[]).includes(day))return 'full';
-  if((employee.shiftsFirst||[]).includes(day))return 'first';
-  if((employee.shiftsSecond||[]).includes(day))return 'second';
-  if((employee.shiftsSoho||[]).includes(day))return 'soho';
-  if((employee.shiftsSupra||[]).includes(day))return 'supra';
-  return 'none';
-}
-function employeeWorksOnDay(employee,day){return employeeShiftType(employee,day)!=='none';}
-function scheduleNoticeDays(days){
-  const notices=[];
-  for(let i=0;i<days.length;){const start=days[i];let end=start;while(i+1<days.length&&days[i+1]===end+1){i++;end=days[i];}notices.push({kind:'schedule',day:start,...(end>start?{endDay:end}:{})});i++;}
-  return notices;
+  if (admin) renderAdmin(); else renderIndex();
 }
 let notificationFocusTimer;
 function focusNotificationDay(day,endDay=day,days=null) {
@@ -141,7 +113,6 @@ function renderOwnerSelfBinding() {
 function closeAll() {
   document.querySelectorAll('.modal-overlay').forEach(node => { node.style.display = 'none'; });
   pendingAction = null; currentEditEmpId = null; currentEditDay = null; currentSettingsDay = null; currentReceiptDay = null;
-  scheduleEditMode=false;scheduleEditBase=null;scheduleEditChanges.clear();
 }
 function clearPrivateContent() {
   for (const id of ['header-row','body-row','h-row','b-row','infoModalName','receiptImagesContainer','legacy-receipts','resultImageContainer']) {
@@ -165,8 +136,7 @@ async function loadData() {
   }
   unsubscribe = subscribeSchedule(getDocId(), data => {
     if (ticket !== generation) return;
-    if(!scheduleEditMode) employees = data.employees;
-    banquets = data.banquets; ready = true; loadError = false;
+    employees = data.employees; banquets = data.banquets; ready = true; loadError = false;
     status(data.availabilityError ? 'Графік відкрито, але вихідні тимчасово недоступні (Firestore: availability).' : 'Дані актуальні', !!data.availabilityError); render(); renderOwnerSelfBinding(); if(admin)refreshOwnerUserDirectory();
     if($('personal-view')&&!$('personal-view').hidden)renderPersonalDashboard();
     if(!admin&&notificationTarget&&getDocId()===notificationTarget.month){focusNotificationDay(notificationTarget.day,notificationTarget.endDay,notificationTarget.days);history.replaceState(null,'',location.pathname+location.hash);}
@@ -236,8 +206,6 @@ window.dropEmployeeRow = (event, target) => {
   return saveEmployeeOrder(source.id, target, after, source.month);
 };
 window.changeMonth = dir => {
-  if(scheduleEditMode&&!confirm('Вийти з режиму редагування без збереження змін?'))return;
-  scheduleEditMode=false;scheduleEditBase=null;scheduleEditChanges.clear();
   currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + dir, 1);
   activeColDay = null; activeRowEmpId = null; initialScrollDone = false;
   document.querySelector('.table-wrapper').scrollLeft = 0;
@@ -284,8 +252,7 @@ window.handleCellClick = (id, day) => {
   if (!ready) return;
   const emp = findEmployee(id); if (!emp) return;
   if (admin) {
-    if(!scheduleEditMode){toast('Спочатку натисніть «Редагувати графік».');return;}
-    const hasShift = employeeWorksOnDay(emp,day);
+    const hasShift = emp.shifts.includes(day) || emp.shiftsFirst.includes(day) || emp.shiftsSecond.includes(day) || (emp.shiftsSoho||[]).includes(day) || (emp.shiftsSupra||[]).includes(day);
     currentEditEmpId = emp.id; currentEditDay = day;
     if (hasShift) show('shiftModal'); else window.setShiftType('full');
   } else if (isRedDotMode && boundEmployeeId && String(emp.id) === String(boundEmployeeId)) {
@@ -301,53 +268,16 @@ window.handleCellClick = (id, day) => {
   }
 };
 window.setShiftType = action(async type => {
-  if (!admin || !scheduleEditMode || currentEditEmpId === null || !currentEditDay) return;
-  const id=currentEditEmpId,day=Number(currentEditDay),emp=findEmployee(id);
-  if(!emp)throw new Error('Працівника вже видалено.');
-  for(const key of ['shifts','shiftsFirst','shiftsSecond','shiftsSoho','shiftsSupra'])emp[key]=(emp[key]||[]).filter(value=>value!==day);
-  const field={full:'shifts',first:'shiftsFirst',second:'shiftsSecond',soho:'shiftsSoho',supra:'shiftsSupra'}[type];
-  if(field)emp[field].push(day);
-  const original=scheduleEditBase?.find(item=>String(item.id)===String(id));
-  const key=String(id)+':'+day;
-  if(employeeShiftType(original,day)===type)scheduleEditChanges.delete(key);
-  else scheduleEditChanges.set(key,{id:String(id),day,type});
-  hide('shiftModal');render();
-});
-window.startScheduleEditing=()=>{
-  if(!admin||!allowed||!ready)return;
-  scheduleEditBase=JSON.parse(JSON.stringify(employees));scheduleEditChanges=new Map();scheduleEditMode=true;render();
-  toast('Режим редагування увімкнено. Зміни поки не збережені.');
-};
-window.cancelScheduleEditing=()=>{
-  if(!scheduleEditMode)return;
-  if(scheduleEditChanges.size&&!confirm('Скасувати всі незбережені зміни?'))return;
-  scheduleEditMode=false;scheduleEditChanges.clear();scheduleEditBase=null;loadData();
-};
-window.saveScheduleEditing=action(async()=>{
-  if(!admin||!scheduleEditMode||!scheduleEditChanges.size)return;
-  const month=getDocId(),changes=[...scheduleEditChanges.values()],days=[...new Set(changes.map(change=>change.day))].sort((a,b)=>a-b);
-  const editedEmployees=JSON.parse(JSON.stringify(employees)),baseEmployees=scheduleEditBase||[];
-  const affectedIds=new Set();
-  for(const day of days){
-    for(const employee of baseEmployees)if(employeeWorksOnDay(employee,day))affectedIds.add(String(employee.id));
-    for(const employee of editedEmployees)if(employeeWorksOnDay(employee,day))affectedIds.add(String(employee.id));
-  }
-  const committed=await updateSchedule(month,draft=>{
-    for(const change of changes){
-      const employee=draft.employees.find(item=>String(item.id)===change.id);
-      if(!employee)throw new Error('Один із працівників більше не існує. Оновіть графік і повторіть редагування.');
-      for(const key of ['shifts','shiftsFirst','shiftsSecond','shiftsSoho','shiftsSupra'])employee[key]=(employee[key]||[]).filter(day=>day!==change.day);
-      const field={full:'shifts',first:'shiftsFirst',second:'shiftsSecond',soho:'shiftsSoho',supra:'shiftsSupra'}[change.type];
-      if(field)employee[field].push(change.day);
-    }
+  if (!admin || currentEditEmpId === null || !currentEditDay) return;
+  const id = currentEditEmpId, day = currentEditDay, month = getDocId();
+  await updateSchedule(month, draft => {
+    const emp = draft.employees.find(e => String(e.id) === String(id));
+    if (!emp) throw new Error('Працівника вже видалено.');
+    for (const key of ['shifts','shiftsFirst','shiftsSecond','shiftsSoho','shiftsSupra']) emp[key] = emp[key].filter(d => d !== day);
+    const field = {full:'shifts',first:'shiftsFirst',second:'shiftsSecond',soho:'shiftsSoho',supra:'shiftsSupra'}[type];
+    if (field) emp[field].push(day);
   });
-  employees=committed.employees;banquets=committed.banquets;
-  scheduleEditMode=false;scheduleEditBase=null;scheduleEditChanges.clear();render();
-  const recipients=[...affectedIds];
-  try{
-    const summary=await notifySchedule(month,scheduleNoticeDays(days),recipients);
-    toast('Графік збережено. '+summary);
-  }catch(error){toast('Графік збережено, але push не надіслано: '+(error.message||'помилка сервісу.'),'error');}
+  recordChange(month,'shifts',day); hide('shiftModal');
 });
 window.addEmployee = action(async () => {
   if (!admin) return;
@@ -713,12 +643,12 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape')closeAll();}
             
             let banquetLabel = isBanquet ? `<span class="${dayEvent.type==='cleaning'?'cleaning-label':'banquet-label'}" title="${dayEvent.type==='cleaning'?'Генеральне прибирання':'Бенкет'}">${dayEvent.type==='cleaning'?'ГЕН.':'БЕНК.'}</span>` : '';
 
-                                headHtml += `<th data-day="${i}" class="${thClass}" onclick="handleHeaderClick(${i})"><div class="day-head-stack">
-                <span class="day-number">${i}</span>
-                <span class="day-weekday">${dayNames[dayIndex]}</span>
-                ${dutyMarkup(duty,isBanquet)}
+            headHtml += `<th data-day="${i}" class="${thClass}" style="line-height: 1.1; min-width: 50px; cursor: pointer;" onclick="handleHeaderClick(${i})">
+                <span class="day-number">${i}</span><br>
+                <span style="font-size: 0.65rem; font-weight: normal; opacity: 0.85;">${dayNames[dayIndex]}</span>
+                <span class="duty-text" style="${isBanquet ? 'color: white;' : ''}">${duty}</span>
                 ${banquetLabel}
-            </div></th>`;
+            </th>`;
         }
         head.innerHTML = headHtml;
 
@@ -793,12 +723,12 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape')closeAll();}
             
             let banquetLabel = isBanquet ? `<span class="${dayEvent.type==='cleaning'?'cleaning-label':'banquet-label'}" title="${dayEvent.type==='cleaning'?'Генеральне прибирання':'Бенкет'}">${dayEvent.type==='cleaning'?'ГЕН.':'БЕНК.'}</span>` : '';
 
-        headHtml += `<th data-day="${i}" class="${thClass}" onclick="openDaySettings(${i})"><div class="day-head-stack">
-                <span class="day-number">${i}</span>
-                <span class="day-weekday">${dayNames[dayIndex]}</span>
-                ${dutyMarkup(duty,isBanquet)}
+        headHtml += `<th data-day="${i}" class="${thClass}" style="line-height: 1.1; min-width: 50px; cursor: pointer;" onclick="openDaySettings(${i})">
+                <span class="day-number">${i}</span><br>
+                <span style="font-size: 0.65rem; font-weight: normal; opacity: 0.85;">${dayNames[dayIndex]}</span>
+                <span class="duty-text" style="${isBanquet ? 'color: white;' : ''}">${duty}</span>
                 ${banquetLabel}
-            </div></th>`;
+            </th>`;
         }
         head.innerHTML = headHtml;
 
