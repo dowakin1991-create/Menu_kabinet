@@ -15,17 +15,16 @@ self.addEventListener('push', event => {
       return self.registration.showNotification(title,{body,icon:new URL('IMG_9802.png',self.registration.scope).href,tag:'kabinet-account-'+data.accountEvent+'-'+Date.now(),data:{target}});
     }
     const month=typeof data?.month==='string'&&/^20\d\d-(0[1-9]|1[0-2])$/.test(data.month)?data.month:null;
-    const kinds={'schedule-added':'Графік додано',schedule:'Графік змінено',banquet:'🎉 Заплановано бенкет',cleaning:'🧹 Заплановано генеральне прибирання','cancel-banquet':'Бенкет скасовано','cancel-cleaning':'Генеральне прибирання скасовано'};
+    const kinds={'schedule-added':'Вас додано у графік','schedule-removed':'Вас видалено з графіка',schedule:'Графік змінено',banquet:'🎉 Заплановано бенкет',cleaning:'🧹 Заплановано генеральне прибирання','cancel-banquet':'Бенкет скасовано','cancel-cleaning':'Генеральне прибирання скасовано'};
     const notices=Array.isArray(data?.notices)?data.notices.filter(n=>month&&n&&Object.hasOwn(kinds,n.kind)&&Number.isInteger(n.day)&&n.day>0&&n.day<=new Date(Number(month.slice(0,4)),Number(month.slice(5,7)),0).getDate()&&(!n.endDay||(['schedule','schedule-added'].includes(n.kind)&&Number.isInteger(n.endDay)&&n.endDay>=n.day&&n.endDay<=new Date(Number(month.slice(0,4)),Number(month.slice(5,7)),0).getDate()))).slice(0,31):[];
     if(!notices.length) return self.registration.showNotification('KABINET',{body:'Графік оновлено. Відкрийте кабінет, щоб переглянути зміни.',icon:new URL('IMG_9802.png',self.registration.scope).href,tag:'kabinet-schedule',renotify:true});
     const monthNames=['січень','лютий','березень','квітень','травень','червень','липень','серпень','вересень','жовтень','листопад','грудень'];
     const lines=notices.map(({kind,day,endDay})=>{
       const dateText=kind==='schedule'&&endDay>day
         ? `з ${String(day).padStart(2,'0')}.${month.slice(5,7)} по ${String(endDay).padStart(2,'0')}.${month.slice(5,7)}`
-        : kind==='schedule-added'&&endDay
-          ? `${monthNames[Number(month.slice(5,7))-1]} ${String(day).padStart(2,'0')}-${String(endDay).padStart(2,'0')}`
-          : `${String(day).padStart(2,'0')}.${month.slice(5,7)}`;
-      return `${kinds[kind]} ${['schedule-added','banquet','cleaning'].includes(kind)?'на ':''}${dateText}.`;
+        : `${String(day).padStart(2,'0')}.${month.slice(5,7)}`;
+      if(kind==='schedule-added'||kind==='schedule-removed')return `${kinds[kind]} ${dateText}.`;
+      return `${kinds[kind]} ${['banquet','cleaning'].includes(kind)?'на ':''}${dateText}.`;
     });
     const target=new URL('index.html',self.registration.scope);
     target.searchParams.set('month',month);
