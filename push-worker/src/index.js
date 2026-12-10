@@ -84,23 +84,47 @@ export function createHandler(deps={authenticate,access,document,buildPushPayloa
           if(item.endDay !== undefined && (!['schedule','schedule-added'].includes(item.kind)||!Number.isInteger(item.endDay)||item.endDay<item.day||item.endDay>daysInMonth))throw new ApiError('invalid-argument','Некоректний діапазон дат.');
            return {kind:item.kind,day:item.day,...(['schedule','schedule-added'].includes(item.kind)&&item.endDay!==undefined?{endDay:item.endDay}: {})};
         });
-        if(!await deps.document(env,`schedules/${data.month}`))throw new ApiError('failed-precondition','Спочатку збережіть графік.');
+        const schedule=await deps.document(env,`schedules/${data.month}`);
+        if(!schedule)throw new ApiError('failed-precondition','Спочатку збережіть графік.');
+        let targetUids=null;
+        if(data.targetEmployeeIds!==undefined) {
+          if(!Array.isArray(data.targetEmployeeIds)||data.targetEmployeeIds.length>100||data.targetEmployeeIds.some(id=>typeof id!=='string'||!id||id.length>128||id.includes('/')))throw new ApiError('invalid-argument','Некоректний список працівників.');
+          const roster=new Set((Array.isArray(schedule.employees)?schedule.employees:[]).map(employee=>String(employee?.id??'')));
+          const ids=[...new Set(data.targetEmployeeIds)];
+          if(ids.some(id=>!roster.has(id)))throw new ApiError('invalid-argument','Працівник не належить до цього графіка.');
+          targetUids=new Set();
+          for(const id of ids) {
+            const binding=await deps.document(env,`employeeAccess/${encodeURIComponent(id)}`);
+            if(typeof binding?.uid==='string'&&binding.uid)targetUids.add(binding.uid);
+          }
+        }
         const now=Date.now();
         const rate=await db.prepare("INSERT INTO rate(id,at) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET at=excluded.at WHERE rate.at < ? RETURNING at").bind(`team-${uid}`,now,now-5000).first();
         if(!rate)throw new ApiError('resource-exhausted','Зачекайте кілька секунд перед наступною розсилкою.',429);
         const count=await db.prepare('SELECT COUNT(*) AS n FROM devices').first();
         if(count.n>500)throw new ApiError('resource-exhausted','Перевищено ліміт пристроїв команди.',429);
         const jobId=crypto.randomUUID();
-        await db.batch([
+        const statements=[
           db.prepare('DELETE FROM deliveries WHERE job IN (SELECT id FROM jobs WHERE expires < ?)').bind(now),
           db.prepare('DELETE FROM job_payload WHERE job IN (SELECT id FROM jobs WHERE expires < ?)').bind(now),
           db.prepare('DELETE FROM jobs WHERE expires < ?').bind(now),
           db.prepare('INSERT INTO jobs(id,owner,expires) VALUES(?,?,?)').bind(jobId,uid,now+600000),
-          db.prepare('INSERT INTO job_payload(job,month,notices) VALUES(?,?,?)').bind(jobId,data.month,JSON.stringify(notices)),
-          db.prepare('INSERT INTO deliveries(job,idx,device) SELECT ?,ROW_NUMBER() OVER (ORDER BY id)-1,id FROM devices').bind(jobId)
-        ]);
+          db.prepare('INSERT INTO job_payload(job,month,notices) VALUES(?,?,?)').bind(jobId,data.month,JSON.stringify(notices))
+        ];
+        if(targetUids===null) {
+          statements.push(db.prepare('INSERT INTO deliveries(job,idx,device) SELECT ?,ROW_NUMBER() OVER (ORDER BY id)-1,id FROM devices').bind(jobId));
+        } else {
+          const devices=new Set();
+          for(const targetUid of targetUids) {
+            const found=await db.prepare('SELECT id FROM devices WHERE uid=? LIMIT 10').bind(targetUid).all();
+            for(const device of found.results||[])devices.add(device.id);
+          }
+          let index=0;
+          for(const deviceId of devices)statements.push(db.prepare('INSERT INTO deliveries(job,idx,device) VALUES(?,?,?)').bind(jobId,index++,deviceId));
+        }
+        await db.batch(statements);
         const total=await db.prepare('SELECT COUNT(*) AS n FROM deliveries WHERE job=?').bind(jobId).first();
-        return reply({jobId,total:total.n});
+        return reply({jobId,total:total.n,targeted:targetUids!==null});
       }
       // One push per request keeps encryption and subrequests within Free plan limits.
       if(typeof data.jobId!=='string'||!Number.isInteger(data.index)||data.index<0||data.index>=500)throw new ApiError('invalid-argument','Некоректне надсилання.');
