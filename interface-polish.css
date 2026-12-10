@@ -372,3 +372,8 @@ body[data-page] .table-wrapper thead th:not(:first-child) {
   .schedule-day-header {min-height:94px;grid-template-rows:1.3em 1.1em 23px minmax(1.1em,auto) 13px}
   .schedule-duty-icon {height:23px;min-height:23px;font-size:21px}
 }
+
+.schedule-day-header .duty-text{color:#f1c40f}
+.schedule-day-header .banquet-th .duty-text,
+.banquet-th .schedule-day-header .duty-text,
+.cleaning-th .schedule-day-header .duty-text{color:#fff}
