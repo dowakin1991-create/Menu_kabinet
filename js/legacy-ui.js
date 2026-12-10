@@ -224,6 +224,8 @@ window.dropEmployeeRow = (event, target) => {
   return saveEmployeeOrder(source.id, target, after, source.month);
 };
 window.changeMonth = dir => {
+  if(scheduleEditMode&&!confirm('Вийти з режиму редагування без збереження змін?'))return;
+  scheduleEditMode=false;scheduleEditBase=null;scheduleEditChanges.clear();
   currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + dir, 1);
   activeColDay = null; activeRowEmpId = null; initialScrollDone = false;
   document.querySelector('.table-wrapper').scrollLeft = 0;
