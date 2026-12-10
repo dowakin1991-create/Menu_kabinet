@@ -123,9 +123,9 @@ export async function disconnectPush() {
 export async function sendAccountEvent(event,uid) {
   return call('accountAlert',{event,uid});
 }
-export async function notifySchedule(month, notices) {
+export async function notifySchedule(month, notices, targetEmployeeIds = undefined) {
   try {
-    const job = await call('pushSchedule', {month, notices});
+    const job = await call('pushSchedule', {month, notices, ...(targetEmployeeIds===undefined?{}:{targetEmployeeIds})});
     const result = {accepted:0,failed:0,removed:0};
     const diagnostics = new Set();
     let index = 0;
@@ -149,7 +149,7 @@ export async function notifySchedule(month, notices) {
       }
     }));
     let summary;
-    if (!result.accepted && !result.failed) summary='Немає активних підписок. Працівники мають увімкнути сповіщення на своїх пристроях.';
+    if (job.targeted && job.total===0) summary='Немає прив’язаних працівників зі змінами в обрані дні.';\n    else if (!result.accepted && !result.failed) summary='Немає активних підписок. Працівники мають увімкнути сповіщення на своїх пристроях.';
     else summary=`Передано службі сповіщень: ${result.accepted}. Помилок: ${result.failed}.`;
     if (diagnostics.size) summary+=' Код: '+[...diagnostics].join(', ')+'.';
     message(summary);
