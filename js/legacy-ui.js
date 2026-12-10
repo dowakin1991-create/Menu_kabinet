@@ -486,18 +486,32 @@ function renderPhotos(container,month,day,banquet,editable) {
   }
 }
 
+// Only shifts physically worked in this cabinet count for banquet notifications.
+// SOHO and SUPRA are shifts at other venues and must never be included.
+function cabinetShiftEmployeeIds(day) {
+  const targetDay=Number(day);
+  return employees
+    .filter(employee=>['shifts','shiftsFirst','shiftsSecond'].some(field=>
+      Array.isArray(employee[field])&&employee[field].some(value=>Number(value)===targetDay)
+    ))
+    .map(employee=>String(employee.id))
+    .filter(Boolean);
+}
+
 window.shareBanquet = action(async () => {
   const day=Number(currentSettingsDay),month=getDocId(),banquet=banquets[day];
   if(!allowed || !isAdmin(currentUser()) || !day || !banquet?.active || banquet.type==='cleaning')return;
   try {
-    const summary=await notifySchedule(month,[{kind:'banquet',day}]);
+    const recipients=cabinetShiftEmployeeIds(day);
+    const summary=await notifySchedule(month,[{kind:'banquet',day}],recipients);
     toast(summary);
   } catch(error) { toast(error.message||'Не вдалося сповістити команду.','error'); }
 });
 
 async function notifyTeamEvent(month,kind,day) {
   try {
-    const summary=await notifySchedule(month,[{kind,day}]);
+    const recipients=['banquet','cancel-banquet'].includes(kind)?cabinetShiftEmployeeIds(day):undefined;
+    const summary=await notifySchedule(month,[{kind,day}],recipients);
     toast(summary);
   } catch(error) {
     toast('Подію збережено, але push не надіслано: '+(error.message||'помилка сервісу сповіщень.'),'error');
