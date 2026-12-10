@@ -46,6 +46,11 @@ function status(text, error = false) {
   $('connection-status').className = error ? 'error' : '';
   $('retry-load').hidden = !error;
 }
+function emptyMessage(){
+  if(loadError)return 'Не вдалося завантажити графік. Натисніть «Повторити».';
+  if(!ready)return 'Завантаження графіка…';
+  return 'Працівників ще не додано.';
+}
 function render() {
   $('month-label').textContent = `${monthNames[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
   if (admin) { renderScheduleEditControls(); renderAdmin(); } else renderIndex();
