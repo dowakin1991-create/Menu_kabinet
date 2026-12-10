@@ -302,7 +302,10 @@ window.setShiftType = action(async type => {
   for(const key of ['shifts','shiftsFirst','shiftsSecond','shiftsSoho','shiftsSupra'])emp[key]=(emp[key]||[]).filter(value=>value!==day);
   const field={full:'shifts',first:'shiftsFirst',second:'shiftsSecond',soho:'shiftsSoho',supra:'shiftsSupra'}[type];
   if(field)emp[field].push(day);
-  const original=scheduleEditBase?.find(item=>String(item.id)===String(id));\n  const key=String(id)+':'+day;\n  if(employeeShiftType(original,day)===type)scheduleEditChanges.delete(key);\n  else scheduleEditChanges.set(key,{id:String(id),day,type});
+  const original=scheduleEditBase?.find(item=>String(item.id)===String(id));
+  const key=String(id)+':'+day;
+  if(employeeShiftType(original,day)===type)scheduleEditChanges.delete(key);
+  else scheduleEditChanges.set(key,{id:String(id),day,type});
   hide('shiftModal');render();
 });
 window.startScheduleEditing=()=>{
