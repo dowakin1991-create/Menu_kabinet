@@ -77,8 +77,20 @@ test('compact event badges fit schedule cells and new-schedule dropdown is remov
  assert.match(ui,/await notifyTeamEvent\(month,oldType==='cleaning'\?'cancel-cleaning':'cancel-banquet'/);
  for(const html of [admin,viewer]){
    assert.match(html,/event-labels\.css\?v=20261110\.1/);
-            assert.match(html,/js\/legacy-ui\.js\?v=20261203\.5/);
+            assert.match(html,/js\/legacy-ui\.js\?v=20261210\.batch1/);
  }
  assert.match(css,/max-width:calc\(100% - 2px\)/);
  assert.match(css,/white-space:nowrap/);
+});
+
+test('admin batch edit is staged, saved once and can be cancelled',()=>{
+ const admin=fs.readFileSync(path.join(root,'admin.html'),'utf8');
+ const ui=fs.readFileSync(path.join(root,'js/legacy-ui.js'),'utf8');
+ for(const id of ['schedule-edit-start','schedule-edit-save','schedule-edit-cancel','schedule-edit-state'])assert(admin.includes('id="'+id+'"'));
+ assert.match(ui,/window\.startScheduleEdit=/);
+ assert.match(ui,/window\.saveScheduleEdit=action\(async\(\)=>/);
+ assert.match(ui,/window\.cancelScheduleEdit=/);
+ assert.match(ui,/await updateSchedule\(month,draft=>/);
+ assert.match(ui,/Цей день уже змінив інший адміністратор/);
+ assert.match(ui,/targetEmployeeIds:recipients/);
 });

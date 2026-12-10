@@ -20,12 +20,12 @@ await db.exec(await readFile(new URL('../schema.sql',import.meta.url),'utf8'));
 after(()=>sqlite.close());
 const origin='https://dowakin1991-create.github.io';
 const env={DB:db,ALLOWED_ORIGIN:origin,FIREBASE_SERVICE_ACCOUNT:'mock',VAPID_JSON:JSON.stringify({publicKey:'public',privateKey:'secret'})};
-let revoked=false,sendCount=0,providerStatus=201,encryptionFails=false;
+let revoked=false,sendCount=0,providerStatus=201,encryptionFails=false,lastPayloadData=null;
 const documents=new Map([['schedules/2026-10',{employees:[]}]]);
 const handler=createHandler({
  authenticate:async(req,env,admin)=>{const uid=req.headers.get('Authorization');if(!uid)throw new ApiError('unauthenticated','Login',401);if(uid==='outsider'||(admin&&uid!=='owner'))throw new ApiError('permission-denied','Denied',403);return uid;},
  access:async(_,uid)=>uid==='owner'||(uid==='worker'&&!revoked),document:async(_,path)=>documents.get(path)||null,
- buildPushPayload:async()=>{if(encryptionFails)throw new TypeError('sensitive data');return {method:'POST',body:'encrypted'}},send:async()=>{sendCount++;return new Response(providerStatus===403?JSON.stringify({reason:'BadJwtToken',private:'sensitive data'}):null,{status:providerStatus})}
+ buildPushPayload:async(payload)=>{lastPayloadData=payload.data;if(encryptionFails)throw new TypeError('sensitive data');return {method:'POST',body:'encrypted'}},send:async()=>{sendCount++;return new Response(providerStatus===403?JSON.stringify({reason:'BadJwtToken',private:'sensitive data'}):null,{status:providerStatus})}
 });
 const call=async(route,uid,data={},customOrigin=origin)=>{
  const response=await handler(new Request('https://push.example/'+route,{method:'POST',headers:{Origin:customOrigin,...(uid?{Authorization:uid}:{}),'Content-Type':'application/json'},body:JSON.stringify(data)}),env);
@@ -94,4 +94,23 @@ test('targeted schedule jobs include only devices belonging to affected roster e
  await db.prepare("UPDATE rate SET at=0 WHERE id='team-owner'").run();
  const invalid=await call('pushSchedule','owner',{month:'2026-10',notices:[{kind:'schedule',day:15}],targetEmployeeIds:['not-on-roster']});
  assert.equal(invalid.status,400);
+});
+
+test('per-day targeted notices are filtered to each employee before push encryption',async()=>{
+ revoked=false;providerStatus=201;encryptionFails=false;lastPayloadData=null;
+ documents.set('schedules/2026-10',{employees:[{id:'worker-a',shifts:[15],shiftsFirst:[],shiftsSecond:[]},{id:'worker-b',shifts:[],shiftsFirst:[16],shiftsSecond:[]}]});
+ documents.set('employeeAccess/worker-a',{uid:'worker'});
+ documents.set('employeeAccess/worker-b',{uid:'owner'});
+ await db.prepare("UPDATE rate SET at=0 WHERE id='team-owner'").run();
+ const job=await call('pushSchedule','owner',{month:'2026-10',notices:[
+  {kind:'schedule',day:15,targetEmployeeIds:['worker-a']},
+  {kind:'schedule',day:16,targetEmployeeIds:['worker-b']}
+ ]});
+ assert.equal(job.status,200);
+ const delivery=await call('pushDeliver','owner',{jobId:job.body.jobId,index:0});
+ assert.equal(delivery.body.accepted,1);
+ const payload=JSON.parse(lastPayloadData);
+ assert.deepEqual(payload.notices,[{kind:'schedule',day:15}]);
+ assert.ok(!lastPayloadData.includes('worker-a'));
+ assert.ok(!lastPayloadData.includes('_targetUids'));
 });
