@@ -329,7 +329,7 @@ window.saveScheduleEdit=action(async()=>{
   for(const day of new Set(changes.map(item=>item.day)))recordChange(month,'shifts',day);
   window.cancelScheduleEdit();
   if(notices.length) {
-    try {const summary=await notifySchedule(month,notices);toast('Графік збережено. '+summary);}
+    try {const allRecipients=[...new Set(notices.flatMap(item=>item.targetEmployeeIds||[]))];const summary=await notifySchedule(month,notices,allRecipients);toast('Графік збережено. '+summary);}
     catch(error){toast('Графік збережено, але сповіщення не надіслано: '+(error.message||'помилка сервісу.'),'error');}
   } else toast('Графік збережено.');
 });
