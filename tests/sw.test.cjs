@@ -26,8 +26,8 @@ test('change push bundles updates and navigates to all affected days',async()=>{
 });
 test('November schedule notice includes the correct month',async()=>{
  const x=setup();let wait;
- x.handlers.push({data:{json:()=>({month:'2026-11',notices:[{kind:'schedule-added',day:1,endDay:15}]})},waitUntil:p=>wait=p});
- await wait;assert.match(x.shown[0].options.body,/листопад 01-15/);
+ x.handlers.push({data:{json:()=>({month:'2026-11',notices:[{kind:'schedule-added',day:1},{kind:'schedule-added',day:15}]})},waitUntil:p=>wait=p});
+ await wait;assert.match(x.shown[0].options.body,/Вас додано у графік 01\.11\.[\s\S]*Вас додано у графік 15\.11\./);
 });
 
 test('push notification cannot navigate outside the app scope',async()=>{

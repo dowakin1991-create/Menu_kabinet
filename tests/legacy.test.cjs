@@ -77,7 +77,7 @@ test('compact event badges fit schedule cells and new-schedule dropdown is remov
  assert.match(ui,/await notifyTeamEvent\(month,oldType==='cleaning'\?'cancel-cleaning':'cancel-banquet'/);
  for(const html of [admin,viewer]){
    assert.match(html,/event-labels\.css\?v=20261110\.1/);
-            assert.match(html,/js\/legacy-ui\.js\?v=20261210\.batch2/);
+            assert.match(html,/js\/legacy-ui\.js\?v=20261210\.batch3/);
  }
  assert.match(css,/max-width:calc\(100% - 2px\)/);
  assert.match(css,/white-space:nowrap/);
@@ -92,7 +92,9 @@ test('admin batch edit is staged, saved once and can be cancelled',()=>{
  assert.match(ui,/window\.cancelScheduleEdit=/);
  assert.match(ui,/await updateSchedule\(month,draft=>/);
  assert.match(ui,/Цей день уже змінив інший адміністратор/);
- assert.match(ui,/targetEmployeeIds:recipients/);
+ assert.match(ui,/kind:'schedule-added',day:change\.day,targetEmployeeIds:\[id\]/);
+ assert.match(ui,/kind:'schedule-removed',day:change\.day,targetEmployeeIds:\[id\]/);
+ assert.match(ui,/notifySchedule\(month,notices,allRecipients\)/);
  // The visible table and repeated cell taps must use the staged draft while editing.
  assert.match(ui,/const displayEmployees = scheduleEditMode \? scheduleEditDraft : employees;/);
  assert.match(ui,/body\.innerHTML = displayEmployees\.map/);
