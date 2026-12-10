@@ -20,9 +20,11 @@ self.addEventListener('push', event => {
     if(!notices.length) return self.registration.showNotification('KABINET',{body:'Графік оновлено. Відкрийте кабінет, щоб переглянути зміни.',icon:new URL('IMG_9802.png',self.registration.scope).href,tag:'kabinet-schedule',renotify:true});
     const monthNames=['січень','лютий','березень','квітень','травень','червень','липень','серпень','вересень','жовтень','листопад','грудень'];
     const lines=notices.map(({kind,day,endDay})=>{
-      const dateText=kind==='schedule-added'&&endDay
-        ? `${monthNames[Number(month.slice(5,7))-1]} ${String(day).padStart(2,'0')}-${String(endDay).padStart(2,'0')}`
-        : `${String(day).padStart(2,'0')}.${month.slice(5,7)}`;
+      const dateText=kind==='schedule'&&endDay>day
+        ? `з ${String(day).padStart(2,'0')}.${month.slice(5,7)} по ${String(endDay).padStart(2,'0')}.${month.slice(5,7)}`
+        : kind==='schedule-added'&&endDay
+          ? `${monthNames[Number(month.slice(5,7))-1]} ${String(day).padStart(2,'0')}-${String(endDay).padStart(2,'0')}`
+          : `${String(day).padStart(2,'0')}.${month.slice(5,7)}`;
       return `${kinds[kind]} ${['schedule-added','banquet','cleaning'].includes(kind)?'на ':''}${dateText}.`;
     });
     const target=new URL('index.html',self.registration.scope);
