@@ -47,7 +47,22 @@ function status(text, error = false) {
 }
 function render() {
   $('month-label').textContent = `${monthNames[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
-  if (admin) renderAdmin(); else renderIndex();
+  if (admin) { renderScheduleEditControls(); renderAdmin(); } else renderIndex();
+}
+function renderScheduleEditControls(){
+  const start=$('schedule-edit-start'),save=$('schedule-edit-save'),cancel=$('schedule-edit-cancel'),status=$('schedule-edit-status');
+  if(!start||!save||!cancel)return;
+  start.hidden=scheduleEditMode;save.hidden=!scheduleEditMode;cancel.hidden=!scheduleEditMode;
+  save.disabled=!scheduleEditChanges.size;
+  if(status)status.textContent=scheduleEditMode?(scheduleEditChanges.size?`Незбережених змін: ${scheduleEditChanges.size}.`:'Режим редагування. Натискайте на клітинки графіка.'):'Зміни графіка зберігаються після натискання «Зберегти».';
+}
+function employeeWorksOnDay(employee,day){
+  return ['shifts','shiftsFirst','shiftsSecond','shiftsSoho','shiftsSupra'].some(key=>(employee?.[key]||[]).includes(day));
+}
+function scheduleNoticeDays(days){
+  const notices=[];
+  for(let i=0;i<days.length;){const start=days[i];let end=start;while(i+1<days.length&&days[i+1]===end+1){i++;end=days[i];}notices.push({kind:'schedule',day:start,...(end>start?{endDay:end}:{})});i++;}
+  return notices;
 }
 let notificationFocusTimer;
 function focusNotificationDay(day,endDay=day,days=null) {
@@ -678,7 +693,7 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape')closeAll();}
             
             let banquetLabel = isBanquet ? `<span class="${dayEvent.type==='cleaning'?'cleaning-label':'banquet-label'}" title="${dayEvent.type==='cleaning'?'Генеральне прибирання':'Бенкет'}">${dayEvent.type==='cleaning'?'ГЕН.':'БЕНК.'}</span>` : '';
 
-                                headHtml += `<th data-day="${i}" class="${thClass}" onclick="openDaySettings(${i})"><div class="day-head-stack">
+                                headHtml += `<th data-day="${i}" class="${thClass}" onclick="handleHeaderClick(${i})"><div class="day-head-stack">
                 <span class="day-number">${i}</span>
                 <span class="day-weekday">${dayNames[dayIndex]}</span>
                 ${dutyMarkup(duty,isBanquet)}
@@ -758,12 +773,12 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape')closeAll();}
             
             let banquetLabel = isBanquet ? `<span class="${dayEvent.type==='cleaning'?'cleaning-label':'banquet-label'}" title="${dayEvent.type==='cleaning'?'Генеральне прибирання':'Бенкет'}">${dayEvent.type==='cleaning'?'ГЕН.':'БЕНК.'}</span>` : '';
 
-        headHtml += `<th data-day="${i}" class="${thClass}" style="line-height: 1.1; min-width: 50px; cursor: pointer;" onclick="openDaySettings(${i})">
-                <span class="day-number">${i}</span><br>
-                <span style="font-size: 0.65rem; font-weight: normal; opacity: 0.85;">${dayNames[dayIndex]}</span>
-                <span class="duty-text" style="${isBanquet ? 'color: white;' : ''}">${duty}</span>
+        headHtml += `<th data-day="${i}" class="${thClass}" onclick="openDaySettings(${i})"><div class="day-head-stack">
+                <span class="day-number">${i}</span>
+                <span class="day-weekday">${dayNames[dayIndex]}</span>
+                ${dutyMarkup(duty,isBanquet)}
                 ${banquetLabel}
-            </th>`;
+            </div></th>`;
         }
         head.innerHTML = headHtml;
 
