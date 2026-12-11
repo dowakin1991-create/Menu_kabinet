@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>KABINET - Графік</title>
     
     <link rel="icon" type="image/png" href="IMG_9802.png">
@@ -163,6 +163,7 @@
 <link rel="stylesheet" href="event-labels.css?v=20261110.1">
 <link rel="stylesheet" href="interface-polish.css?v=20261110.3">
 <link rel="stylesheet" href="desktop-stability.css?v=20261110.rollback1">
+<link rel="stylesheet" href="accessible-layout.css?v=20261211.1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="IMG_9802.png">
 <meta name="theme-color" content="#173e3a">
@@ -224,10 +225,12 @@
 
     <details id="push-panel" class="account-panel push-panel" hidden>
       <summary id="push-bell" aria-label="Налаштування сповіщень" title="Сповіщення"><span id="push-bell-icon" aria-hidden="true">🔕</span><span id="push-summary-state" class="visually-hidden">Налаштувати</span></summary>
-      <p id="push-status" role="status" aria-live="polite"></p>
-      <div class="push-actions"><button id="push-enable" type="button" disabled>Увімкнути сповіщення</button>
-      <button id="push-disable" type="button" hidden>Вимкнути на цьому пристрої</button>
-      <button id="push-retry" type="button" class="text-button">Перевірити знову</button></div>
+      <div class="push-popover-content">
+        <p id="push-status" role="status" aria-live="polite"></p>
+        <div class="push-actions"><button id="push-enable" type="button" disabled>Увімкнути сповіщення</button>
+        <button id="push-disable" type="button" hidden>Вимкнути на цьому пристрої</button>
+        <button id="push-retry" type="button" class="text-button">Перевірити знову</button></div>
+      </div>
     </details>
     </div>
     <div id="private-schedule" hidden>
