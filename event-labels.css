@@ -21,3 +21,18 @@
 }
 .table-wrapper thead th .banquet-label {color:#b65300;}
 .table-wrapper thead th .cleaning-label {color:#a50063;}
+
+
+/* Event tags sit optically higher and align with the duty caption. */
+.table-wrapper thead th .schedule-event-slot {
+  overflow: visible;
+  transform: translateY(-3px);
+}
+.table-wrapper thead th .banquet-label,
+.table-wrapper thead th .cleaning-label {
+  position: relative;
+  top: -1px;
+  padding-top: 1px !important;
+  padding-bottom: 1px !important;
+  line-height: 1.05 !important;
+}
