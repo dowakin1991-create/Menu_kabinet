@@ -222,7 +222,7 @@ body[data-page="admin"] #push-panel{display:none!important}
         <div class="logo-block">
             <div>
                 <span id="role-badge" class="admin-badge" hidden></span>
-                <img src="IMG_9802.png" alt="Logo" class="logo">
+                <span class="logo-status-wrap"><img src="IMG_9802.png" alt="Logo" class="logo"><span id="push-status-dot" class="push-status-dot" data-state="off" role="img" aria-label="Сповіщення вимкнені" title="Сповіщення вимкнені"></span></span>
             </div>
         </div>
         <div class="month-selector">
@@ -254,12 +254,13 @@ body[data-page="admin"] #push-panel{display:none!important}
     <div class="admin-schedule-actions">
       <div class="schedule-edit-toolbar" role="group" aria-label="Редагування графіка">
         <button id="schedule-edit-start" type="button" onclick="startScheduleEdit()">✏️ Редагувати графік</button>
-        <button id="schedule-edit-save" type="button" onclick="saveScheduleEdit()" hidden>💾 Зберегти</button>
-        <button id="schedule-edit-cancel" type="button" onclick="cancelScheduleEdit()" hidden>Скасувати</button>
+        <button id="schedule-edit-save" type="button" onclick="saveScheduleEdit()" aria-label="Зберегти зміни" title="Зберегти" hidden>💾</button>
+        <button id="schedule-edit-cancel" type="button" onclick="cancelScheduleEdit()" aria-label="Скасувати редагування" title="Скасувати" hidden>↩️</button>
         <span id="schedule-edit-state" role="status" aria-live="polite"></span>
       </div>
-      <details class="admin-tools-panel"><summary>Інструменти графіка <span class="tools-chevron" aria-hidden="true">⌄</span></summary>
-    <div class="admin-controls">
+      <details id="admin-tools-panel" class="admin-tools-panel"><summary>Інструменти графіка <span class="tools-chevron" aria-hidden="true">⌄</span></summary>
+    <div class="admin-controls" role="dialog" aria-modal="true" aria-label="Інструменти графіка">
+      <button id="admin-tools-close" class="admin-tools-close" type="button" aria-label="Закрити інструменти графіка" title="Закрити">×</button>
       
         <div class="input-group">
             <input type="text" id="newEmpName" placeholder="Введіть ім'я">
