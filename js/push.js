@@ -79,7 +79,7 @@ function draw(enabled = false) {
         ?'Отримувати повідомлення про зміни графіка на цьому пристрої.'
         :'Потрібне налаштування пристрою або дозвіл браузера. Деталі нижче.';
     if(state) state.textContent=enabled?'УВІМК.':'ВИМК.';
-    toggle.dataset.state=enabled?'on':'off';
+    toggle.setAttribute?.('data-state',enabled?'on':'off');
     toggle.setAttribute('aria-pressed',String(enabled));
     toggle.disabled=busy||(!enabled&&!publicKey);
   }
