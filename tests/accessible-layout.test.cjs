@@ -11,7 +11,7 @@ test('both pages allow system zoom and load final accessible layout overrides',(
     assert.doesNotMatch(html,/maximum-scale=1|user-scalable=no/);
     assert.match(html,/accessible-layout\.css\?v=20261211\.1/);
     assert(html.indexOf('accessible-layout.css')>html.indexOf('desktop-stability.css'));
-    assert.match(html,/class="push-popover-content"/);
+    assert.match(html,/id="push-toggle"/);
   }
 });
 
