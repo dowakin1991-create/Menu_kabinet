@@ -795,3 +795,146 @@ body[data-page] .account-menu-actions > #push-panel > #push-toggle {
     max-height: 88px !important;
   }
 }
+
+
+/*
+ * Account menu actions deliberately reuse the visual language of
+ * #admin-link.admin-open-button. One shared rule replaces the old card variants.
+ */
+body[data-page="index"] .account-menu-actions {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-auto-rows: 1fr !important;
+  align-items: stretch !important;
+  gap: 9px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 12px 0 !important;
+}
+body[data-page="index"] .account-menu-actions > #request-admin,
+body[data-page="index"] .account-menu-actions > #push-panel,
+body[data-page="index"] .account-menu-actions > #worker-logout,
+body[data-page="index"] .account-menu-actions > #push-panel > #push-toggle {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 9px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 68px !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 10px 16px !important;
+  box-sizing: border-box !important;
+  border: 1px solid #176f79 !important;
+  border-radius: 13px !important;
+  background: #177381 !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  font-family: inherit !important;
+  font-size: .9rem !important;
+  font-weight: 750 !important;
+  line-height: 1.25 !important;
+  text-align: left !important;
+  text-decoration: none !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+body[data-page="index"] .account-menu-actions > #push-panel {
+  display: flex !important;
+  flex-direction: column !important;
+  align-self: stretch !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 13px !important;
+  background: transparent !important;
+  overflow: visible !important;
+}
+body[data-page="index"] .account-menu-actions > #push-panel > #push-toggle {
+  flex: 1 1 auto !important;
+  cursor: pointer !important;
+}
+body[data-page="index"] .account-menu-actions .account-menu-action-copy {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  gap: 3px !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: visible !important;
+  text-align: left !important;
+}
+body[data-page="index"] .account-menu-actions .account-menu-action-copy strong {
+  display: block !important;
+  max-width: 100% !important;
+  color: #fff !important;
+  font-family: inherit !important;
+  font-size: .88rem !important;
+  font-weight: 750 !important;
+  line-height: 1.22 !important;
+  overflow-wrap: anywhere !important;
+}
+body[data-page="index"] .account-menu-actions .account-menu-action-copy small {
+  display: block !important;
+  max-width: 100% !important;
+  color: rgba(255,255,255,.82) !important;
+  font-family: inherit !important;
+  font-size: .68rem !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  overflow-wrap: anywhere !important;
+}
+body[data-page="index"] .account-menu-actions .account-menu-action-mark {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 38px !important;
+  margin: 0 !important;
+  color: #fff !important;
+  font-size: .68rem !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+body[data-page="index"] .account-menu-actions > #worker-logout,
+body[data-page="index"] .account-menu-actions > #worker-logout .account-menu-action-copy strong,
+body[data-page="index"] .account-menu-actions > #worker-logout .account-menu-action-copy small,
+body[data-page="index"] .account-menu-actions > #worker-logout .account-menu-action-mark {
+  border-color: #176f79 !important;
+  background-color: #177381 !important;
+  color: #fff !important;
+}
+body[data-page="index"] .account-menu-actions > #push-panel > #push-status {
+  margin: 5px 3px 0 !important;
+  color: var(--text-muted, #74808b) !important;
+  font-size: .68rem !important;
+  line-height: 1.35 !important;
+}
+body[data-page="index"] .account-menu-actions > #push-panel > #push-toggle:disabled {
+  opacity: .78 !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  body[data-page="index"] .account-menu-actions > #request-admin:hover,
+  body[data-page="index"] .account-menu-actions > #push-panel > #push-toggle:hover,
+  body[data-page="index"] .account-menu-actions > #worker-logout:hover {
+    background: #115761 !important;
+    border-color: #115761 !important;
+  }
+}
+body[data-page="index"] .account-menu-actions > #request-admin:active,
+body[data-page="index"] .account-menu-actions > #push-panel > #push-toggle:active,
+body[data-page="index"] .account-menu-actions > #worker-logout:active {
+  background: #115761 !important;
+}
+body[data-page="index"] .account-menu-actions > #request-admin:focus-visible,
+body[data-page="index"] .account-menu-actions > #push-panel > #push-toggle:focus-visible,
+body[data-page="index"] .account-menu-actions > #worker-logout:focus-visible {
+  outline: 3px solid var(--kabinet-focus) !important;
+  outline-offset: 2px !important;
+}
