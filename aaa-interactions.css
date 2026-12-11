@@ -479,3 +479,12 @@ body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar #schedule
     max-height: 52vh !important;
   }
 }
+
+body[data-page="admin"] .admin-tools-title {
+  margin: 0;
+  padding: 0 42px 4px 0;
+  color: var(--primary);
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+body[data-page] #push-retry[hidden] { display: none !important; }
