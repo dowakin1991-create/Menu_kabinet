@@ -842,6 +842,10 @@ body[data-page="index"] .account-menu-actions > #push-panel > #push-toggle {
   -webkit-appearance: none !important;
   appearance: none !important;
 }
+body[data-page="index"] .account-menu-actions > #request-admin[hidden],
+body[data-page="index"] .account-menu-actions > #push-panel[hidden] {
+  display: none !important;
+}
 body[data-page="index"] .account-menu-actions > #push-panel {
   display: flex !important;
   flex-direction: column !important;
