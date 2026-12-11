@@ -46,7 +46,7 @@ test('duty emoji are reduced and motion respects high-refresh displays and reduc
 test('AAA interaction layer standardizes shared controls on both pages',()=>{
   for(const page of ['index.html','admin.html']){
     const html=fs.readFileSync(path.join(root,page),'utf8');
-    assert(html.includes('aaa-interactions.css?v=20261211.6'));
+    assert(html.includes('aaa-interactions.css?v=20261211.7'));
     assert(html.indexOf('aaa-interactions.css')>html.indexOf('accessible-layout.css'));
   }
   const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
@@ -159,4 +159,16 @@ test('notification toggle always receives a title, helper and state label',()=>{
   assert.match(js,/push-toggle-state/);
   assert.match(js,/Отримувати повідомлення про зміни графіка/);
   assert.match(js,/Припинити отримувати сповіщення на цьому пристрої/);
+});
+
+
+test('account menu action cards use identical fixed dimensions and aligned content',()=>{
+  const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
+  assert.match(css,/\.account-menu-actions\s*\{[\s\S]*?grid-auto-rows:\s*84px !important/);
+  for(const id of ['#request-admin','#push-panel','#worker-logout']){
+    assert(css.includes('.account-menu-actions > '+id));
+  }
+  assert.match(css,/\.account-menu-actions > #push-panel > #push-toggle\s*\{[\s\S]*?height:\s*84px !important/);
+  assert.match(css,/\.account-menu-action-copy strong\s*\{[\s\S]*?-webkit-line-clamp:\s*2/);
+  assert.match(css,/\.account-menu-action-copy small\s*\{[\s\S]*?-webkit-line-clamp:\s*2/);
 });
