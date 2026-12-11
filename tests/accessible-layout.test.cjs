@@ -57,3 +57,16 @@ test('duty emoji are reduced and motion respects high-refresh displays and reduc
   assert.match(css,/aria-busy="true"/);
   assert.doesNotMatch(css,/background:\\s*#[0-9a-f]{3,8}\\s*!important/i);
 });
+test('AAA interaction layer standardizes shared controls on both pages',()=>{
+  for(const page of ['index.html','admin.html']){
+    const html=fs.readFileSync(path.join(root,page),'utf8');
+    assert(html.includes('aaa-interactions.css?v=20261211.2'));
+    assert(html.indexOf('aaa-interactions.css')>html.indexOf('accessible-layout.css'));
+  }
+  const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
+  assert(css.includes('button:focus-visible'));
+  assert(css.includes('button:disabled'));
+  assert(css.includes('button[aria-busy="true"]'));
+  assert(css.includes('@media (prefers-reduced-motion: reduce)'));
+  assert(css.includes('background-color 150ms'));
+});
