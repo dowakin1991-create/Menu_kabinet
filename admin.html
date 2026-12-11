@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>KABINET — Керування графіком</title>
     
     <link rel="icon" type="image/png" href="IMG_9802.png">
@@ -204,6 +204,7 @@ body[data-page="admin"] #push-panel{display:none!important}
 <link rel="stylesheet" href="event-labels.css?v=20261110.1">
 <link rel="stylesheet" href="interface-polish.css?v=20261110.3">
 <link rel="stylesheet" href="desktop-stability.css?v=20261110.rollback1">
+<link rel="stylesheet" href="accessible-layout.css?v=20261211.1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="IMG_9802.png">
 <meta name="theme-color" content="#173e3a">
@@ -239,22 +240,24 @@ body[data-page="admin"] #push-panel{display:none!important}
     </details>
     <details id="push-panel" class="account-panel push-panel" hidden>
       <summary id="push-bell" aria-label="Налаштування сповіщень" title="Сповіщення"><span id="push-bell-icon" aria-hidden="true">🔕</span><span id="push-summary-state" class="visually-hidden">Налаштувати</span></summary>
-      <p id="push-status" role="status" aria-live="polite"></p>
-      <div class="push-actions"><button id="push-enable" type="button" disabled>Увімкнути сповіщення</button>
-      <button id="push-disable" type="button" hidden>Вимкнути на цьому пристрої</button>
-      <button id="push-retry" type="button" class="text-button">Перевірити знову</button></div>
+      <div class="push-popover-content">
+        <p id="push-status" role="status" aria-live="polite"></p>
+        <div class="push-actions"><button id="push-enable" type="button" disabled>Увімкнути сповіщення</button>
+        <button id="push-disable" type="button" hidden>Вимкнути на цьому пристрої</button>
+        <button id="push-retry" type="button" class="text-button">Перевірити знову</button></div>
+      </div>
     </details>
 <button id="pushNotifyBtn" type="button" class="notify-compact" onclick="notifyTeam()" title="Надіслати зміни команді" aria-label="Надіслати зміни команді">↗</button></div>
     <details id="owner-users-panel" class="account-panel" hidden><summary>Користувачі та прив’язки</summary><p>Акаунти, які зареєструвалися або ввійшли після оновлення. UID — ідентифікатор доступу, не пароль.</p><p id="owner-user-status" role="status"></p><div id="owner-user-list"></div></details>
     <div id="connection-status" role="status"><span>Підключення…</span><button id="retry-load" type="button" hidden>Повторити</button></div>
-    <div class="schedule-edit-toolbar" role="group" aria-label="Редагування графіка">
-      <button id="schedule-edit-start" type="button" onclick="startScheduleEdit()">✏️ Редагувати графік</button>
-      <button id="schedule-edit-save" type="button" onclick="saveScheduleEdit()" hidden>💾 Зберегти</button>
-      <button id="schedule-edit-cancel" type="button" onclick="cancelScheduleEdit()" hidden>Скасувати</button>
-      <span id="schedule-edit-state" role="status" aria-live="polite"></span>
-    </div>
-
-    <details class="admin-tools-panel"><summary>Інструменти графіка <span class="tools-chevron" aria-hidden="true">⌄</span></summary>
+    <div class="admin-schedule-actions">
+      <div class="schedule-edit-toolbar" role="group" aria-label="Редагування графіка">
+        <button id="schedule-edit-start" type="button" onclick="startScheduleEdit()">✏️ Редагувати графік</button>
+        <button id="schedule-edit-save" type="button" onclick="saveScheduleEdit()" hidden>💾 Зберегти</button>
+        <button id="schedule-edit-cancel" type="button" onclick="cancelScheduleEdit()" hidden>Скасувати</button>
+        <span id="schedule-edit-state" role="status" aria-live="polite"></span>
+      </div>
+      <details class="admin-tools-panel"><summary>Інструменти графіка <span class="tools-chevron" aria-hidden="true">⌄</span></summary>
     <div class="admin-controls">
       
         <div class="input-group">
@@ -266,8 +269,9 @@ body[data-page="admin"] #push-panel{display:none!important}
             <button class="export-btn" onclick="exportHalfMonth(event, 2)">📸 (16-31)</button>
 
         </div>
-    </div>
+      </div>
     </details>
+    </div>
 
     <div class="table-wrapper">
         <table id="admin-table">
