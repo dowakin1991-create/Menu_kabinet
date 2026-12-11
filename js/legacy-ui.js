@@ -623,6 +623,12 @@ window.exportHalfMonth = action(async (event,half) => {
 });
 $('retry-load').addEventListener('click',()=>{ if(allowed)loadData();else startWorker(); });
 initPush();
+if(admin){
+  $('admin-tools-close')?.addEventListener('click',()=>{
+    const panel=$('admin-tools-panel');
+    if(panel){panel.open=false;panel.querySelector('summary')?.focus();}
+  });
+}
 if (admin) {
   initOwnerPanel(); initUserDirectory(()=>employees); installOwnerSelfBinding();
   let stopOwnerBinding=null;
