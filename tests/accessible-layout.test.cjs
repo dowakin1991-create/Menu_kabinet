@@ -46,7 +46,7 @@ test('duty emoji are reduced and motion respects high-refresh displays and reduc
 test('AAA interaction layer standardizes shared controls on both pages',()=>{
   for(const page of ['index.html','admin.html']){
     const html=fs.readFileSync(path.join(root,page),'utf8');
-    assert(html.includes('aaa-interactions.css?v=20261211.4'));
+    assert(html.includes('aaa-interactions.css?v=20261211.5'));
     assert(html.indexOf('aaa-interactions.css')>html.indexOf('accessible-layout.css'));
   }
   const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
@@ -103,4 +103,33 @@ test('viewer notification bell fills and centers within the account card height'
   assert.match(aligned,/#push-panel > summary\s*\{[\s\S]*?align-items: center !important/);
   assert.match(aligned,/#push-panel > summary\s*\{[\s\S]*?height: 100% !important/);
   assert.match(aligned,/#push-panel:not\(\[open\]\)\s*\{\s*min-height: 72px !important/);
+});
+
+
+test('viewer has no bell trigger; notification toggle is inside the signed-in account menu',()=>{
+  const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  assert.doesNotMatch(html,/id="push-bell"|id="push-bell-icon"|🔕|🔔/);
+  const account=html.slice(html.indexOf('id="account-signed"'),html.indexOf('</details>',html.indexOf('id="account-signed"')));
+  assert(account.includes('id="request-admin"'));
+  assert(account.includes('id="push-panel"'));
+  assert(account.includes('id="push-toggle"'));
+  assert(account.includes('id="worker-logout"'));
+  assert(html.includes('id="push-status-dot"'));
+  const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
+  assert.match(css,/\.push-status-dot\[data-state="on"\]\s*\{\s*background:\s*#20ad68/);
+  assert.match(css,/#worker-logout\s*\{[\s\S]*?color:\s*#d64545/);
+});
+
+test('admin tools use a centered half-height dialog with a close control',()=>{
+  const html=fs.readFileSync(path.join(root,'admin.html'),'utf8');
+  assert(html.includes('id="admin-tools-panel"'));
+  assert(html.includes('id="admin-tools-close"'));
+  assert.match(html,/role="dialog" aria-modal="true" aria-label="Інструменти графіка"/);
+  assert.match(html,/id="schedule-edit-save"[^>]*>💾/);
+  assert.match(html,/id="schedule-edit-cancel"[^>]*>↩️/);
+  const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
+  assert.match(css,/admin-tools-panel\[open\] \.admin-controls\s*\{[\s\S]*?position: fixed !important/);
+  assert.match(css,/height: min\(52vh, 520px\)/);
+  assert.match(css,/\.admin-tools-close\s*\{[\s\S]*?position: absolute/);
+  assert.match(css,/#schedule-edit-save,[\s\S]*?#schedule-edit-cancel\s*\{[\s\S]*?flex: 0 0 46px !important/);
 });
