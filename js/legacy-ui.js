@@ -711,7 +711,7 @@ if (admin) {
 async function startWorker(){render();try{await ensureWorkerSession();}catch(error){loadError=true;render();status('Не вдалося підключитися. Перевірте інтернет.',true);}}
 let lastRecoveryAt=0;
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&allowed&&!ready&&Date.now()-lastRecoveryAt>12000){lastRecoveryAt=Date.now();loadData();}});
-document.addEventListener('keydown',event=>{if(event.key==='Escape')closeAll();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'){const tools=$('admin-tools-panel');if(tools?.open){tools.open=false;tools.querySelector('summary')?.focus();}closeAll();}});
 function dayHeaderMarkup(day, dayIndex, thClass, duty, banquetLabel, clickHandler) {
   const parts = String(duty || '').trim().split(/\s+/);
   const dutyIcon = parts.shift() || '';
