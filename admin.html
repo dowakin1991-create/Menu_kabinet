@@ -243,7 +243,7 @@ body[data-page="admin"] #push-panel{display:none!important}
       <p id="push-status" role="status" aria-live="polite"></p>
       <button id="push-toggle" type="button" aria-pressed="false">Сповіщення: вимкнено</button>
       <div class="push-legacy-actions" hidden><button id="push-enable" type="button" disabled>Увімкнути сповіщення</button><button id="push-disable" type="button" hidden>Вимкнути на цьому пристрої</button></div>
-      <button id="push-retry" type="button" class="text-button">Перевірити знову</button>
+      <button id="push-retry" type="button" class="text-button" hidden>Перевірити знову</button>
     </div>
 <button id="pushNotifyBtn" type="button" class="notify-compact" onclick="notifyTeam()" title="Надіслати зміни команді" aria-label="Надіслати зміни команді">↗</button></div>
     <details id="owner-users-panel" class="account-panel" hidden><summary>Користувачі та прив’язки</summary><p>Акаунти, які зареєструвалися або ввійшли після оновлення. UID — ідентифікатор доступу, не пароль.</p><p id="owner-user-status" role="status"></p><div id="owner-user-list"></div></details>
@@ -257,6 +257,7 @@ body[data-page="admin"] #push-panel{display:none!important}
       </div>
       <details id="admin-tools-panel" class="admin-tools-panel"><summary>Інструменти графіка <span class="tools-chevron" aria-hidden="true">⌄</span></summary>
     <div class="admin-controls" role="dialog" aria-modal="true" aria-label="Інструменти графіка">
+      <h3 class="admin-tools-title">Інструменти графіка</h3>
       <button id="admin-tools-close" class="admin-tools-close" type="button" aria-label="Закрити інструменти графіка" title="Закрити">×</button>
       
         <div class="input-group">
