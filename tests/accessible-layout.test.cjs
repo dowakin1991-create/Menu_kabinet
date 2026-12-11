@@ -120,7 +120,7 @@ test('viewer has no bell trigger; notification toggle is inside the signed-in ac
   assert.match(css,/#worker-logout\s*\{[\s\S]*?color:\s*#d64545/);
 });
 
-test('admin tools use a centered half-height dialog with a close control',()=>{
+test('admin tools use a compact centered dialog with a close control',()=>{
   const html=fs.readFileSync(path.join(root,'admin.html'),'utf8');
   assert(html.includes('id="admin-tools-panel"'));
   assert(html.includes('id="admin-tools-close"'));
