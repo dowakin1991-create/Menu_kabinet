@@ -1024,3 +1024,8 @@ body[data-page="index"] #account-signed > #copy-access {
   box-sizing: border-box !important;
   justify-content: center !important;
 }
+
+body[data-page="index"] #account-signed > #admin-link[hidden],
+body[data-page="index"] #account-signed > #copy-access[hidden] {
+  display: none !important;
+}
