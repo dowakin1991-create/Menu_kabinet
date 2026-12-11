@@ -135,3 +135,110 @@ body[data-page="admin"] .admin-schedule-actions .admin-tools-panel[open] .admin-
   from { opacity: 0; transform: translateY(-4px) scale(.99); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
+
+
+/* Unified floating surfaces: account, notifications, owner tools and schedule tools. */
+body[data-page] details.account-panel:not(.auth-gate),
+body[data-page] details.push-panel,
+body[data-page] details.admin-tools-panel {
+  position: relative !important;
+  overflow: visible !important;
+  isolation: auto !important;
+}
+body[data-page] details.account-panel:not(.auth-gate)[open],
+body[data-page] details.push-panel[open],
+body[data-page] details.admin-tools-panel[open] {
+  z-index: 30000 !important;
+}
+body[data-page] details.account-panel:not(.auth-gate)[open] > :not(summary),
+body[data-page] details.push-panel[open] > :not(summary),
+body[data-page] details.admin-tools-panel[open] > :not(summary) {
+  position: absolute !important;
+  top: calc(100% + 9px) !important;
+  left: 0 !important;
+  right: auto !important;
+  z-index: 30001 !important;
+  width: min(560px, calc(100vw - 24px)) !important;
+  max-width: calc(100vw - 24px) !important;
+  max-height: min(72vh, 620px) !important;
+  overflow: auto !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 16px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 18px !important;
+  background: var(--bg-card) !important;
+  color: var(--text-main) !important;
+  box-shadow: 0 18px 48px rgba(0,0,0,.28) !important;
+}
+body[data-page] details.push-panel[open] > :not(summary),
+body[data-page="admin"] details.admin-tools-panel[open] > :not(summary) {
+  left: auto !important;
+  right: 0 !important;
+}
+body[data-page] details.account-panel:not(.auth-gate)[open] > summary,
+body[data-page] details.push-panel[open] > summary,
+body[data-page] details.admin-tools-panel[open] > summary {
+  position: relative;
+  z-index: 30002;
+}
+body[data-page] details.account-panel:not(.auth-gate)[open] > summary,
+body[data-page] details.push-panel[open] > summary,
+body[data-page] details.admin-tools-panel[open] > summary {
+  border-color: var(--kabinet-focus);
+}
+body[data-page="index"] .profile-push-row #push-panel[open],
+body[data-page="admin"] .admin-utility-row #push-panel[open] {
+  flex: 0 0 58px !important;
+  max-width: 58px !important;
+}
+body[data-page="index"] .profile-push-row #push-panel[open] > :not(summary),
+body[data-page="admin"] .admin-utility-row #push-panel[open] > :not(summary) {
+  padding: 16px !important;
+}
+body[data-page="admin"] .admin-schedule-actions {
+  position: relative;
+  z-index: 2;
+}
+body[data-page="admin"] .admin-schedule-actions .admin-tools-panel[open] {
+  grid-column: auto !important;
+}
+body[data-page="admin"] .admin-schedule-actions .admin-tools-panel[open] .admin-controls {
+  position: static !important;
+  width: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  animation: none !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body[data-page] details.account-panel:not(.auth-gate)[open] > :not(summary),
+  body[data-page] details.push-panel[open] > :not(summary),
+  body[data-page] details.admin-tools-panel[open] > :not(summary) {
+    animation: kabinet-tools-popover-in 150ms var(--kabinet-ease) both;
+  }
+}
+@media (max-width: 390px) {
+  body[data-page] details.account-panel:not(.auth-gate)[open] > :not(summary),
+  body[data-page] details.push-panel[open] > :not(summary),
+  body[data-page] details.admin-tools-panel[open] > :not(summary) {
+    width: min(560px, calc(100vw - 16px)) !important;
+    max-width: calc(100vw - 16px) !important;
+  }
+}
+
+/* The kitchen-duty symbols are visual hints, not the primary content. */
+body[data-page] .schedule-duty-icon {
+  font-size: 15px !important;
+  line-height: 1 !important;
+  transform: translateY(-1px);
+}
+@media (max-width: 600px) {
+  body[data-page] .schedule-duty-icon {
+    font-size: 14px !important;
+  }
+}

@@ -46,7 +46,7 @@ test('duty emoji are reduced and motion respects high-refresh displays and reduc
 test('AAA interaction layer standardizes shared controls on both pages',()=>{
   for(const page of ['index.html','admin.html']){
     const html=fs.readFileSync(path.join(root,page),'utf8');
-    assert(html.includes('aaa-interactions.css?v=20261211.2'));
+    assert(html.includes('aaa-interactions.css?v=20261211.3'));
     assert(html.indexOf('aaa-interactions.css')>html.indexOf('accessible-layout.css'));
   }
   const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
@@ -63,4 +63,23 @@ test('admin schedule tools open as an anchored overlay instead of expanding the 
   assert(css.includes('position: absolute !important'));
   assert(css.includes('z-index: 20000 !important'));
   assert(css.includes('grid-column: auto !important'));
+});
+
+
+test('account, notification and admin tool disclosures share floating overlay behavior',()=>{
+  const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
+  for(const selector of ['details.account-panel:not(.auth-gate)','details.push-panel','details.admin-tools-panel']){
+    assert(css.includes(selector));
+  }
+  assert(css.includes('z-index: 30001 !important'));
+  assert(css.includes('max-height: min(72vh, 620px) !important'));
+  assert(css.includes('flex: 0 0 58px !important'));
+});
+
+test('duty symbols and banquet/cleaning labels receive compact optical alignment',()=>{
+  const interaction=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
+  const labels=fs.readFileSync(path.join(root,'event-labels.css'),'utf8');
+  assert(interaction.includes('font-size: 15px !important'));
+  assert(labels.includes('transform: translateY(-3px)'));
+  assert(labels.includes('top: -1px'));
 });
