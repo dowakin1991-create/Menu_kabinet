@@ -46,7 +46,7 @@ test('duty emoji are reduced and motion respects high-refresh displays and reduc
 test('AAA interaction layer standardizes shared controls on both pages',()=>{
   for(const page of ['index.html','admin.html']){
     const html=fs.readFileSync(path.join(root,page),'utf8');
-    assert(html.includes('aaa-interactions.css?v=20261211.2'));
+    assert(html.includes('aaa-interactions.css?v=20261211.3'));
     assert(html.indexOf('aaa-interactions.css')>html.indexOf('accessible-layout.css'));
   }
   const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
