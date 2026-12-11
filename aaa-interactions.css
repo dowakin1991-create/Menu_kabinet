@@ -339,3 +339,152 @@ body[data-page="index"] .profile-push-row #push-panel > summary {
 body[data-page="index"] .profile-push-row #push-panel:not([open]) {
   min-height: 72px !important;
 }
+
+
+/* Account menu: notification state lives beside the signed-in user's actions. */
+body[data-page] .logo-status-wrap {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+body[data-page] .push-status-dot {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 12px;
+  height: 12px;
+  box-sizing: content-box;
+  border: 2px solid var(--bg-card);
+  border-radius: 50%;
+  background: #d64545;
+  box-shadow: 0 1px 4px rgba(0,0,0,.25);
+}
+body[data-page] .push-status-dot[data-state="on"] { background: #20ad68; }
+body[data-page] .account-notification-settings {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--bg-body) 72%, var(--bg-card));
+}
+body[data-page] .account-notification-settings[hidden] { display: none !important; }
+body[data-page] .account-notification-settings > p { margin: 0; font-size: .82rem; }
+body[data-page] #push-toggle {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-main);
+}
+body[data-page] .push-legacy-actions { display: none !important; }
+body[data-page] #worker-logout {
+  color: #d64545 !important;
+  background: transparent !important;
+  border: 1px solid rgba(214,69,69,.28) !important;
+  box-shadow: none !important;
+}
+
+/* Schedule tools are a centered half-height modal, not an anchored dropdown. */
+body[data-page="admin"] .admin-schedule-actions:has(.admin-tools-panel[open]) {
+  z-index: 30000 !important;
+}
+body[data-page="admin"] .admin-schedule-actions .admin-tools-panel[open] {
+  position: static !important;
+  z-index: 30000 !important;
+}
+body[data-page="admin"] .admin-schedule-actions .admin-tools-panel[open]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 30000;
+  background: rgba(8,18,22,.48);
+  backdrop-filter: blur(3px);
+}
+body[data-page="admin"] .admin-schedule-actions .admin-tools-panel[open] .admin-controls {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  z-index: 30001 !important;
+  transform: translate(-50%,-50%) !important;
+  width: min(560px, calc(100vw - 28px)) !important;
+  max-width: calc(100vw - 28px) !important;
+  height: min(52vh, 520px);
+  max-height: min(52vh, 520px) !important;
+  overflow: auto !important;
+  display: flex;
+  align-content: flex-start;
+  align-items: stretch;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+  margin: 0 !important;
+  padding: 48px 16px 16px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 20px !important;
+  background: var(--bg-card) !important;
+  color: var(--text-main) !important;
+  box-shadow: 0 22px 60px rgba(0,0,0,.38) !important;
+}
+body[data-page="admin"] .admin-tools-close {
+  position: absolute !important;
+  top: 9px;
+  right: 10px;
+  z-index: 30002;
+  width: 36px;
+  min-width: 36px;
+  min-height: 36px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: var(--bg-body) !important;
+  color: var(--text-main) !important;
+  font-size: 25px !important;
+  line-height: 1 !important;
+}
+body[data-page="admin"] .admin-schedule-actions .admin-tools-panel[open] .admin-controls .input-group {
+  width: 100%;
+}
+body[data-page="admin"] .admin-schedule-actions .admin-tools-panel[open] .admin-controls > div:not(.input-group) {
+  width: 100% !important;
+}
+body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar:has(#schedule-edit-save:not([hidden])) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar #schedule-edit-save,
+body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar #schedule-edit-cancel {
+  flex: 0 0 46px !important;
+  width: 46px !important;
+  min-width: 46px !important;
+  height: 46px;
+  min-height: 46px !important;
+  padding: 0 !important;
+  font-size: 21px !important;
+  line-height: 1 !important;
+}
+body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar #schedule-edit-state {
+  flex: 1 1 auto;
+  text-align: center;
+}
+@media (max-width: 480px) {
+  body[data-page="admin"] .admin-schedule-actions .admin-tools-panel[open] .admin-controls {
+    width: calc(100vw - 24px) !important;
+    max-width: calc(100vw - 24px) !important;
+    height: 52vh;
+    max-height: 52vh !important;
+  }
+}
+
+body[data-page="admin"] .admin-tools-title {
+  margin: 0;
+  padding: 0 42px 4px 0;
+  color: var(--primary);
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+body[data-page] #push-retry[hidden] { display: none !important; }

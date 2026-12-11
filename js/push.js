@@ -25,6 +25,8 @@ const storedUid = () => { try { return localStorage.getItem(deviceKey); } catch 
 function saveUid(uid) { try { uid ? localStorage.setItem(deviceKey, uid) : localStorage.removeItem(deviceKey); } catch { /* No password/token is stored here. */ } }
 function message(text) {
   if ($('push-status')) $('push-status').textContent = text;
+  const retry=$('push-retry');
+  if(retry) retry.hidden=!/(недоступ|заблок|заборон|помил|не підтримує|не підключено|на iPhone|не вдалося|перевірте інтернет)/i.test(text);
   const state=$('push-summary-state');
   if(state) state.textContent = text.startsWith('Сповіщення увімкнено') ? 'Увімкнено' : text.startsWith('Передано службі') ? 'Результат' : text.startsWith('Надсилаємо') ? 'Надсилання…' : 'Налаштувати';
 }
@@ -53,8 +55,19 @@ function bytes(key) {
   return Uint8Array.from(value, char => char.charCodeAt(0));
 }
 function draw(enabled = false) {
-  const bell=$('push-bell-icon');
-  if(bell){bell.textContent=enabled?'🔔':'🔕';$('push-bell')?.setAttribute('aria-label',enabled?'Сповіщення увімкнено. Відкрити налаштування':'Сповіщення вимкнено. Відкрити налаштування');}
+  const dot=$('push-status-dot');
+  if(dot){
+    const label=enabled?'Сповіщення увімкнені':'Сповіщення вимкнені';
+    dot.setAttribute('data-state',enabled?'on':'off');
+    dot.setAttribute('aria-label',label);
+    dot.setAttribute('title',label);
+  }
+  const toggle=$('push-toggle');
+  if(toggle){
+    toggle.textContent=enabled?'Сповіщення: увімкнено':'Сповіщення: вимкнено';
+    toggle.setAttribute('aria-pressed',String(enabled));
+    toggle.disabled=busy||(!enabled&&!publicKey);
+  }
   $('push-enable').hidden = enabled;
   $('push-disable').hidden = !enabled;
   $('push-enable').disabled = busy || !publicKey;
@@ -157,14 +170,19 @@ export async function notifySchedule(month, notices, targetEmployeeIds = undefin
     return summary;
   } catch (error) { throw Error(errorText(error)); }
 }
+async function disable() {
+  if (busy) return;
+  busy = true; draw(true);
+  try { await disconnectPush(); message('Сповіщення вимкнено на цьому пристрої.'); }
+  catch { message('Не вдалося вимкнути сповіщення. Спробуйте ще раз.'); }
+  finally { busy = false; await setPushAccess(permitted); }
+}
 export function initPush() {
   $('push-enable').addEventListener('click', enable);
-  $('push-disable').addEventListener('click', async () => {
-    if (busy) return;
-    busy = true; draw(true);
-    try { await disconnectPush(); message('Сповіщення вимкнено на цьому пристрої.'); }
-    catch { message('Не вдалося вимкнути сповіщення. Спробуйте ще раз.'); }
-    finally { busy = false; await setPushAccess(permitted); }
+  $('push-disable').addEventListener('click', disable);
+  $('push-toggle').addEventListener('click', () => {
+    if (registeredUid && registeredUid === currentUser()?.uid) disable();
+    else enable();
   });
   $('push-retry').addEventListener('click', () => setPushAccess(permitted));
 }

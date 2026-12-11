@@ -1,4 +1,4 @@
-import {initPush, setPushAccess, disconnectPush, notifySchedule} from './push.js?v=20261210.1';
+import {initPush, setPushAccess, disconnectPush, notifySchedule} from './push.js?v=20261211.accountmenu1';
 import { initUserDirectory, refreshOwnerUserDirectory, watchMyApproval } from './user-directory.js?v=20261031.presence';
 import { watchTeamAccess, watchViewerAccess, syncTeamAccess } from './access.js?v=20261019.8';
 import { initOwnerPanel } from './owner.js?v=20261019.8';
@@ -623,6 +623,12 @@ window.exportHalfMonth = action(async (event,half) => {
 });
 $('retry-load').addEventListener('click',()=>{ if(allowed)loadData();else startWorker(); });
 initPush();
+if(admin){
+  $('admin-tools-close')?.addEventListener('click',()=>{
+    const panel=$('admin-tools-panel');
+    if(panel){panel.open=false;panel.querySelector('summary')?.focus();}
+  });
+}
 if (admin) {
   initOwnerPanel(); initUserDirectory(()=>employees); installOwnerSelfBinding();
   let stopOwnerBinding=null;
@@ -705,7 +711,7 @@ if (admin) {
 async function startWorker(){render();try{await ensureWorkerSession();}catch(error){loadError=true;render();status('Не вдалося підключитися. Перевірте інтернет.',true);}}
 let lastRecoveryAt=0;
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&allowed&&!ready&&Date.now()-lastRecoveryAt>12000){lastRecoveryAt=Date.now();loadData();}});
-document.addEventListener('keydown',event=>{if(event.key==='Escape')closeAll();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'){const tools=$('admin-tools-panel');if(tools?.open){tools.open=false;tools.querySelector('summary')?.focus();}closeAll();}});
 function dayHeaderMarkup(day, dayIndex, thClass, duty, banquetLabel, clickHandler) {
   const parts = String(duty || '').trim().split(/\s+/);
   const dutyIcon = parts.shift() || '';

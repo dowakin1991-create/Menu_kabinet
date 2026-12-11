@@ -205,7 +205,7 @@ body[data-page="admin"] #push-panel{display:none!important}
 <link rel="stylesheet" href="interface-polish.css?v=20261110.3">
 <link rel="stylesheet" href="desktop-stability.css?v=20261110.rollback1">
 <link rel="stylesheet" href="accessible-layout.css?v=20261211.1">
-<link rel="stylesheet" href="aaa-interactions.css?v=20261211.4">
+<link rel="stylesheet" href="aaa-interactions.css?v=20261211.5">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="IMG_9802.png">
 <meta name="theme-color" content="#173e3a">
@@ -222,7 +222,7 @@ body[data-page="admin"] #push-panel{display:none!important}
         <div class="logo-block">
             <div>
                 <span id="role-badge" class="admin-badge" hidden></span>
-                <img src="IMG_9802.png" alt="Logo" class="logo">
+                <span class="logo-status-wrap"><img src="IMG_9802.png" alt="Logo" class="logo"><span id="push-status-dot" class="push-status-dot" data-state="off" role="img" aria-label="Сповіщення вимкнені" title="Сповіщення вимкнені"></span></span>
             </div>
         </div>
         <div class="month-selector">
@@ -239,27 +239,26 @@ body[data-page="admin"] #push-panel{display:none!important}
       <button id="owner-retry" type="button" hidden>Оновити заявки</button>
       <div id="owner-requests"></div>
     </details>
-    <details id="push-panel" class="account-panel push-panel" hidden>
-      <summary id="push-bell" aria-label="Налаштування сповіщень" title="Сповіщення"><span id="push-bell-icon" aria-hidden="true">🔕</span><span id="push-summary-state" class="visually-hidden">Налаштувати</span></summary>
-      <div class="push-popover-content">
-        <p id="push-status" role="status" aria-live="polite"></p>
-        <div class="push-actions"><button id="push-enable" type="button" disabled>Увімкнути сповіщення</button>
-        <button id="push-disable" type="button" hidden>Вимкнути на цьому пристрої</button>
-        <button id="push-retry" type="button" class="text-button">Перевірити знову</button></div>
-      </div>
-    </details>
+    <div id="push-panel" hidden>
+      <p id="push-status" role="status" aria-live="polite"></p>
+      <button id="push-toggle" type="button" aria-pressed="false">Сповіщення: вимкнено</button>
+      <div class="push-legacy-actions" hidden><button id="push-enable" type="button" disabled>Увімкнути сповіщення</button><button id="push-disable" type="button" hidden>Вимкнути на цьому пристрої</button></div>
+      <button id="push-retry" type="button" class="text-button" hidden>Перевірити знову</button>
+    </div>
 <button id="pushNotifyBtn" type="button" class="notify-compact" onclick="notifyTeam()" title="Надіслати зміни команді" aria-label="Надіслати зміни команді">↗</button></div>
     <details id="owner-users-panel" class="account-panel" hidden><summary>Користувачі та прив’язки</summary><p>Акаунти, які зареєструвалися або ввійшли після оновлення. UID — ідентифікатор доступу, не пароль.</p><p id="owner-user-status" role="status"></p><div id="owner-user-list"></div></details>
     <div id="connection-status" role="status"><span>Підключення…</span><button id="retry-load" type="button" hidden>Повторити</button></div>
     <div class="admin-schedule-actions">
       <div class="schedule-edit-toolbar" role="group" aria-label="Редагування графіка">
         <button id="schedule-edit-start" type="button" onclick="startScheduleEdit()">✏️ Редагувати графік</button>
-        <button id="schedule-edit-save" type="button" onclick="saveScheduleEdit()" hidden>💾 Зберегти</button>
-        <button id="schedule-edit-cancel" type="button" onclick="cancelScheduleEdit()" hidden>Скасувати</button>
+        <button id="schedule-edit-save" type="button" onclick="saveScheduleEdit()" aria-label="Зберегти зміни" title="Зберегти" hidden>💾</button>
+        <button id="schedule-edit-cancel" type="button" onclick="cancelScheduleEdit()" aria-label="Скасувати редагування" title="Скасувати" hidden>↩️</button>
         <span id="schedule-edit-state" role="status" aria-live="polite"></span>
       </div>
-      <details class="admin-tools-panel"><summary>Інструменти графіка <span class="tools-chevron" aria-hidden="true">⌄</span></summary>
-    <div class="admin-controls">
+      <details id="admin-tools-panel" class="admin-tools-panel"><summary>Інструменти графіка <span class="tools-chevron" aria-hidden="true">⌄</span></summary>
+    <div class="admin-controls" role="dialog" aria-modal="true" aria-label="Інструменти графіка">
+      <h3 class="admin-tools-title">Інструменти графіка</h3>
+      <button id="admin-tools-close" class="admin-tools-close" type="button" aria-label="Закрити інструменти графіка" title="Закрити">×</button>
       
         <div class="input-group">
             <input type="text" id="newEmpName" placeholder="Введіть ім'я">
@@ -333,6 +332,6 @@ body[data-page="admin"] #push-panel{display:none!important}
 
 <div id="export-wrapper"></div>
 
-<script type="module" src="js/legacy-ui.js?v=20261210.batch4"></script>
+<script type="module" src="js/legacy-ui.js?v=20261211.accountmenu1"></script>
 <div id="notice-editor-modal" class="notice-editor-overlay" hidden><section class="notice-editor-dialog" role="dialog" aria-modal="true" aria-labelledby="notice-editor-title"><h3 id="notice-editor-title">Перевірте сповіщення</h3><p>Приберіть непотрібні пункти хрестиком. Вони не потраплять у повідомлення.</p><div id="notice-editor-list"></div><p id="notice-editor-count" role="status"></p><div class="notice-editor-actions"><button id="notice-editor-cancel" type="button">Скасувати</button><button id="notice-editor-send" type="button">Надіслати команді</button></div></section></div></body>
 </html>
