@@ -56,3 +56,11 @@ test('AAA interaction layer standardizes shared controls on both pages',()=>{
   assert(css.includes('@media (prefers-reduced-motion: reduce)'));
   assert(css.includes('background-color 150ms'));
 });
+
+test('admin schedule tools open as an anchored overlay instead of expanding the schedule row',()=>{
+  const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
+  assert(css.includes('.admin-tools-panel[open] .admin-controls'));
+  assert(css.includes('position: absolute !important'));
+  assert(css.includes('z-index: 20000 !important'));
+  assert(css.includes('grid-column: auto !important'));
+});
