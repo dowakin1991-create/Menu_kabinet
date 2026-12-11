@@ -1,0 +1,102 @@
+/* KABINET AAA interaction layer — visual states only; application actions stay unchanged. */
+:root {
+  --kabinet-control-radius: 14px;
+  --kabinet-control-height: 44px;
+  --kabinet-focus: #4b9eaa;
+  --kabinet-ease: cubic-bezier(.2,.75,.25,1);
+}
+body[data-page] button:not(.text-button):not(.edit-btn):not(.nav-btn),
+body[data-page] input,
+body[data-page] select,
+body[data-page] textarea {
+  border-radius: var(--kabinet-control-radius);
+}
+body[data-page] button:not(.text-button):not(.edit-btn):not(.nav-btn) {
+  min-height: var(--kabinet-control-height);
+  font-family: inherit;
+  font-weight: 650;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    transform 150ms var(--kabinet-ease),
+    box-shadow 150ms var(--kabinet-ease),
+    filter 150ms var(--kabinet-ease),
+    border-color 150ms var(--kabinet-ease),
+    background-color 150ms var(--kabinet-ease),
+    opacity 150ms var(--kabinet-ease);
+}
+body[data-page] button:not(:disabled):not(.text-button):not(.edit-btn):not(.nav-btn) {
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  body[data-page] button:not(:disabled):not(.text-button):not(.edit-btn):not(.nav-btn):hover {
+    filter: brightness(1.045);
+    box-shadow: 0 5px 14px rgba(8, 34, 43, .12);
+  }
+  body[data-page] summary:not(:disabled):hover {
+    color: var(--primary);
+  }
+}
+body[data-page] button:not(:disabled):not(.text-button):not(.edit-btn):not(.nav-btn):active {
+  transform: translateY(1px) scale(.985);
+  filter: brightness(.97);
+  box-shadow: none;
+}
+body[data-page] button:disabled,
+body[data-page] button[aria-disabled="true"] {
+  cursor: not-allowed !important;
+  opacity: .52;
+  filter: saturate(.65);
+  box-shadow: none !important;
+  transform: none !important;
+}
+body[data-page] button[aria-busy="true"] {
+  cursor: progress;
+}
+body[data-page] button:focus-visible,
+body[data-page] summary:focus-visible,
+body[data-page] a:focus-visible,
+body[data-page] input:focus-visible,
+body[data-page] select:focus-visible,
+body[data-page] textarea:focus-visible {
+  outline: 3px solid var(--kabinet-focus) !important;
+  outline-offset: 3px !important;
+}
+body[data-page] input:not([type="checkbox"]):not([type="radio"]),
+body[data-page] select,
+body[data-page] textarea {
+  min-height: 44px;
+  transition: border-color 150ms var(--kabinet-ease), box-shadow 150ms var(--kabinet-ease);
+}
+body[data-page] input:not([type="checkbox"]):not([type="radio"]):focus,
+body[data-page] select:focus,
+body[data-page] textarea:focus {
+  border-color: var(--kabinet-focus);
+  box-shadow: 0 0 0 3px rgba(75, 158, 170, .16);
+}
+body[data-page] summary {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+body[data-page] details > summary {
+  cursor: pointer;
+}
+body[data-page] .worker-tabs button[aria-pressed="true"],
+body[data-page] button[aria-pressed="true"] {
+  filter: saturate(1.04);
+}
+body[data-page] #push-panel .push-popover-content {
+  transform-origin: top right;
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page] button,
+  body[data-page] summary,
+  body[data-page] input,
+  body[data-page] select,
+  body[data-page] textarea {
+    transition: none !important;
+  }
+  body[data-page] button:active {
+    transform: none !important;
+  }
+}
