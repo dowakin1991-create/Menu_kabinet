@@ -6,7 +6,7 @@
   --kabinet-ease: cubic-bezier(.2,.75,.25,1);
 }
 body[data-page] button:not(.text-button):not(.edit-btn):not(.nav-btn),
-body[data-page] input,
+body[data-page] input:not([type="checkbox"]):not([type="radio"]),
 body[data-page] select,
 body[data-page] textarea {
   border-radius: var(--kabinet-control-radius);
