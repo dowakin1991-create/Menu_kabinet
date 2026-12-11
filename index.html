@@ -172,7 +172,7 @@
 <body data-page="index">
 <div class="container">
     <header>
-        <div class="logo-block"><div><span id="role-badge" class="admin-badge" hidden></span><img src="IMG_9802.png" alt="Kabinet Logo" class="logo"></div></div>
+        <div class="logo-block"><div><span id="role-badge" class="admin-badge" hidden></span><span class="logo-status-wrap"><img src="IMG_9802.png" alt="Kabinet Logo" class="logo"><span id="push-status-dot" class="push-status-dot" data-state="off" role="img" aria-label="Сповіщення вимкнені" title="Сповіщення вимкнені"></span></span></div></div>
         <div class="month-selector" data-schedule-only hidden>
             <button class="nav-btn" onclick="changeMonth(-1)">◀</button>
             <span id="month-label" style="font-weight:900; font-size: 1.1rem; text-align: center; min-width: 140px;">...</span>
@@ -217,6 +217,12 @@
         </div>
         <p id="admin-request-status" role="status"></p>
         <button id="request-admin" type="button" hidden>Подати заявку на адміністратора</button>
+        <div id="push-panel" class="account-notification-settings" hidden>
+          <p id="push-status" role="status" aria-live="polite"></p>
+          <button id="push-toggle" type="button" aria-pressed="false">Сповіщення: вимкнено</button>
+          <div class="push-legacy-actions" hidden><button id="push-enable" type="button" disabled>Увімкнути сповіщення</button><button id="push-disable" type="button" hidden>Вимкнути на цьому пристрої</button></div>
+          <button id="push-retry" type="button" class="text-button">Перевірити знову</button>
+        </div>
         <a id="admin-link" class="account-control admin-open-button" href="admin.html" hidden><span aria-hidden="true">↗</span> Відкрити адмінку</a>
     <button id="copy-access" type="button" class="account-control">Скопіювати мій код доступу</button>
         <button id="worker-logout" type="button">Вийти</button>
@@ -224,15 +230,6 @@
       <p id="account-message" role="status" aria-live="polite"></p>
     </details>
 
-    <details id="push-panel" class="account-panel push-panel" hidden>
-      <summary id="push-bell" aria-label="Налаштування сповіщень" title="Сповіщення"><span id="push-bell-icon" aria-hidden="true">🔕</span><span id="push-summary-state" class="visually-hidden">Налаштувати</span></summary>
-      <div class="push-popover-content">
-        <p id="push-status" role="status" aria-live="polite"></p>
-        <div class="push-actions"><button id="push-enable" type="button" disabled>Увімкнути сповіщення</button>
-        <button id="push-disable" type="button" hidden>Вимкнути на цьому пристрої</button>
-        <button id="push-retry" type="button" class="text-button">Перевірити знову</button></div>
-      </div>
-    </details>
     </div>
     <div id="private-schedule" hidden>
     <nav class="worker-tabs" aria-label="Розділи кабінету">
