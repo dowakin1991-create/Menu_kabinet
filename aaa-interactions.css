@@ -488,3 +488,195 @@ body[data-page="admin"] .admin-tools-title {
   line-height: 1.25;
 }
 body[data-page] #push-retry[hidden] { display: none !important; }
+
+
+/* Account actions are three consistent, readable rows with a short explanation. */
+body[data-page] .account-menu-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+  margin: 12px 0;
+}
+body[data-page] .account-menu-action {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 68px !important;
+  box-sizing: border-box !important;
+  padding: 11px 14px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 14px !important;
+  background: var(--bg-card) !important;
+  color: var(--text-main) !important;
+  box-shadow: 0 2px 7px rgba(0,0,0,.06) !important;
+  text-align: left !important;
+  white-space: normal !important;
+}
+body[data-page] .account-menu-action-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  text-align: left;
+}
+body[data-page] .account-menu-action-copy strong {
+  display: block;
+  font-size: .86rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+body[data-page] .account-menu-action-copy small {
+  display: block;
+  color: var(--text-muted, #74808b);
+  font-size: .68rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+body[data-page] .account-menu-action-mark {
+  flex: 0 0 auto;
+  font-size: .68rem;
+  font-weight: 900;
+  letter-spacing: .02em;
+  color: var(--primary);
+}
+body[data-page] .account-menu-action-danger {
+  border-color: rgba(214,69,69,.35) !important;
+  background: rgba(214,69,69,.045) !important;
+}
+body[data-page] .account-menu-action-danger .account-menu-action-copy strong,
+body[data-page] .account-menu-action-danger .account-menu-action-mark {
+  color: #d64545 !important;
+}
+body[data-page] .account-notification-settings {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+body[data-page] .account-notification-settings[hidden] { display: none !important; }
+body[data-page] .account-notification-settings > #push-status {
+  margin: 6px 3px 0;
+  padding: 0;
+  font-size: .72rem;
+  line-height: 1.4;
+  color: var(--text-muted, #74808b);
+}
+body[data-page] #push-toggle:disabled {
+  opacity: .78 !important;
+  cursor: not-allowed !important;
+}
+body[data-page] #push-toggle[data-state="on"] .account-menu-action-mark {
+  color: #20ad68 !important;
+}
+body[data-page] #push-toggle[data-state="off"] .account-menu-action-mark {
+  color: #d64545 !important;
+}
+
+/* Compact centered dialog: its height follows its content, never half the screen. */
+body[data-page="admin"] .admin-schedule-actions:has(.admin-tools-panel[open]) {
+  position: relative !important;
+  z-index: 99990 !important;
+}
+body[data-page="admin"] .admin-schedule-actions .admin-tools-panel[open] {
+  position: static !important;
+  z-index: 99990 !important;
+}
+body[data-page="admin"] .admin-schedule-actions .admin-tools-panel[open]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  background: rgba(8,18,22,.5);
+  backdrop-filter: blur(3px);
+}
+body[data-page="admin"] .admin-schedule-actions .admin-tools-panel[open] .admin-controls {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  z-index: 99991 !important;
+  transform: translate(-50%,-50%) !important;
+  animation: none !important;
+  width: min(460px, calc(100vw - 28px)) !important;
+  max-width: calc(100vw - 28px) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: min(76dvh, 540px) !important;
+  overflow: auto !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 54px 16px 16px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 20px !important;
+  background: var(--bg-card) !important;
+  color: var(--text-main) !important;
+  box-shadow: 0 22px 60px rgba(0,0,0,.38) !important;
+}
+body[data-page="admin"] .admin-tools-title {
+  margin: 0 !important;
+  padding: 0 42px 2px 0 !important;
+  font-size: 1.02rem !important;
+  line-height: 1.3 !important;
+  text-align: left;
+}
+body[data-page="admin"] .admin-tools-close {
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  z-index: 99992 !important;
+  width: 34px !important;
+  min-width: 34px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: var(--bg-body) !important;
+  color: var(--text-main) !important;
+  font-size: 24px !important;
+  line-height: 1 !important;
+}
+body[data-page="admin"] .admin-schedule-actions .admin-tools-panel[open] .admin-controls .input-group {
+  display: flex !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  gap: 8px !important;
+}
+body[data-page="admin"] .admin-tools-panel[open] .admin-tools-export-row {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px !important;
+  width: 100% !important;
+}
+body[data-page="admin"] .admin-tools-panel[open] .admin-tools-export-row button {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 46px !important;
+  padding: 9px 8px !important;
+}
+@media (max-width: 420px) {
+  body[data-page="admin"] .admin-schedule-actions .admin-tools-panel[open] .admin-controls {
+    width: calc(100vw - 20px) !important;
+    max-width: calc(100vw - 20px) !important;
+    max-height: min(78dvh, 540px) !important;
+    padding: 52px 12px 12px !important;
+  }
+  body[data-page="admin"] .admin-schedule-actions .admin-tools-panel[open] .admin-controls .input-group {
+    flex-direction: column !important;
+  }
+  body[data-page="admin"] .admin-schedule-actions .admin-tools-panel[open] .admin-controls .input-group button {
+    width: 100% !important;
+    min-height: 44px !important;
+  }
+}
