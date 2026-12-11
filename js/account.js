@@ -1,7 +1,7 @@
 import {initPresence} from './presence.js?v=20261031.1';
 import {registerViewer,watchViewerAccess} from './access.js?v=20261019.8';
 import {saveDirectoryProfile,watchMyApproval} from './user-directory.js?v=20261019.8';
-import {disconnectPush} from './push.js?v=20261019.8';
+import {disconnectPush} from './push.js?v=20261211.compactmenu1';
 import { requestAdmin, watchAdminRole } from './roles.js?v=20261017.5';
 import { isAdmin, isOwner, currentUser, canEditWorker, login, logout, registerWorker, sendVerification, refreshVerification, resetPassword, authMessage, watchAuth } from './auth.js?v=20261019.8';
 const $ = id => document.getElementById(id);
@@ -28,7 +28,7 @@ function renderAccount() {
   $('account-status').textContent = signed && !accountApproved ? 'Очікуйте підтвердження вашого облікового запису власником.' : signed ? (canEditWorker() ? (hasAccess ? 'Ви маєте доступ до графіка команди.' : 'Пошту підтверджено. Щоб отримати доступ до графіка, очікуйте прив’язки власником.') : 'Підтвердьте пошту: відкрийте посилання в листі, потім натисніть «Я підтвердив пошту».') : 'Закритий графік команди. Для перегляду потрібні вхід і дозвіл адміністратора.';
   $('copy-access').hidden = true;
   $('admin-link').hidden = !isAdmin(user);
-  $('request-admin').hidden = !accountApproved || viewerMode || !signed || !canEditWorker() || isAdmin(user) || roleStatus === 'pending';
+  $('request-admin').hidden = !accountApproved || viewerMode || !signed || !canEditWorker() || isOwner(user) || isAdmin(user) || roleStatus === 'pending';
   $('admin-request-status').textContent = isOwner(user) ? 'Ви — власник. Тільки ви призначаєте адміністраторів.' : isAdmin(user) ? 'Ви — адміністратор.' : ({pending:'Заявка очікує рішення власника.',rejected:'Власник відхилив заявку.',revoked:'Права адміністратора відкликано.',error:'Заявки недоступні. Потрібно перевірити правила Firebase.'}[roleStatus] || '');
 
 }

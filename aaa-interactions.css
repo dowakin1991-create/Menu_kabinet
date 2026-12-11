@@ -798,15 +798,15 @@ body[data-page] .account-menu-actions > #push-panel > #push-toggle {
 
 
 /*
- * Account menu actions deliberately reuse the visual language of
- * #admin-link.admin-open-button. One shared rule replaces the old card variants.
+ * Compact account actions match the exact 46px height of #admin-link.
+ * Keep labels on one line; notification state is shown as a separate suffix.
  */
 body[data-page="index"] .account-menu-actions {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) !important;
-  grid-auto-rows: 1fr !important;
+  grid-auto-rows: auto !important;
   align-items: stretch !important;
-  gap: 9px !important;
+  gap: 8px !important;
   width: 100% !important;
   min-width: 0 !important;
   margin: 12px 0 !important;
@@ -821,8 +821,8 @@ body[data-page="index"] .account-menu-actions > #push-panel > #push-toggle {
   gap: 9px !important;
   width: 100% !important;
   min-width: 0 !important;
-  min-height: 68px !important;
-  height: 100% !important;
+  min-height: 46px !important;
+  height: 46px !important;
   margin: 0 !important;
   padding: 10px 16px !important;
   box-sizing: border-box !important;
@@ -837,10 +837,14 @@ body[data-page="index"] .account-menu-actions > #push-panel > #push-toggle {
   line-height: 1.25 !important;
   text-align: left !important;
   text-decoration: none !important;
-  white-space: normal !important;
-  overflow: visible !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
   -webkit-appearance: none !important;
   appearance: none !important;
+}
+body[data-page="index"] .account-menu-actions > #request-admin[hidden],
+body[data-page="index"] .account-menu-actions > #push-panel[hidden] {
+  display: none !important;
 }
 body[data-page="index"] .account-menu-actions > #push-panel {
   display: flex !important;
@@ -853,40 +857,34 @@ body[data-page="index"] .account-menu-actions > #push-panel {
   overflow: visible !important;
 }
 body[data-page="index"] .account-menu-actions > #push-panel > #push-toggle {
-  flex: 1 1 auto !important;
+  flex: 0 0 46px !important;
   cursor: pointer !important;
 }
 body[data-page="index"] .account-menu-actions .account-menu-action-copy {
   display: flex !important;
   flex: 1 1 auto !important;
-  flex-direction: column !important;
-  justify-content: center !important;
-  align-items: flex-start !important;
-  gap: 3px !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
   min-width: 0 !important;
   max-width: 100% !important;
-  overflow: visible !important;
+  overflow: hidden !important;
   text-align: left !important;
 }
 body[data-page="index"] .account-menu-actions .account-menu-action-copy strong {
   display: block !important;
+  min-width: 0 !important;
   max-width: 100% !important;
+  overflow: hidden !important;
   color: #fff !important;
   font-family: inherit !important;
-  font-size: .88rem !important;
+  font-size: .9rem !important;
   font-weight: 750 !important;
-  line-height: 1.22 !important;
-  overflow-wrap: anywhere !important;
+  line-height: 1.25 !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
 }
 body[data-page="index"] .account-menu-actions .account-menu-action-copy small {
-  display: block !important;
-  max-width: 100% !important;
-  color: rgba(255,255,255,.82) !important;
-  font-family: inherit !important;
-  font-size: .68rem !important;
-  font-weight: 500 !important;
-  line-height: 1.3 !important;
-  overflow-wrap: anywhere !important;
+  display: none !important;
 }
 body[data-page="index"] .account-menu-actions .account-menu-action-mark {
   display: flex !important;
@@ -904,7 +902,6 @@ body[data-page="index"] .account-menu-actions .account-menu-action-mark {
 }
 body[data-page="index"] .account-menu-actions > #worker-logout,
 body[data-page="index"] .account-menu-actions > #worker-logout .account-menu-action-copy strong,
-body[data-page="index"] .account-menu-actions > #worker-logout .account-menu-action-copy small,
 body[data-page="index"] .account-menu-actions > #worker-logout .account-menu-action-mark {
   border-color: #176f79 !important;
   background-color: #177381 !important;
