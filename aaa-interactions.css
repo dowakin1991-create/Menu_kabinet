@@ -969,3 +969,22 @@ body[data-page="index"] .account-menu-actions > #worker-logout:focus-visible {
   outline: 3px solid var(--kabinet-focus) !important;
   outline-offset: 2px !important;
 }
+
+
+/* Notification action must occupy the full account-menu row width. */
+body[data-page="index"] .account-menu-actions > #push-panel {
+  display: flex !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  justify-self: stretch !important;
+  align-self: stretch !important;
+}
+body[data-page="index"] .account-menu-actions > #push-panel > #push-toggle {
+  display: flex !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  align-self: stretch !important;
+  box-sizing: border-box !important;
+}
