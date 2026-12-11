@@ -64,3 +64,22 @@ test('admin schedule tools open as an anchored overlay instead of expanding the 
   assert(css.includes('z-index: 20000 !important'));
   assert(css.includes('grid-column: auto !important'));
 });
+
+
+test('account, notification and admin tool disclosures share floating overlay behavior',()=>{
+  const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
+  for(const selector of ['details.account-panel:not(.auth-gate)','details.push-panel','details.admin-tools-panel']){
+    assert(css.includes(selector));
+  }
+  assert.match(css,/z-index:s*30001 !important/);
+  assert.match(css,/max-height:s*min(72vh, 620px)/);
+  assert.match(css,/flex:s*0 0 58px !important/);
+});
+
+test('duty symbols and banquet/cleaning labels receive compact optical alignment',()=>{
+  const interaction=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
+  const labels=fs.readFileSync(path.join(root,'event-labels.css'),'utf8');
+  assert.match(interaction,/schedule-duty-icon[sS]*?font-size:s*15px !important/);
+  assert.match(labels,/schedule-event-slot[sS]*?translateY\(-3px\)/);
+  assert.match(labels,/\.banquet-label,[\s\S]*?top:\s*-1px/);
+});
