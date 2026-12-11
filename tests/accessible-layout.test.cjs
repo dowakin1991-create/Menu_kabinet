@@ -133,3 +133,27 @@ test('admin tools use a centered half-height dialog with a close control',()=>{
   assert.match(css,/\.admin-tools-close\s*\{[\s\S]*?position: absolute/);
   assert.match(css,/#schedule-edit-save,[\s\S]*?#schedule-edit-cancel\s*\{[\s\S]*?flex: 0 0 46px !important/);
 });
+
+
+test('account menu actions have consistent dimensions, explanatory text and visible notification labels',()=>{
+  const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  const start=html.indexOf('class="account-menu-actions"');
+  const end=html.indexOf('</div>',html.indexOf('id="worker-logout"',start));
+  const menu=html.slice(start,end);
+  for(const id of ['request-admin','push-toggle','worker-logout']) assert(menu.includes('id="'+id+'"'));
+  assert(html.includes('id="push-toggle-title"'));
+  assert(html.includes('id="push-toggle-help"'));
+  assert(html.includes('id="push-toggle-state"'));
+  const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
+  assert.match(css,/\.account-menu-action\s*\{[\s\S]*?min-height: 68px !important/);
+  assert.match(css,/\.account-menu-action-copy small\s*\{[\s\S]*?font-size: \.68rem/);
+});
+
+test('notification toggle always receives a title, helper and state label',()=>{
+  const js=fs.readFileSync(path.join(root,'js/push.js'),'utf8');
+  assert.match(js,/push-toggle-title/);
+  assert.match(js,/push-toggle-help/);
+  assert.match(js,/push-toggle-state/);
+  assert.match(js,/Отримувати повідомлення про зміни графіка/);
+  assert.match(js,/Припинити отримувати сповіщення на цьому пристрої/);
+});
