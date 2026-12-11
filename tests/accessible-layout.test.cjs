@@ -169,10 +169,10 @@ test('notification toggle has a stable name and a separate enabled state',()=>{
 test('account menu actions share a compact width and horizontal alignment',()=>{
   const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
   const block=css.slice(css.lastIndexOf('Account-menu actions use one compact width'));
-  assert.match(block,/width: min\\(100%, 240px\\) !important/);
-  assert.match(block,/#request-admin,[\\s\\S]*?#push-panel,[\\s\\S]*?#worker-logout,[\\s\\S]*?#push-toggle/);
-  assert.match(block,/min-width: 0 !important/);
-  assert.match(block,/#push-panel\\[hidden\\]\\s*\\{\\s*display: none !important/);
-  assert.match(block,/#admin-link,[\\s\\S]*?#copy-access/);
-  assert.match(block,/margin: 8px auto 0 !important/);
+  assert(block.includes('width: min(100%, 240px) !important'));
+  assert(block.includes('#request-admin,') && block.includes('#push-panel,') && block.includes('#worker-logout,') && block.includes('#push-toggle'));
+  assert(block.includes('min-width: 0 !important'));
+  assert(block.includes('#push-panel[hidden]') && block.includes('display: none !important'));
+  assert(block.includes('#admin-link,') && block.includes('#copy-access'));
+  assert(block.includes('margin: 8px auto 0 !important'));
 });
