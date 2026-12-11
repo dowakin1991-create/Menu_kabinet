@@ -172,3 +172,15 @@ test('account menu action cards use identical fixed dimensions and aligned conte
   assert.match(css,/\.account-menu-action-copy strong\s*\{[\s\S]*?-webkit-line-clamp:\s*2/);
   assert.match(css,/\.account-menu-action-copy small\s*\{[\s\S]*?-webkit-line-clamp:\s*2/);
 });
+
+
+test('account menu actions reuse the admin-open button visual system',()=>{
+  const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
+  const block=css.slice(css.lastIndexOf('Account menu actions deliberately reuse'));
+  for(const token of ['#176f79','#177381','border-radius: 13px !important','padding: 10px 16px !important','font-weight: 750 !important','color: #fff !important']){
+    assert(block.includes(token), 'Missing shared admin button style: '+token);
+  }
+  assert.match(block,/\.account-menu-actions > #request-admin,[\s\S]*?#push-toggle,[\s\S]*?#worker-logout/);
+  assert.match(block,/\.account-menu-action-copy small[\s\S]*?color: rgba\(255,255,255,\.82\) !important/);
+  assert.match(block,/\.account-menu-actions > #worker-logout[\s\S]*?color: #fff !important/);
+});
