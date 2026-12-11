@@ -28,11 +28,6 @@ function message(text) {
   if(status) status.textContent=text;
   const retry=$('push-retry');
   if(retry) retry.hidden=!/(недоступ|заблок|заборон|помил|не підтримує|не підключено|на iPhone|не вдалося|перевірте інтернет)/i.test(text);
-  if(help && !registeredUid) {
-    if(/На iPhone/.test(text)) help.textContent='Щоб увімкнути: відкрийте KABINET із доданої на початковий екран іконки.';
-    else if(/заблоковані|заборонені/.test(text)) help.textContent='Дозвольте сповіщення в налаштуваннях браузера або пристрою.';
-    else if(/недоступний|помил|інтернет/.test(text)) help.textContent='Сервіс тимчасово недоступний. Перевірте інтернет і спробуйте ще раз.';
-  }
 }
 function errorText(error) {
   if (error.code === 'not-configured') return error.message;
@@ -68,7 +63,6 @@ function draw(enabled = false) {
   }
   const toggle=$('push-toggle');
   const title=$('push-toggle-title');
-  const help=$('push-toggle-help');
   const state=$('push-toggle-state');
   if(toggle){
     if(title) title.textContent='Сповіщення';
