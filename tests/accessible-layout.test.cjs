@@ -150,6 +150,7 @@ test('account menu actions match the 46px admin button and keep concise labels',
   assert.match(block,/flex: 0 0 46px !important/);
   assert.match(block,/.account-menu-action-copy smalls*{s*display: none !important/);
   assert.match(block,/grid-auto-rows: auto !important/);
+  assert.match(block,/#request-admin\\[hidden\\],[\\s\\S]*?#push-panel\\[hidden\\]\\s*\\{\\s*display: none !important/);
 });
 
 test('owner and admin do not see the request-admin action',()=>{
