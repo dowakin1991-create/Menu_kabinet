@@ -166,23 +166,13 @@ test('notification toggle has a stable name and a separate enabled state',()=>{
 
 
 
-test('notification action fills the account-menu row width',()=>{
+test('account menu actions share a compact width and horizontal alignment',()=>{
   const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
-  const block=css.slice(css.lastIndexOf('Notification action must occupy'));
-  assert.match(block,/#push-panel\s*\{[\s\S]*?width: 100% !important/);
-  assert.match(block,/#push-panel\s*\{[\s\S]*?min-width: 100% !important/);
-  assert.match(block,/#push-toggle\s*\{[\s\S]*?width: 100% !important/);
-  assert.match(block,/#push-toggle\s*\{[\s\S]*?min-width: 100% !important/);
-});
-
-test('logout button uses intrinsic width and notification title is a visible direct label',()=>{
-  const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-  assert(html.includes('id="push-toggle-title" class="push-toggle-label">Сповіщення</span>'));
-  const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
-  const block=css.slice(css.lastIndexOf('Logout follows the intrinsic width'));
-  assert.match(block,/width: max-content !important/);
-  assert.match(block,/justify-self: start !important/);
-  assert.match(block,/#push-toggle \.push-toggle-label\s*\{/);
-  assert.match(block,/display: block !important/);
-  assert.match(block,/font-size: \.9rem !important/);
+  const block=css.slice(css.lastIndexOf('Account-menu actions use one compact width'));
+  assert.match(block,/width: min\\(100%, 240px\\) !important/);
+  assert.match(block,/#request-admin,[\\s\\S]*?#push-panel,[\\s\\S]*?#worker-logout,[\\s\\S]*?#push-toggle/);
+  assert.match(block,/min-width: 0 !important/);
+  assert.match(block,/#push-panel\\[hidden\\]\\s*\\{\\s*display: none !important/);
+  assert.match(block,/#admin-link,[\\s\\S]*?#copy-access/);
+  assert.match(block,/margin: 8px auto 0 !important/);
 });
