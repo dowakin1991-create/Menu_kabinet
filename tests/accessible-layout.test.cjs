@@ -46,7 +46,7 @@ test('duty emoji are reduced and motion respects high-refresh displays and reduc
 test('AAA interaction layer standardizes shared controls on both pages',()=>{
   for(const page of ['index.html','admin.html']){
     const html=fs.readFileSync(path.join(root,page),'utf8');
-    assert.match(html,/aaa-interactions\.css\?v=20261211\.(?:10|9|11)/);
+    assert.match(html,/aaa-interactions\.css\?v=20261211\.(?:10|9|11|12)/);
     assert(html.indexOf('aaa-interactions.css')>html.indexOf('accessible-layout.css'));
   }
   const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
@@ -166,23 +166,13 @@ test('notification toggle has a stable name and a separate enabled state',()=>{
 
 
 
-test('notification action fills the account-menu row width',()=>{
+test('account menu actions share a compact width and horizontal alignment',()=>{
   const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
-  const block=css.slice(css.lastIndexOf('Notification action must occupy'));
-  assert.match(block,/#push-panel\s*\{[\s\S]*?width: 100% !important/);
-  assert.match(block,/#push-panel\s*\{[\s\S]*?min-width: 100% !important/);
-  assert.match(block,/#push-toggle\s*\{[\s\S]*?width: 100% !important/);
-  assert.match(block,/#push-toggle\s*\{[\s\S]*?min-width: 100% !important/);
-});
-
-test('logout button uses intrinsic width and notification title is a visible direct label',()=>{
-  const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-  assert(html.includes('id="push-toggle-title" class="push-toggle-label">Сповіщення</span>'));
-  const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
-  const block=css.slice(css.lastIndexOf('Logout follows the intrinsic width'));
-  assert.match(block,/width: max-content !important/);
-  assert.match(block,/justify-self: start !important/);
-  assert.match(block,/#push-toggle \.push-toggle-label\s*\{/);
-  assert.match(block,/display: block !important/);
-  assert.match(block,/font-size: \.9rem !important/);
+  const block=css.slice(css.lastIndexOf('Account-menu actions use one compact width'));
+  assert(block.includes('width: min(100%, 240px) !important'));
+  assert(block.includes('#request-admin,') && block.includes('#push-panel,') && block.includes('#worker-logout,') && block.includes('#push-toggle'));
+  assert(block.includes('min-width: 0 !important'));
+  assert(block.includes('#push-panel[hidden]') && block.includes('display: none !important'));
+  assert(block.includes('#admin-link,') && block.includes('#copy-access'));
+  assert(block.includes('margin: 8px auto 0 !important'));
 });

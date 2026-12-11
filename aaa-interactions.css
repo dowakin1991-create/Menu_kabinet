@@ -988,3 +988,44 @@ body[data-page="index"] .account-menu-actions > #push-panel > #push-toggle {
   align-self: stretch !important;
   box-sizing: border-box !important;
 }
+
+
+/* Account-menu actions use one compact width and share the same horizontal axis. */
+body[data-page="index"] .account-menu-actions {
+  width: min(100%, 240px) !important;
+  max-width: 240px !important;
+  margin-inline: auto !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  justify-items: stretch !important;
+}
+body[data-page="index"] .account-menu-actions > #request-admin,
+body[data-page="index"] .account-menu-actions > #push-panel,
+body[data-page="index"] .account-menu-actions > #worker-logout,
+body[data-page="index"] .account-menu-actions > #push-panel > #push-toggle {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  justify-self: stretch !important;
+  box-sizing: border-box !important;
+}
+body[data-page="index"] .account-menu-actions > #push-panel[hidden] {
+  display: none !important;
+}
+body[data-page="index"] .account-menu-actions > #push-panel:not([hidden]) {
+  display: flex !important;
+}
+body[data-page="index"] #account-signed > #admin-link,
+body[data-page="index"] #account-signed > #copy-access {
+  display: flex;
+  width: min(100%, 240px) !important;
+  max-width: 240px !important;
+  min-width: 0 !important;
+  margin: 8px auto 0 !important;
+  box-sizing: border-box !important;
+  justify-content: center !important;
+}
+
+body[data-page="index"] #account-signed > #admin-link[hidden],
+body[data-page="index"] #account-signed > #copy-access[hidden] {
+  display: none !important;
+}
