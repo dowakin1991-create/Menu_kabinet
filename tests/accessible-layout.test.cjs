@@ -129,7 +129,10 @@ test('admin tools use a compact centered dialog with a close control',()=>{
   assert.match(html,/id="schedule-edit-cancel"[^>]*>↩️/);
   const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
   assert.match(css,/admin-tools-panel\[open\] \.admin-controls\s*\{[\s\S]*?position: fixed !important/);
-  assert.match(css,/height: min\(52vh, 520px\)/);
+  const compact=css.slice(css.lastIndexOf('/* Compact centered dialog:'));
+  assert.match(compact,/height: auto !important/);
+  assert.match(compact,/max-height: min\\(76dvh, 540px\\) !important/);
+  assert.doesNotMatch(compact,/height: min\\(52vh/);
   assert.match(css,/\.admin-tools-close\s*\{[\s\S]*?position: absolute/);
   assert.match(css,/#schedule-edit-save,[\s\S]*?#schedule-edit-cancel\s*\{[\s\S]*?flex: 0 0 46px !important/);
 });
