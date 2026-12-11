@@ -387,6 +387,9 @@ body[data-page] #worker-logout {
 }
 
 /* Schedule tools are a centered half-height modal, not an anchored dropdown. */
+body[data-page="admin"] .admin-schedule-actions:has(.admin-tools-panel[open]) {
+  z-index: 30000 !important;
+}
 body[data-page="admin"] .admin-schedule-actions .admin-tools-panel[open] {
   position: static !important;
   z-index: 30000 !important;
