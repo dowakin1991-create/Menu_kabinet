@@ -131,8 +131,8 @@ test('admin tools use a compact centered dialog with a close control',()=>{
   assert.match(css,/admin-tools-panel\[open\] \.admin-controls\s*\{[\s\S]*?position: fixed !important/);
   const compact=css.slice(css.lastIndexOf('/* Compact centered dialog:'));
   assert.match(compact,/height: auto !important/);
-  assert.match(compact,/max-height: min\\(76dvh, 540px\\) !important/);
-  assert.doesNotMatch(compact,/height: min\\(52vh/);
+  assert(compact.includes('max-height: min(76dvh, 540px) !important'));
+  assert(!compact.includes('height: min(52vh'));
   assert.match(css,/\.admin-tools-close\s*\{[\s\S]*?position: absolute/);
   assert.match(css,/#schedule-edit-save,[\s\S]*?#schedule-edit-cancel\s*\{[\s\S]*?flex: 0 0 46px !important/);
 });
