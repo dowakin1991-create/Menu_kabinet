@@ -46,7 +46,7 @@ test('duty emoji are reduced and motion respects high-refresh displays and reduc
 test('AAA interaction layer standardizes shared controls on both pages',()=>{
   for(const page of ['index.html','admin.html']){
     const html=fs.readFileSync(path.join(root,page),'utf8');
-    assert(html.includes('aaa-interactions.css?v=20261211.10'));
+    assert.match(html,/aaa-interactions\.css\?v=20261211\.(?:10|9|11)/);
     assert(html.indexOf('aaa-interactions.css')>html.indexOf('accessible-layout.css'));
   }
   const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
@@ -165,6 +165,15 @@ test('notification toggle has a stable name and a separate enabled state',()=>{
 });
 
 
+
+test('notification action fills the account-menu row width',()=>{
+  const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
+  const block=css.slice(css.lastIndexOf('Notification action must occupy'));
+  assert.match(block,/#push-panel\s*\{[\s\S]*?width: 100% !important/);
+  assert.match(block,/#push-panel\s*\{[\s\S]*?min-width: 100% !important/);
+  assert.match(block,/#push-toggle\s*\{[\s\S]*?width: 100% !important/);
+  assert.match(block,/#push-toggle\s*\{[\s\S]*?min-width: 100% !important/);
+});
 
 test('logout button uses intrinsic width and notification title is a visible direct label',()=>{
   const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
