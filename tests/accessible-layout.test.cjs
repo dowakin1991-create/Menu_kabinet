@@ -46,7 +46,7 @@ test('duty emoji are reduced and motion respects high-refresh displays and reduc
 test('AAA interaction layer standardizes shared controls on both pages',()=>{
   for(const page of ['index.html','admin.html']){
     const html=fs.readFileSync(path.join(root,page),'utf8');
-    assert(html.includes('aaa-interactions.css?v=20261211.9'));
+    assert(html.includes('aaa-interactions.css?v=20261211.10'));
     assert(html.indexOf('aaa-interactions.css')>html.indexOf('accessible-layout.css'));
   }
   const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
@@ -141,7 +141,7 @@ test('admin tools use a compact centered dialog with a close control',()=>{
 test('account menu actions match the 46px admin button and keep concise labels',()=>{
   const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
   assert(html.includes('<strong>Стати адміністратором</strong>'));
-  assert(html.includes('<strong id="push-toggle-title">Сповіщення</strong>'));
+  assert(html.includes('<span id="push-toggle-title" class="push-toggle-label">Сповіщення</span>'));
   assert(!html.includes('id="push-toggle-help"'));
   const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
   const block=css.slice(css.lastIndexOf('Compact account actions match'));
