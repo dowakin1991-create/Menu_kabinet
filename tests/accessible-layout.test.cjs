@@ -166,6 +166,15 @@ test('notification toggle has a stable name and a separate enabled state',()=>{
 
 
 
+test('notification action fills the account-menu row width',()=>{
+  const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
+  const block=css.slice(css.lastIndexOf('Notification action must occupy'));
+  assert.match(block,/#push-panel\s*\{[\s\S]*?width: 100% !important/);
+  assert.match(block,/#push-panel\s*\{[\s\S]*?min-width: 100% !important/);
+  assert.match(block,/#push-toggle\s*\{[\s\S]*?width: 100% !important/);
+  assert.match(block,/#push-toggle\s*\{[\s\S]*?min-width: 100% !important/);
+});
+
 test('logout button uses intrinsic width and notification title is a visible direct label',()=>{
   const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
   assert(html.includes('id="push-toggle-title" class="push-toggle-label">Сповіщення</span>'));
