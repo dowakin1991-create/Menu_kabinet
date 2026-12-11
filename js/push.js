@@ -25,6 +25,8 @@ const storedUid = () => { try { return localStorage.getItem(deviceKey); } catch 
 function saveUid(uid) { try { uid ? localStorage.setItem(deviceKey, uid) : localStorage.removeItem(deviceKey); } catch { /* No password/token is stored here. */ } }
 function message(text) {
   if ($('push-status')) $('push-status').textContent = text;
+  const retry=$('push-retry');
+  if(retry) retry.hidden=!/(недоступ|заблок|заборон|помил|не підтримує|не підключено|на iPhone|не вдалося|перевірте інтернет)/i.test(text);
   const state=$('push-summary-state');
   if(state) state.textContent = text.startsWith('Сповіщення увімкнено') ? 'Увімкнено' : text.startsWith('Передано службі') ? 'Результат' : text.startsWith('Надсилаємо') ? 'Надсилання…' : 'Налаштувати';
 }
