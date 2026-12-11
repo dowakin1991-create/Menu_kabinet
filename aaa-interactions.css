@@ -907,6 +907,40 @@ body[data-page="index"] .account-menu-actions > #worker-logout .account-menu-act
   background-color: #177381 !important;
   color: #fff !important;
 }
+
+/* Logout follows the intrinsic width of the admin link, not the full menu row. */
+body[data-page="index"] .account-menu-actions > #worker-logout {
+  justify-self: start !important;
+  align-self: start !important;
+  width: max-content !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+body[data-page="index"] .account-menu-actions > #worker-logout .account-menu-action-copy {
+  flex: 0 1 auto !important;
+}
+body[data-page="index"] .account-menu-actions > #worker-logout .account-menu-action-mark {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  margin-left: 8px !important;
+}
+
+/* Keep the notification title visible as a direct flex item. */
+body[data-page="index"] #push-toggle .push-toggle-label {
+  display: block !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  color: #fff !important;
+  font-family: inherit !important;
+  font-size: .9rem !important;
+  font-weight: 750 !important;
+  line-height: 1.25 !important;
+  text-align: left !important;
+  white-space: nowrap !important;
+}
 body[data-page="index"] .account-menu-actions > #push-panel > #push-status {
   margin: 5px 3px 0 !important;
   color: var(--text-muted, #74808b) !important;
