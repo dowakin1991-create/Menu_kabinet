@@ -242,3 +242,97 @@ body[data-page] .schedule-duty-icon {
     font-size: 14px !important;
   }
 }
+
+
+/* Match the two schedule actions as a single, consistent control system. */
+body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar {
+  min-height: 58px !important;
+  height: 100%;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar button,
+body[data-page="admin"] .admin-schedule-actions .admin-tools-panel > summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 58px !important;
+  height: 100%;
+  padding: 10px 12px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 18px !important;
+  background: var(--bg-card) !important;
+  color: var(--text-main) !important;
+  box-shadow: 0 5px 16px rgba(8, 34, 43, .09), inset 0 1px rgba(255,255,255,.45) !important;
+  font: 700 clamp(.72rem, 2.7vw, .9rem)/1.2 inherit !important;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar button {
+  flex: 1 1 100% !important;
+  width: 100%;
+  white-space: normal;
+}
+body[data-page="admin"] .admin-schedule-actions .admin-tools-panel {
+  min-height: 58px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+body[data-page="admin"] .admin-schedule-actions .admin-tools-panel > summary {
+  flex: 1 1 auto;
+  width: 100%;
+  gap: 8px;
+  list-style: none;
+}
+body[data-page="admin"] .admin-schedule-actions .admin-tools-panel > summary::-webkit-details-marker {
+  display: none;
+}
+body[data-page="admin"] .admin-schedule-actions .admin-tools-panel .tools-chevron {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+@media (hover: hover) and (pointer: fine) {
+  body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar button:hover,
+  body[data-page="admin"] .admin-schedule-actions .admin-tools-panel > summary:hover {
+    border-color: var(--kabinet-focus) !important;
+    background: color-mix(in srgb, var(--bg-card) 92%, var(--kabinet-focus)) !important;
+    box-shadow: 0 8px 20px rgba(8, 34, 43, .14) !important;
+  }
+}
+body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar button:focus-visible,
+body[data-page="admin"] .admin-schedule-actions .admin-tools-panel > summary:focus-visible {
+  outline: 3px solid var(--kabinet-focus) !important;
+  outline-offset: 3px !important;
+}
+
+/* The notification bell must occupy the same vertical center and full height as the account card. */
+body[data-page="index"] .profile-push-row {
+  align-items: stretch !important;
+}
+body[data-page="index"] .profile-push-row #push-panel {
+  align-self: stretch !important;
+  display: flex !important;
+  flex-direction: column;
+  height: auto !important;
+  min-height: 0 !important;
+}
+body[data-page="index"] .profile-push-row #push-panel > summary {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+}
+body[data-page="index"] .profile-push-row #push-panel:not([open]) {
+  min-height: 72px !important;
+}
