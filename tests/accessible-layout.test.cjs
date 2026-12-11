@@ -164,3 +164,16 @@ test('notification toggle has a stable name and a separate enabled state',()=>{
   assert.match(js,/state\.textContent=enabled\?'УВІМК\.'\:'ВИМК\.'/);
 });
 
+
+
+test('logout button uses intrinsic width and notification title is a visible direct label',()=>{
+  const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  assert(html.includes('id="push-toggle-title" class="push-toggle-label">Сповіщення</span>'));
+  const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
+  const block=css.slice(css.lastIndexOf('Logout follows the intrinsic width'));
+  assert.match(block,/width: max-content !important/);
+  assert.match(block,/justify-self: start !important/);
+  assert.match(block,/#push-toggle \.push-toggle-label\s*\{/);
+  assert.match(block,/display: block !important/);
+  assert.match(block,/font-size: \.9rem !important/);
+});
