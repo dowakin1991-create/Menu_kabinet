@@ -100,3 +100,38 @@ body[data-page] #push-panel .push-popover-content {
     transform: none !important;
   }
 }
+
+/* Admin tools use the same anchored popover pattern as the notification bell. */
+body[data-page="admin"] .admin-schedule-actions .admin-tools-panel {
+  position: relative;
+  overflow: visible;
+  z-index: 40;
+}
+body[data-page="admin"] .admin-schedule-actions .admin-tools-panel[open] {
+  grid-column: auto !important;
+}
+body[data-page="admin"] .admin-schedule-actions .admin-tools-panel[open] .admin-controls {
+  position: absolute !important;
+  top: calc(100% + 9px) !important;
+  right: 0 !important;
+  left: auto !important;
+  z-index: 20000 !important;
+  width: min(560px, calc(100vw - 24px)) !important;
+  max-width: calc(100vw - 24px) !important;
+  max-height: min(70vh, 520px);
+  overflow: auto;
+  box-sizing: border-box;
+  margin: 0 !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 16px 42px rgba(0, 0, 0, .28);
+}
+@media (prefers-reduced-motion: no-preference) {
+  body[data-page="admin"] .admin-tools-panel[open] .admin-controls {
+    animation: kabinet-tools-popover-in 140ms var(--kabinet-ease) both;
+  }
+}
+@keyframes kabinet-tools-popover-in {
+  from { opacity: 0; transform: translateY(-4px) scale(.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
