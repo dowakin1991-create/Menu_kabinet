@@ -138,49 +138,28 @@ test('admin tools use a compact centered dialog with a close control',()=>{
 });
 
 
-test('account menu actions have consistent dimensions, explanatory text and visible notification labels',()=>{
+test('account menu actions match the 46px admin button and keep concise labels',()=>{
   const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-  const start=html.indexOf('class="account-menu-actions"');
-  const end=html.indexOf('</div>',html.indexOf('id="worker-logout"',start));
-  const menu=html.slice(start,end);
-  for(const id of ['request-admin','push-toggle','worker-logout']) assert(menu.includes('id="'+id+'"'));
-  assert(html.includes('id="push-toggle-title"'));
-  assert(html.includes('id="push-toggle-help"'));
-  assert(html.includes('id="push-toggle-state"'));
+  assert(html.includes('<strong>Стати адміністратором</strong>'));
+  assert(html.includes('<strong id="push-toggle-title">Сповіщення</strong>'));
+  assert(!html.includes('id="push-toggle-help"'));
   const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
-  assert.match(css,/\.account-menu-action\s*\{[\s\S]*?min-height: 68px !important/);
-  assert.match(css,/\.account-menu-action-copy small\s*\{[\s\S]*?font-size: \.68rem/);
+  const block=css.slice(css.lastIndexOf('Compact account actions match'));
+  assert.match(block,/min-height: 46px !important/);
+  assert.match(block,/height: 46px !important/);
+  assert.match(block,/flex: 0 0 46px !important/);
+  assert.match(block,/.account-menu-action-copy smalls*{s*display: none !important/);
+  assert.match(block,/grid-auto-rows: auto !important/);
 });
 
-test('notification toggle always receives a title, helper and state label',()=>{
+test('owner and admin do not see the request-admin action',()=>{
+  const js=fs.readFileSync(path.join(root,'js/account.js'),'utf8');
+  assert.match(js,/isOwner\(user\) \|\| isAdmin\(user\)/);
+});
+
+test('notification toggle has a stable name and a separate enabled state',()=>{
   const js=fs.readFileSync(path.join(root,'js/push.js'),'utf8');
-  assert.match(js,/push-toggle-title/);
-  assert.match(js,/push-toggle-help/);
-  assert.match(js,/push-toggle-state/);
-  assert.match(js,/Отримувати повідомлення про зміни графіка/);
-  assert.match(js,/Припинити отримувати сповіщення на цьому пристрої/);
+  assert.match(js,/title\.textContent='Сповіщення'/);
+  assert.match(js,/state\.textContent=enabled\?'УВІМК\.'\:'ВИМК\.'/);
 });
 
-
-test('account menu action cards use identical fixed dimensions and aligned content',()=>{
-  const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
-  assert.match(css,/\.account-menu-actions\s*\{[\s\S]*?grid-auto-rows:\s*84px !important/);
-  for(const id of ['#request-admin','#push-panel','#worker-logout']){
-    assert(css.includes('.account-menu-actions > '+id));
-  }
-  assert.match(css,/\.account-menu-actions > #push-panel > #push-toggle\s*\{[\s\S]*?height:\s*84px !important/);
-  assert.match(css,/\.account-menu-action-copy strong\s*\{[\s\S]*?-webkit-line-clamp:\s*2/);
-  assert.match(css,/\.account-menu-action-copy small\s*\{[\s\S]*?-webkit-line-clamp:\s*2/);
-});
-
-
-test('account menu actions reuse the admin-open button visual system',()=>{
-  const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
-  const block=css.slice(css.lastIndexOf('Account menu actions deliberately reuse'));
-  for(const token of ['#176f79','#177381','border-radius: 13px !important','padding: 10px 16px !important','font-weight: 750 !important','color: #fff !important']){
-    assert(block.includes(token), 'Missing shared admin button style: '+token);
-  }
-  assert(block.includes('#request-admin') && block.includes('#push-toggle') && block.includes('#worker-logout'));
-  assert.match(block,/\.account-menu-action-copy small[\s\S]*?color: rgba\(255,255,255,\.82\) !important/);
-  assert.match(block,/\.account-menu-actions > #worker-logout[\s\S]*?color: #fff !important/);
-});
