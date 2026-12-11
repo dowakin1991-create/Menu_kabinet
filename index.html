@@ -164,7 +164,7 @@
 <link rel="stylesheet" href="interface-polish.css?v=20261110.3">
 <link rel="stylesheet" href="desktop-stability.css?v=20261110.rollback1">
 <link rel="stylesheet" href="accessible-layout.css?v=20261211.1">
-<link rel="stylesheet" href="aaa-interactions.css?v=20261211.5">
+<link rel="stylesheet" href="aaa-interactions.css?v=20261211.6">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="IMG_9802.png">
 <meta name="theme-color" content="#173e3a">
@@ -216,13 +216,24 @@
           <button id="check-verification" type="button">Я підтвердив пошту</button>
         </div>
         <p id="admin-request-status" role="status"></p>
-        <button id="request-admin" type="button" hidden>Подати заявку на адміністратора</button>
-        <button id="worker-logout" type="button">Вийти</button>
-        <div id="push-panel" class="account-notification-settings" hidden>
-          <p id="push-status" role="status" aria-live="polite"></p>
-          <button id="push-toggle" type="button" aria-pressed="false">Сповіщення: вимкнено</button>
-          <div class="push-legacy-actions" hidden><button id="push-enable" type="button" disabled>Увімкнути сповіщення</button><button id="push-disable" type="button" hidden>Вимкнути на цьому пристрої</button></div>
-          <button id="push-retry" type="button" class="text-button" hidden>Перевірити знову</button>
+        <div class="account-menu-actions" aria-label="Дії облікового запису">
+          <button id="request-admin" class="account-menu-action" type="button" hidden>
+            <span class="account-menu-action-copy"><strong>Подати заявку на адміністратора</strong><small>Запросити права для керування графіком.</small></span>
+            <span class="account-menu-action-mark" aria-hidden="true">↗</span>
+          </button>
+          <div id="push-panel" class="account-notification-settings" hidden>
+            <button id="push-toggle" class="account-menu-action" type="button" aria-pressed="false">
+              <span class="account-menu-action-copy"><strong id="push-toggle-title">Увімкнути сповіщення</strong><small id="push-toggle-help">Отримувати повідомлення про зміни графіка на цьому пристрої.</small></span>
+              <span id="push-toggle-state" class="account-menu-action-mark" aria-hidden="true">ВИМК.</span>
+            </button>
+            <p id="push-status" role="status" aria-live="polite"></p>
+            <div class="push-legacy-actions" hidden><button id="push-enable" type="button" disabled>Увімкнути сповіщення</button><button id="push-disable" type="button" hidden>Вимкнути на цьому пристрої</button></div>
+            <button id="push-retry" type="button" class="text-button" hidden>Перевірити знову</button>
+          </div>
+          <button id="worker-logout" class="account-menu-action account-menu-action-danger" type="button">
+            <span class="account-menu-action-copy"><strong>Вийти</strong><small>Завершити сеанс на цьому пристрої.</small></span>
+            <span class="account-menu-action-mark" aria-hidden="true">↪</span>
+          </button>
         </div>
         <a id="admin-link" class="account-control admin-open-button" href="admin.html" hidden><span aria-hidden="true">↗</span> Відкрити адмінку</a>
         <button id="copy-access" type="button" class="account-control" hidden>Скопіювати мій код доступу</button>
@@ -313,6 +324,6 @@
     </div>
 </div>
 
-<script type="module" src="js/legacy-ui.js?v=20261211.accountmenu1"></script>
+<script type="module" src="js/legacy-ui.js?v=20261211.toolsdialog3"></script>
 </body>
 </html>

@@ -205,7 +205,7 @@ body[data-page="admin"] #push-panel{display:none!important}
 <link rel="stylesheet" href="interface-polish.css?v=20261110.3">
 <link rel="stylesheet" href="desktop-stability.css?v=20261110.rollback1">
 <link rel="stylesheet" href="accessible-layout.css?v=20261211.1">
-<link rel="stylesheet" href="aaa-interactions.css?v=20261211.5">
+<link rel="stylesheet" href="aaa-interactions.css?v=20261211.6">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="IMG_9802.png">
 <meta name="theme-color" content="#173e3a">
@@ -239,9 +239,12 @@ body[data-page="admin"] #push-panel{display:none!important}
       <button id="owner-retry" type="button" hidden>Оновити заявки</button>
       <div id="owner-requests"></div>
     </details>
-    <div id="push-panel" hidden>
+    <div id="push-panel" class="account-notification-settings" hidden>
+      <button id="push-toggle" class="account-menu-action" type="button" aria-pressed="false">
+        <span class="account-menu-action-copy"><strong id="push-toggle-title">Увімкнути сповіщення</strong><small id="push-toggle-help">Отримувати повідомлення про зміни графіка на цьому пристрої.</small></span>
+        <span id="push-toggle-state" class="account-menu-action-mark" aria-hidden="true">ВИМК.</span>
+      </button>
       <p id="push-status" role="status" aria-live="polite"></p>
-      <button id="push-toggle" type="button" aria-pressed="false">Сповіщення: вимкнено</button>
       <div class="push-legacy-actions" hidden><button id="push-enable" type="button" disabled>Увімкнути сповіщення</button><button id="push-disable" type="button" hidden>Вимкнути на цьому пристрої</button></div>
       <button id="push-retry" type="button" class="text-button" hidden>Перевірити знову</button>
     </div>
@@ -264,7 +267,7 @@ body[data-page="admin"] #push-panel{display:none!important}
             <input type="text" id="newEmpName" placeholder="Введіть ім'я">
             <button class="add-btn" onclick="addEmployee()">+ Додати</button>
         </div>
-        <div style="display: flex; gap: 8px; width: 100%; flex-wrap: wrap;">
+        <div class="admin-tools-export-row">
             <button class="export-btn" onclick="exportHalfMonth(event, 1)">📸 (1-15)</button>
             <button class="export-btn" onclick="exportHalfMonth(event, 2)">📸 (16-31)</button>
 
@@ -332,6 +335,6 @@ body[data-page="admin"] #push-panel{display:none!important}
 
 <div id="export-wrapper"></div>
 
-<script type="module" src="js/legacy-ui.js?v=20261211.accountmenu1"></script>
+<script type="module" src="js/legacy-ui.js?v=20261211.toolsdialog3"></script>
 <div id="notice-editor-modal" class="notice-editor-overlay" hidden><section class="notice-editor-dialog" role="dialog" aria-modal="true" aria-labelledby="notice-editor-title"><h3 id="notice-editor-title">Перевірте сповіщення</h3><p>Приберіть непотрібні пункти хрестиком. Вони не потраплять у повідомлення.</p><div id="notice-editor-list"></div><p id="notice-editor-count" role="status"></p><div class="notice-editor-actions"><button id="notice-editor-cancel" type="button">Скасувати</button><button id="notice-editor-send" type="button">Надіслати команді</button></div></section></div></body>
 </html>

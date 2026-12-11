@@ -24,11 +24,16 @@ const supported = () => 'serviceWorker' in navigator && 'PushManager' in window 
 const storedUid = () => { try { return localStorage.getItem(deviceKey); } catch { return null; } };
 function saveUid(uid) { try { uid ? localStorage.setItem(deviceKey, uid) : localStorage.removeItem(deviceKey); } catch { /* No password/token is stored here. */ } }
 function message(text) {
-  if ($('push-status')) $('push-status').textContent = text;
+  const status=$('push-status');
+  if(status) status.textContent=text;
   const retry=$('push-retry');
   if(retry) retry.hidden=!/(недоступ|заблок|заборон|помил|не підтримує|не підключено|на iPhone|не вдалося|перевірте інтернет)/i.test(text);
-  const state=$('push-summary-state');
-  if(state) state.textContent = text.startsWith('Сповіщення увімкнено') ? 'Увімкнено' : text.startsWith('Передано службі') ? 'Результат' : text.startsWith('Надсилаємо') ? 'Надсилання…' : 'Налаштувати';
+  const help=$('push-toggle-help');
+  if(help && !registeredUid) {
+    if(/На iPhone/.test(text)) help.textContent='Щоб увімкнути: відкрийте KABINET із доданої на початковий екран іконки.';
+    else if(/заблоковані|заборонені/.test(text)) help.textContent='Дозвольте сповіщення в налаштуваннях браузера або пристрою.';
+    else if(/недоступний|помил|інтернет/.test(text)) help.textContent='Сервіс тимчасово недоступний. Перевірте інтернет і спробуйте ще раз.';
+  }
 }
 function errorText(error) {
   if (error.code === 'not-configured') return error.message;
@@ -63,15 +68,24 @@ function draw(enabled = false) {
     dot.setAttribute('title',label);
   }
   const toggle=$('push-toggle');
+  const title=$('push-toggle-title');
+  const help=$('push-toggle-help');
+  const state=$('push-toggle-state');
   if(toggle){
-    toggle.textContent=enabled?'Сповіщення: увімкнено':'Сповіщення: вимкнено';
+    if(title) title.textContent=enabled?'Вимкнути сповіщення':'Увімкнути сповіщення';
+    if(help) help.textContent=enabled
+      ?'Припинити отримувати сповіщення на цьому пристрої.'
+      :publicKey
+        ?'Отримувати повідомлення про зміни графіка на цьому пристрої.'
+        :'Потрібне налаштування пристрою або дозвіл браузера. Деталі нижче.';
+    if(state) state.textContent=enabled?'УВІМК.':'ВИМК.';
+    toggle.setAttribute?.('data-state',enabled?'on':'off');
     toggle.setAttribute('aria-pressed',String(enabled));
     toggle.disabled=busy||(!enabled&&!publicKey);
   }
-  $('push-enable').hidden = enabled;
-  $('push-disable').hidden = !enabled;
-  $('push-enable').disabled = busy || !publicKey;
-  $('push-disable').disabled = busy;
+  const enable=$('push-enable'),disableButton=$('push-disable');
+  if(enable){enable.hidden=enabled;enable.disabled=busy||!publicKey;}
+  if(disableButton){disableButton.hidden=!enabled;disableButton.disabled=busy;}
 }
 export async function setPushAccess(access) {
   permitted = access;
