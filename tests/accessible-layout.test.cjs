@@ -46,7 +46,7 @@ test('duty emoji are reduced and motion respects high-refresh displays and reduc
 test('AAA interaction layer standardizes shared controls on both pages',()=>{
   for(const page of ['index.html','admin.html']){
     const html=fs.readFileSync(path.join(root,page),'utf8');
-    assert(html.includes('aaa-interactions.css?v=20261211.3'));
+    assert(html.includes('aaa-interactions.css?v=20261211.4'));
     assert(html.indexOf('aaa-interactions.css')>html.indexOf('accessible-layout.css'));
   }
   const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
@@ -82,4 +82,25 @@ test('duty symbols and banquet/cleaning labels receive compact optical alignment
   assert(interaction.includes('font-size: 15px !important'));
   assert(labels.includes('transform: translateY(-3px)'));
   assert(labels.includes('top: -1px'));
+});
+
+
+test('admin edit and tools triggers use the same card geometry and visual tokens',()=>{
+  const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
+  const shared=css.slice(css.indexOf('/* Match the two schedule actions'),css.indexOf('/* The notification bell'));
+  assert.match(shared,/\.schedule-edit-toolbar button,[\s\S]*?\.admin-tools-panel > summary/);
+  assert.match(shared,/min-height: 58px !important/);
+  assert.match(shared,/border-radius: 18px !important/);
+  assert.match(shared,/background: var\(--bg-card\) !important/);
+  assert.match(shared,/color: var\(--text-main\) !important/);
+  assert.match(shared,/box-shadow:/);
+});
+
+test('viewer notification bell fills and centers within the account card height',()=>{
+  const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
+  const aligned=css.slice(css.indexOf('/* The notification bell must occupy'));
+  assert.match(aligned,/\.profile-push-row\s*\{\s*align-items: stretch !important/);
+  assert.match(aligned,/#push-panel > summary\s*\{[\s\S]*?align-items: center !important/);
+  assert.match(aligned,/#push-panel > summary\s*\{[\s\S]*?height: 100% !important/);
+  assert.match(aligned,/#push-panel:not\(\[open\]\)\s*\{\s*min-height: 72px !important/);
 });
