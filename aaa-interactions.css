@@ -1097,3 +1097,83 @@ body[data-page="index"] #account-signed > #admin-link:focus-visible {
   outline: 3px solid var(--kabinet-focus) !important;
   outline-offset: 3px !important;
 }
+
+
+/* Final account-action cascade: match the full existing selector specificity.
+   Geometry stays at the established 46px control height and 240px max width. */
+body[data-page="index"] .account-menu-actions {
+  gap: 8px !important;
+}
+body[data-page="index"] .account-menu-actions > #push-panel {
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+body[data-page="index"] .account-menu-actions > #push-panel > #push-toggle {
+  height: 46px !important;
+  min-height: 46px !important;
+  max-height: 46px !important;
+  background: #e6b72f !important;
+  border-color: #c99a19 !important;
+  color: #24343a !important;
+  opacity: 1 !important;
+}
+body[data-page="index"] .account-menu-actions > #push-panel > #push-toggle #push-toggle-title {
+  color: #24343a !important;
+  font-weight: 800 !important;
+}
+body[data-page="index"] .account-menu-actions > #push-panel > #push-toggle #push-toggle-state {
+  color: #24343a !important;
+  opacity: 1 !important;
+  font-size: .72rem !important;
+  font-weight: 850 !important;
+}
+body[data-page="index"] .account-menu-actions > #push-panel > #push-toggle .push-toggle-label::before {
+  content: "🔔";
+  display: inline-block;
+  margin-right: 8px;
+}
+body[data-page="index"] .account-menu-actions > #worker-logout {
+  height: 46px !important;
+  min-height: 46px !important;
+  max-height: 46px !important;
+  justify-content: center !important;
+  background: #c83f49 !important;
+  border-color: #b92f39 !important;
+  color: #fff !important;
+}
+body[data-page="index"] .account-menu-actions > #worker-logout .account-menu-action-copy {
+  flex: 1 1 100% !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+body[data-page="index"] .account-menu-actions > #worker-logout .account-menu-action-copy strong {
+  width: 100% !important;
+  color: #fff !important;
+  text-align: center !important;
+}
+body[data-page="index"] .account-menu-actions > #worker-logout .account-menu-action-mark {
+  position: absolute !important;
+  right: 14px !important;
+  color: #fff !important;
+}
+body[data-page="index"] #account-signed > #admin-link {
+  height: 46px !important;
+  min-height: 46px !important;
+  max-height: 46px !important;
+  justify-content: center !important;
+  background: #177381 !important;
+  border-color: #176f79 !important;
+  color: #fff !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  body[data-page="index"] .account-menu-actions > #push-panel > #push-toggle:hover {
+    background: #d9a91f !important;
+    border-color: #b98d14 !important;
+  }
+  body[data-page="index"] .account-menu-actions > #worker-logout:hover {
+    background: #ad303a !important;
+    border-color: #982832 !important;
+  }
+}
