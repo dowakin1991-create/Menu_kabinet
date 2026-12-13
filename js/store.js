@@ -285,11 +285,11 @@ export async function moveEmployee(month, employeeId, targetId, after = false) {
 // Fill a missing roster from the nearest earlier month that has employees.
 // Preserve existing month data and never replace a non-empty roster.
 export async function ensureMonthRoster(month) {
-  if (!/^\\d{4}-(0[1-9]|1[0-2])$/.test(month)) throw new Error('Некоректний місяць.');
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) throw new Error('Некоректний місяць.');
   const target = doc(db, 'schedules', month);
   const schedules = await getDocs(collection(db, 'schedules'));
   const source = schedules.docs
-    .filter(item => /^\\d{4}-(0[1-9]|1[0-2])$/.test(item.id) && item.id < month)
+    .filter(item => /^\d{4}-(0[1-9]|1[0-2])$/.test(item.id) && item.id < month)
     .sort((a, b) => b.id.localeCompare(a.id))
     .find(item => normalizeSchedule(item.data()).employees.length > 0)?.ref;
   if (!source) return false;
