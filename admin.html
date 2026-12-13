@@ -254,8 +254,8 @@ body[data-page="admin"] #push-panel{display:none!important}
     <div class="admin-schedule-actions">
       <div class="schedule-edit-toolbar" role="group" aria-label="Редагування графіка">
         <button id="schedule-edit-start" type="button" onclick="startScheduleEdit()">✏️ Редагувати графік</button>
-        <button id="schedule-edit-save" type="button" onclick="saveScheduleEdit()" aria-label="Зберегти зміни" title="Зберегти" hidden>💾</button>
-        <button id="schedule-edit-cancel" type="button" onclick="cancelScheduleEdit()" aria-label="Скасувати редагування" title="Скасувати" hidden>↩️</button>
+        <button id="schedule-edit-save" type="button" onclick="saveScheduleEdit()" hidden>💾 Зберегти</button>
+        <button id="schedule-edit-cancel" type="button" onclick="cancelScheduleEdit()" hidden>↩️ Скасувати</button>
         <span id="schedule-edit-state" role="status" aria-live="polite"></span>
       </div>
       <details id="admin-tools-panel" class="admin-tools-panel"><summary>Інструменти графіка <span class="tools-chevron" aria-hidden="true">⌄</span></summary>

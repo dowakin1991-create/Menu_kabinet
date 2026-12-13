@@ -367,17 +367,27 @@ body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar:has(#sche
   gap: 8px !important;
 }
 
+/* The edit controls replace one another; [hidden] must win over the shared display:flex rule. */
+body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar > button[hidden] {
+  display: none !important;
+}
+
 body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar #schedule-edit-save,
 body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar #schedule-edit-cancel {
-  flex: 0 0 46px !important;
-  width: 46px !important;
-  min-width: 46px !important;
-  height: 46px !important;
-  min-height: 46px !important;
-  max-height: 46px !important;
-  padding: 0 !important;
-  font-size: 21px !important;
-  line-height: 1 !important;
+  flex: 1 1 50% !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: 58px !important;
+  min-height: 58px !important;
+  max-height: 58px !important;
+  padding: 8px 10px !important;
+  font-size: clamp(.7rem, 2.5vw, .86rem) !important;
+  line-height: 1.2 !important;
+  white-space: normal !important;
+}
+
+body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar:has(#schedule-edit-save:not([hidden])) #schedule-edit-state {
+  display: none !important;
 }
 
 body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar #schedule-edit-state {
