@@ -1029,3 +1029,71 @@ body[data-page="index"] #account-signed > #admin-link[hidden],
 body[data-page="index"] #account-signed > #copy-access[hidden] {
   display: none !important;
 }
+
+
+/* Account menu refinement: preserve the existing control dimensions. */
+body[data-page="index"] .account-menu-actions {
+  gap: 8px !important;
+}
+body[data-page="index"] .account-menu-actions > #push-panel > #push-status:empty {
+  display: none !important;
+}
+body[data-page="index"] #push-toggle {
+  background: #e6b72f !important;
+  border-color: #c99a19 !important;
+  color: #24343a !important;
+}
+body[data-page="index"] #push-toggle .push-toggle-label,
+body[data-page="index"] #push-toggle #push-toggle-title {
+  color: #24343a !important;
+}
+body[data-page="index"] #push-toggle .push-toggle-label::before,
+body[data-page="index"] #push-toggle #push-toggle-title::before {
+  content: "🔔";
+  display: inline-block;
+  margin-right: 8px;
+}
+body[data-page="index"] #push-toggle #push-toggle-state {
+  color: #176f79 !important;
+}
+body[data-page="index"] .account-menu-actions > #worker-logout {
+  position: relative !important;
+  justify-content: center !important;
+  border-color: #b92f39 !important;
+  background: #c83f49 !important;
+  color: #fff !important;
+}
+body[data-page="index"] .account-menu-actions > #worker-logout .account-menu-action-copy {
+  flex: 0 1 auto !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+body[data-page="index"] .account-menu-actions > #worker-logout .account-menu-action-copy strong {
+  color: #fff !important;
+  text-align: center !important;
+}
+body[data-page="index"] .account-menu-actions > #worker-logout .account-menu-action-mark {
+  position: absolute !important;
+  right: 14px !important;
+  color: #fff !important;
+}
+body[data-page="index"] #account-signed > #admin-link {
+  justify-content: center !important;
+  text-align: center !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  body[data-page="index"] #push-toggle:hover {
+    background: #d9a91f !important;
+    border-color: #b98d14 !important;
+  }
+  body[data-page="index"] .account-menu-actions > #worker-logout:hover {
+    background: #ad303a !important;
+    border-color: #982832 !important;
+  }
+}
+body[data-page="index"] #push-toggle:focus-visible,
+body[data-page="index"] .account-menu-actions > #worker-logout:focus-visible,
+body[data-page="index"] #account-signed > #admin-link:focus-visible {
+  outline: 3px solid var(--kabinet-focus) !important;
+  outline-offset: 3px !important;
+}
