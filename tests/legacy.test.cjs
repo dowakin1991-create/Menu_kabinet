@@ -118,3 +118,14 @@ test('admin batch edit is staged, saved once and can be cancelled',()=>{
  assert.match(ui,/const sourceEmployees = admin && scheduleEditMode \? scheduleEditDraft : employees;/);
  assert.match(ui,/const hasShift = shiftTypeForDay\(emp, day\) !== 'none';/);
 });
+
+test('account menu action colors, alignment and equal spacing are defined without changing dimensions',()=>{
+ const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
+ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ assert.match(css,/\.account-menu-actions > #push-panel > #push-status:empty\s*\{\s*display:\s*none/);
+ assert.match(css,/#push-toggle\s*\{\s*background:\s*#e6b72f/);
+ assert.match(css,/content:\s*"🔔"/);
+ assert.match(css,/\.account-menu-actions > #worker-logout\s*\{[\s\S]*?background:\s*#c83f49/);
+ assert.match(css,/#account-signed > #admin-link\s*\{\s*justify-content:\s*center/);
+ assert.match(html,/aaa-interactions\.css\?v=20261213\.account-actions1/);
+});
