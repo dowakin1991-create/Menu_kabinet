@@ -1347,3 +1347,40 @@ body[data-page="index"] .account-menu-actions > #worker-logout > .account-menu-a
   border: 0 !important;
   box-shadow: none !important;
 }
+
+
+/* Restore the edit-schedule button only; keep the tools panel untouched. */
+body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar button {
+  min-height: 58px !important;
+  height: 100% !important;
+  max-height: none !important;
+  padding: 10px 12px !important;
+  flex: 1 1 100% !important;
+  width: 100% !important;
+  white-space: normal !important;
+  text-align: center !important;
+  background: var(--bg-card) !important;
+  color: var(--text-main) !important;
+}
+
+body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar button > * {
+  background: revert !important;
+  background-color: revert !important;
+  background-image: revert !important;
+  box-shadow: revert !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar button:hover {
+    border-color: var(--kabinet-focus) !important;
+    background: color-mix(in srgb, var(--bg-card) 92%, var(--kabinet-focus)) !important;
+    box-shadow: 0 8px 20px rgba(8, 34, 43, .14) !important;
+    filter: brightness(1.045) !important;
+  }
+}
+
+body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar button:active {
+  transform: translateY(1px) scale(.985) !important;
+  filter: brightness(.97) !important;
+  box-shadow: none !important;
+}
