@@ -1395,17 +1395,42 @@ body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar button:ac
   box-shadow: none !important;
 }
 
+/* Compact square icon-only Save / Cancel buttons */
+body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar {
+  flex-wrap: nowrap !important;
+}
 
-/* Compact Save/Cancel actions; leave the edit button and tools panel unchanged. */
 body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar > #schedule-edit-save:not([hidden]),
 body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar > #schedule-edit-cancel:not([hidden]) {
-  flex: 0 0 auto !important;
-  width: auto !important;
-  min-width: 0 !important;
-  min-height: 32px !important;
-  height: 32px !important;
-  max-height: 32px !important;
-  padding: 4px 10px !important;
-  font-size: 13px !important;
-  line-height: 1.2 !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  flex: 0 0 38px !important;
+  width: 38px !important;
+  min-width: 38px !important;
+  max-width: 38px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  max-height: 38px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-size: 0 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+}
+
+/* Save icon */
+body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar > #schedule-edit-save:not([hidden])::before {
+  content: "💾" !important;
+  font-size: 19px !important;
+  line-height: 1 !important;
+}
+
+/* Cancel icon */
+body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar > #schedule-edit-cancel:not([hidden])::before {
+  content: "↩️" !important;
+  font-size: 19px !important;
+  line-height: 1 !important;
 }
