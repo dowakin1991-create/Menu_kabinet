@@ -282,27 +282,32 @@ export async function moveEmployee(month, employeeId, targetId, after = false) {
   });
 }
 
-// Seed an unopened month from the most recent earlier roster, never overwrite it.
+// Fill a missing roster from the nearest earlier month that has employees.
+// Preserve existing month data and never replace a non-empty roster.
 export async function ensureMonthRoster(month) {
   if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) throw new Error('Некоректний місяць.');
   const target = doc(db, 'schedules', month);
-  if ((await getDoc(target)).exists()) return false;
   const schedules = await getDocs(collection(db, 'schedules'));
   const source = schedules.docs
     .filter(item => /^\d{4}-(0[1-9]|1[0-2])$/.test(item.id) && item.id < month)
-    .sort((a, b) => b.id.localeCompare(a.id))[0]?.ref;
+    .sort((a, b) => b.id.localeCompare(a.id))
+    .find(item => normalizeSchedule(item.data()).employees.length > 0)?.ref;
   if (!source) return false;
   return runTransaction(db, async tx => {
     const current = await tx.get(target);
-    if (current.exists()) return false;
+    if (current.exists() && normalizeSchedule(current.data()).employees.length > 0) return false;
     const prior = await tx.get(source);
     if (!prior.exists()) return false;
     const roster = normalizeSchedule(prior.data()).employees;
     if (!roster.length) return false;
-    tx.set(target, {
-      employees: roster.map(({id, name}) => ({id, name, shifts:[], shiftsFirst:[], shiftsSecond:[], shiftsSoho:[], shiftsSupra:[], unavail:[]})),
-      banquets: {}, schemaVersion: 2, updatedAt: serverTimestamp()
-    });
+    const employees = roster.map(({id, name}) => ({
+      id, name, shifts:[], shiftsFirst:[], shiftsSecond:[], shiftsSoho:[], shiftsSupra:[], unavail:[]
+    }));
+    if (current.exists()) {
+      tx.update(target, { employees, schemaVersion: 2, updatedAt: serverTimestamp() });
+    } else {
+      tx.set(target, { employees, banquets: {}, schemaVersion: 2, updatedAt: serverTimestamp() });
+    }
     return true;
   });
 }
