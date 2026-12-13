@@ -11,7 +11,7 @@ function setup() {
   let queue = Promise.resolve();
   const snap = ref => ({exists:()=>docs.has(ref),data:()=>structuredClone(docs.get(ref))});
   const ctx = {query:(ref,...filters)=>({ref,filters}),where:(_,op,value)=>({op,value}),orderBy:()=>null,documentId:()=> '__name__',limit:()=>null,
-    getDocs:async path=>{const ids=[...docs.keys()].filter(k=>/^schedules\\/\\d{4}-\\d{2}$/.test(k)).sort().reverse();return {empty:!ids.length,docs:ids.map(ref=>({ref,id:ref.split('/')[1],data:()=>structuredClone(docs.get(ref))}))};},
+    getDocs:async path=>{const ids=[...docs.keys()].filter(k=>/^schedules\/\d{4}-\d{2}$/.test(k)).sort().reverse();return {empty:!ids.length,docs:ids.map(ref=>({ref,id:ref.split('/')[1],data:()=>structuredClone(docs.get(ref))}))};},
     doc:(_, ...args)=>args.join('/'), collection:(_, ...args)=>args.join('/'),getDoc:async ref=>snap(ref),setDoc:async(ref,data)=>docs.set(ref,data),
     onSnapshot:(ref, next, error)=>{ const listener={ref,next,error};listeners.push(listener);return()=>{listener.stopped=true}; },
     runTransaction:(_, fn)=> { const execute=async()=>{const writes=[];await fn({get:async ref=>snap(ref),set:(ref,data)=>writes.push(()=>docs.set(ref,structuredClone(data))),update:(ref,data)=>writes.push(()=>docs.set(ref,{...docs.get(ref),...structuredClone(data)})),delete:ref=>writes.push(()=>docs.delete(ref))});writes.forEach(f=>f());}; const result=queue.then(execute);queue=result.catch(()=>{});return result; }
