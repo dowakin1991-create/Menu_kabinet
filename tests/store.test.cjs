@@ -11,7 +11,7 @@ function setup() {
   let queue = Promise.resolve();
   const snap = ref => ({exists:()=>docs.has(ref),data:()=>structuredClone(docs.get(ref))});
   const ctx = {query:(ref,...filters)=>({ref,filters}),where:(_,op,value)=>({op,value}),orderBy:()=>null,documentId:()=> '__name__',limit:()=>null,
-    getDocs:async path=>{const ids=[...docs.keys()].filter(k=>/^schedules\/\d{4}-\d{2}$/.test(k)).sort().reverse();return {empty:!ids.length,docs:ids.map(ref=>({ref,id:ref.split('/')[1]}))};},console, crypto:require('node:crypto').webcrypto, firebaseConfig:{}, initializeApp:()=>({}),getFirestore:()=>({}),serverTimestamp:()=>1,
+    getDocs:async path=>{const ids=[...docs.keys()].filter(k=>/^schedules\\/\\d{4}-\\d{2}$/.test(k)).sort().reverse();return {empty:!ids.length,docs:ids.map(ref=>({ref,id:ref.split('/')[1],data:()=>structuredClone(docs.get(ref))}))};},
     doc:(_, ...args)=>args.join('/'), collection:(_, ...args)=>args.join('/'),getDoc:async ref=>snap(ref),setDoc:async(ref,data)=>docs.set(ref,data),
     onSnapshot:(ref, next, error)=>{ const listener={ref,next,error};listeners.push(listener);return()=>{listener.stopped=true}; },
     runTransaction:(_, fn)=> { const execute=async()=>{const writes=[];await fn({get:async ref=>snap(ref),set:(ref,data)=>writes.push(()=>docs.set(ref,structuredClone(data))),update:(ref,data)=>writes.push(()=>docs.set(ref,{...docs.get(ref),...structuredClone(data)})),delete:ref=>writes.push(()=>docs.delete(ref))});writes.forEach(f=>f());}; const result=queue.then(execute);queue=result.catch(()=>{});return result; }
@@ -81,11 +81,27 @@ test('new month inherits latest roster order and IDs but no schedule or banquet 
  assert(result.employees.every(e=>[e.shifts,e.shiftsFirst,e.shiftsSecond,e.unavail].every(a=>a.length===0)));
  assert.deepEqual(result.banquets,{});assert.deepEqual(docs.get('schedules/2026-10').employees[0].shifts,[15]);
 });
+
+test('empty existing month inherits from the nearest earlier non-empty roster and preserves its events',async()=>{
+ const {api,docs}=setup();
+ docs.set('schedules/2026-11',{employees:[],banquets:{'25':{active:true,type:'cleaning'}}});
+ docs.set('schedules/2026-12',{employees:[],banquets:{'10':{active:true}}});
+ await api.ensureMonthRoster('2026-12');
+ const result=docs.get('schedules/2026-12');
+ assert.deepEqual(result.employees.map(e=>e.id),[1]);
+ assert.deepEqual(result.employees[0].shifts,[]);
+ assert.deepEqual(result.banquets,{'10':{active:true}});
+ assert.deepEqual(docs.get('schedules/2026-11').employees,[]);
+});
+
 test('roster initialization never overwrites existing or concurrently edited months',async()=>{
  const {api,docs}=setup();docs.set('schedules/2026-11',{employees:[],banquets:{}});
- await api.ensureMonthRoster('2026-11');assert.deepEqual(docs.get('schedules/2026-11').employees,[]);
+ docs.get('schedules/2026-11').banquets={'22':{active:true}};
+ await api.ensureMonthRoster('2026-11');
+ assert.deepEqual(docs.get('schedules/2026-11').employees.map(e=>e.id),[1]);
+ assert(docs.get('schedules/2026-11').banquets['22'],'existing month events must be preserved');
  await Promise.all([api.ensureMonthRoster('2026-12'),api.updateSchedule('2026-12',d=>d.employees.push({...seed().employees[0],id:'new'}))]);
- assert.equal(docs.get('schedules/2026-12').employees[0].id,'new');
+ assert(docs.get('schedules/2026-12').employees.some(e=>e.id==='new'),'concurrent employee edits must survive roster initialization');
  await api.ensureMonthRoster('2026-09');assert(!docs.has('schedules/2026-09'));
 });
 
