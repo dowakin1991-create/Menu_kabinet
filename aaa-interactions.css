@@ -1394,3 +1394,18 @@ body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar button:ac
   filter: brightness(.97) !important;
   box-shadow: none !important;
 }
+
+
+/* Compact Save/Cancel actions; leave the edit button and tools panel unchanged. */
+body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar > #schedule-edit-save:not([hidden]),
+body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar > #schedule-edit-cancel:not([hidden]) {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 32px !important;
+  height: 32px !important;
+  max-height: 32px !important;
+  padding: 4px 10px !important;
+  font-size: 13px !important;
+  line-height: 1.2 !important;
+}
