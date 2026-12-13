@@ -1394,3 +1394,21 @@ body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar button:ac
   filter: brightness(.97) !important;
   box-shadow: none !important;
 }
+
+/* Keep Save/Cancel compact in schedule edit mode.
+   Overrides the earlier 50%-width and shared 58px button rules. */
+body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar > #schedule-edit-save:not([hidden]),
+body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar > #schedule-edit-cancel:not([hidden]) {
+  flex: 0 0 auto !important;
+  flex-grow: 0 !important;
+  flex-shrink: 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  padding: 4px 10px !important;
+  font-size: 13px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
