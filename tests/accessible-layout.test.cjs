@@ -46,7 +46,7 @@ test('duty emoji are reduced and motion respects high-refresh displays and reduc
 test('AAA interaction layer standardizes shared controls on both pages',()=>{
   for(const page of ['index.html','admin.html']){
     const html=fs.readFileSync(path.join(root,page),'utf8');
-    assert.match(html,/aaa-interactions\.css\?v=20261213\.account-actions1/);
+    assert.match(html,/aaa-interactions\.css\?v=20261213\.account-actions2/);
     assert(html.indexOf('aaa-interactions.css')>html.indexOf('accessible-layout.css'));
   }
   const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
@@ -175,4 +175,17 @@ test('account menu actions share a compact width and horizontal alignment',()=>{
   assert(block.includes('#push-panel[hidden]') && block.includes('display: none !important'));
   assert(block.includes('#admin-link,') && block.includes('#copy-access'));
   assert(block.includes('margin: 8px auto 0 !important'));
+});
+
+
+test('final account action cascade overrides legacy specificity without changing dimensions',()=>{
+  const css=fs.readFileSync(path.join(root,'aaa-interactions.css'),'utf8');
+  const final=css.slice(css.lastIndexOf('/* Final account-action cascade'));
+  assert.match(final,/\.account-menu-actions > #push-panel > #push-toggle\s*\{[\s\S]*?background:\s*#e6b72f !important/);
+  assert.match(final,/\.account-menu-actions > #push-panel > #push-toggle #push-toggle-state\s*\{[\s\S]*?opacity:\s*1 !important/);
+  assert.match(final,/\.account-menu-actions > #worker-logout\s*\{[\s\S]*?background:\s*#c83f49 !important/);
+  assert.match(final,/\.account-menu-actions > #worker-logout \.account-menu-action-copy\s*\{[\s\S]*?text-align:\s*center !important/);
+  assert.match(final,/\.account-menu-actions > #push-panel\s*\{[\s\S]*?margin:\s*0 !important/);
+  assert.match(final,/height:\s*46px !important/);
+  assert.match(final,/gap:\s*8px !important/);
 });

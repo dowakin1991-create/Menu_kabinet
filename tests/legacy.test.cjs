@@ -127,5 +127,5 @@ test('account menu action colors, alignment and equal spacing are defined withou
  assert.match(css,/content:\s*"🔔"/);
  assert.match(css,/\.account-menu-actions > #worker-logout\s*\{[\s\S]*?background:\s*#c83f49/);
  assert.match(css,/#account-signed > #admin-link\s*\{\s*justify-content:\s*center/);
- assert.match(html,/aaa-interactions\.css\?v=20261213\.account-actions1/);
+ assert.match(html,/aaa-interactions\.css\?v=20261213\.account-actions2/);
 });
