@@ -1177,3 +1177,61 @@ body[data-page="index"] #account-signed > #admin-link {
     border-color: #982832 !important;
   }
 }
+
+/* Logout button: solid red surface, centered label, fixed right-side mark. */
+body[data-page="index"] .account-menu-actions > #worker-logout,
+body[data-page="index"] .account-menu-actions > #worker-logout:hover,
+body[data-page="index"] .account-menu-actions > #worker-logout:active {
+  position: relative !important;
+  background: #c83f49 !important;
+  background-color: #c83f49 !important;
+  background-image: none !important;
+  border-color: #b92f39 !important;
+  color: #fff !important;
+}
+
+body[data-page="index"] .account-menu-actions > #worker-logout::before,
+body[data-page="index"] .account-menu-actions > #worker-logout::after,
+body[data-page="index"] .account-menu-actions > #worker-logout > *,
+body[data-page="index"] .account-menu-actions > #worker-logout .account-menu-action-copy strong {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+body[data-page="index"] .account-menu-actions > #worker-logout > .account-menu-action-copy {
+  position: static !important;
+  display: flex !important;
+  flex: 1 1 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: center !important;
+  color: #fff !important;
+}
+
+body[data-page="index"] .account-menu-actions > #worker-logout .account-menu-action-copy strong {
+  display: block !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  text-align: center !important;
+  color: #fff !important;
+}
+
+body[data-page="index"] .account-menu-actions > #worker-logout > .account-menu-action-mark {
+  position: absolute !important;
+  top: 50% !important;
+  right: 14px !important;
+  transform: translateY(-50%) !important;
+  margin: 0 !important;
+  color: #fff !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
