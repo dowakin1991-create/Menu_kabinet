@@ -1472,3 +1472,53 @@ body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar > #schedu
   font-size: 20px !important;
   line-height: 1 !important;
 }
+
+
+/* Schedule Save / Cancel — centered, wider icon-only buttons */
+body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar {
+  flex-wrap: nowrap !important;
+}
+
+body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar > #schedule-edit-save:not([hidden]),
+body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar > #schedule-edit-cancel:not([hidden]) {
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  flex: 0 0 52px !important;
+  width: 52px !important;
+  min-width: 52px !important;
+  max-width: 52px !important;
+  height: 58px !important;
+  min-height: 58px !important;
+  max-height: 58px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 0 !important;
+  line-height: 1 !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+}
+
+body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar > #schedule-edit-save:not([hidden])::before {
+  content: "💾" !important;
+  display: block !important;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", sans-serif !important;
+  font-size: 25px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body[data-page="admin"] .admin-schedule-actions .schedule-edit-toolbar > #schedule-edit-cancel:not([hidden])::before {
+  content: "↩️" !important;
+  display: block !important;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", sans-serif !important;
+  font-size: 27px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
