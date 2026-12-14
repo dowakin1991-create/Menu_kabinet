@@ -63,7 +63,7 @@ body[data-page] select,
 body[data-page] textarea {
   border:1px solid var(--bento-line)!important;
   border-radius:var(--bento-control-radius)!important;
-  background:var(--bento-surface-2)!important;
+  background-color:var(--bento-surface-2)!important;
   color:var(--bento-text)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
 }
@@ -197,3 +197,29 @@ body[data-page="admin"] .employee-identity > .edit-btn { flex:0 0 30px; width:30
   body[data-page] .employee-identity { gap:5px; }
   body[data-page="admin"] .employee-identity .row-order-controls button { min-width:22px; width:22px; }
 }
+
+/* Explicit semantic button colors outrank the shared neutral control surface. */
+body[data-page] button.add-btn:not(.text-button):not(.edit-btn):not(.nav-btn),
+body[data-page] button.mode-btn.on:not(.text-button):not(.edit-btn):not(.nav-btn),
+body[data-page] button.primary:not(.text-button):not(.edit-btn):not(.nav-btn),
+body[data-page] button#notice-editor-send:not(.text-button):not(.edit-btn):not(.nav-btn),
+body[data-page] a#admin-link.admin-open-button {
+  background-color:var(--bento-teal)!important; border-color:var(--bento-teal)!important; color:#fff!important;
+}
+body[data-page] button.export-btn:not(.text-button):not(.edit-btn):not(.nav-btn) {
+  background-color:var(--bento-purple)!important; border-color:var(--bento-purple)!important; color:#fff!important;
+}
+body[data-page] button.admin-logout:not(.text-button):not(.edit-btn):not(.nav-btn),
+body[data-page] button#worker-logout:not(.text-button):not(.edit-btn):not(.nav-btn),
+body[data-page] button.account-menu-action-danger:not(.text-button):not(.edit-btn):not(.nav-btn),
+body[data-page] button.btn-danger:not(.text-button):not(.edit-btn):not(.nav-btn) {
+  background-color:var(--bento-red)!important; border-color:var(--bento-red)!important; color:#fff!important;
+}
+body[data-page] button.btn-confirm:not(.text-button):not(.edit-btn):not(.nav-btn) {
+  background-color:var(--bento-teal)!important; border-color:var(--bento-teal)!important; color:#fff!important;
+}
+body[data-page] button.day-action-btn.green:not(.text-button):not(.edit-btn):not(.nav-btn) { background-color:#168b63!important; border-color:#168b63!important; color:#fff!important; }
+body[data-page] button.day-action-btn.gold:not(.text-button):not(.edit-btn):not(.nav-btn) { background-color:#bd861c!important; border-color:#bd861c!important; color:#fff!important; }
+body[data-page] button.day-action-btn.pink:not(.text-button):not(.edit-btn):not(.nav-btn) { background-color:#c94c82!important; border-color:#c94c82!important; color:#fff!important; }
+body[data-page] button.day-action-btn.neutral:not(.text-button):not(.edit-btn):not(.nav-btn) { background-color:#64798b!important; border-color:#64798b!important; color:#fff!important; }
+body[data-page] button.day-action-btn.danger:not(.text-button):not(.edit-btn):not(.nav-btn) { background-color:var(--bento-red)!important; border-color:var(--bento-red)!important; color:#fff!important; }
