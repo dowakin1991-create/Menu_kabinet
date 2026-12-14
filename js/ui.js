@@ -53,7 +53,7 @@ function dayClasses(date, day, highlightedDay, banquet) {
   return classes;
 }
 
-export function renderSchedule({ table, date, data, selectedEmployeeId = null, highlightedDay = null, editableEmployeeId = null, onEmployee, onDay, onCell }) {
+export function renderSchedule({ table, date, data, avatars = {}, selectedEmployeeId = null, highlightedDay = null, editableEmployeeId = null, onEmployee, onDay, onCell }) {
   const totalDays = daysInMonth(date);
   const thead = element("thead");
   const header = element("tr");
@@ -92,11 +92,25 @@ export function renderSchedule({ table, date, data, selectedEmployeeId = null, h
   for (const employee of data.employees) {
     const row = element("tr", String(employee.id) === String(selectedEmployeeId) ? "selected-row" : "");
     const nameCell = element("td");
+    const identity = element("div", "employee-identity");
+    const avatar = element("span", "employee-avatar");
+    const avatarRecord = avatars[String(employee.id)];
+    const avatarIndex = Number(String(avatarRecord?.avatarId || "").replace("avatar-",""));
+    if (avatarIndex >= 1 && avatarIndex <= 10) {
+      avatar.classList.add("has-avatar");
+      avatar.style.backgroundPosition = `${((avatarIndex - 1) % 5) * 25}% ${Math.floor((avatarIndex - 1) / 5) * 100}%`;
+      avatar.setAttribute("role", "img");
+      avatar.setAttribute("aria-label", `Аватар працівника ${employee.name}`);
+    } else {
+      avatar.textContent = (employee.name || "?").trim().slice(0,1).toLocaleUpperCase("uk-UA");
+      avatar.setAttribute("aria-hidden", "true");
+    }
     const name = element("button", "employee-name", employee.name);
     name.type = "button";
-    name.style.cssText = "border:0;background:transparent;color:inherit;padding:0;width:100%;text-align:left;font:inherit";
+    name.style.cssText = "border:0;background:transparent;color:inherit;padding:0;min-width:0;text-align:left;font:inherit";
     if (onEmployee) name.addEventListener("click", () => onEmployee(employee));
-    nameCell.append(name);
+    identity.append(avatar, name);
+    nameCell.append(identity);
     row.append(nameCell);
 
     for (let day = 1; day <= totalDays; day += 1) {
