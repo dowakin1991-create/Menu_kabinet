@@ -98,31 +98,3 @@ export function initUserDirectory(getEmployees) {
  refreshDirectory=()=>{if(isOwner(currentUser())&&cachedUsers.length)draw(cachedUsers);};
  watchAuth(start);
 }
-
-
-const AVATAR_IDS = Array.from({length:10},(_,index)=>"avatar-"+String(index+1).padStart(2,"0"));
-export async function getMyEmployeeId(user=currentUser()){
- if(!user||user.isAnonymous||!user.emailVerified)return null;
- const teamSnap=await getDoc(doc(db,"teamAccess",user.uid));
- if(!teamSnap.exists())return null;
- const employeeId=String(teamSnap.data().employeeId||"");
- if(!employeeId)return null;
- const accessSnap=await getDoc(doc(db,"employeeAccess",employeeId));
- return accessSnap.exists()&&accessSnap.data().uid===user.uid?employeeId:null;
-}
-export async function saveMyAvatar(avatarId){
- if(!AVATAR_IDS.includes(avatarId))throw new Error("Невідомий аватар.");
- const user=currentUser();
- const employeeId=await getMyEmployeeId(user);
- if(!employeeId)throw new Error("Спочатку власник має прив’язати ваш акаунт до імені в графіку.");
- await setDoc(doc(db,"employeeAvatars",employeeId),{uid:user.uid,avatarId});
- return employeeId;
-}
-export function watchEmployeeAvatars(callback){
- return onSnapshot(collection(db,"employeeAvatars"),snapshot=>{
-  callback(Object.fromEntries(snapshot.docs.map(item=>[item.id,item.data()])));
- },error=>{
-  console.warn("Employee avatars unavailable:",error.code||error.message);
-  callback({});
- });
-}

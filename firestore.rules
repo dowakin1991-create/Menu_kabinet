@@ -18,13 +18,6 @@ service cloud.firestore {
     function approvedAccount() {
       return request.auth != null && (!exists(/databases/$(database)/documents/userDirectory/$(request.auth.uid)) || get(/databases/$(database)/documents/userDirectory/$(request.auth.uid)).data.get('status','approved') == 'approved');
     }
-    function canSetOwnAvatar(employeeId) {
-      return request.auth != null && request.auth.token.email_verified == true && approvedAccount()
-        && exists(/databases/$(database)/documents/teamAccess/$(request.auth.uid))
-        && get(/databases/$(database)/documents/teamAccess/$(request.auth.uid)).data.employeeId == employeeId
-        && exists(/databases/$(database)/documents/employeeAccess/$(employeeId))
-        && get(/databases/$(database)/documents/employeeAccess/$(employeeId)).data.uid == request.auth.uid;
-    }
     function canReadSchedule() {
       return isAdmin() || (approvedAccount() && ((isViewer() && exists(/databases/$(database)/documents/userDirectory/$(request.auth.uid)) && get(/databases/$(database)/documents/userDirectory/$(request.auth.uid)).data.role == 'viewer') || (request.auth != null && request.auth.token.email_verified == true
         && exists(/databases/$(database)/documents/teamAccess/$(request.auth.uid))
@@ -104,14 +97,6 @@ service cloud.firestore {
     match /employeeAccess/{employeeId} {
       allow read: if isAdmin() || (request.auth != null && resource.data.uid == request.auth.uid);
       allow write: if isAdmin();
-    }
-    match /employeeAvatars/{employeeId} {
-      allow read: if canReadSchedule();
-      allow create, update: if request.resource.data.keys().hasOnly(['uid','avatarId'])
-        && request.resource.data.uid is string
-        && request.resource.data.avatarId in ['avatar-01','avatar-02','avatar-03','avatar-04','avatar-05','avatar-06','avatar-07','avatar-08','avatar-09','avatar-10']
-        && (isAdmin() || (request.resource.data.uid == request.auth.uid && canSetOwnAvatar(employeeId)));
-      allow delete: if isAdmin();
     }
     match /availability/{month}/employees/{employeeId} {
       allow read: if canReadSchedule();

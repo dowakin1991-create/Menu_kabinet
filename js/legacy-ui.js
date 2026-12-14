@@ -1,5 +1,5 @@
 import {initPush, setPushAccess, disconnectPush, notifySchedule} from './push.js?v=20261211.pushlabel2';
-import { initUserDirectory, refreshOwnerUserDirectory, watchMyApproval, watchEmployeeAvatars } from './user-directory.js?v=20261214.1';
+import { initUserDirectory, refreshOwnerUserDirectory, watchMyApproval } from './user-directory.js?v=20261031.presence';
 import { watchTeamAccess, watchViewerAccess, syncTeamAccess } from './access.js?v=20261019.8';
 import { initOwnerPanel } from './owner.js?v=20261019.8';
 import { initAccount, openAccount, setScheduleAccess } from './account.js?v=20261211.compactmenu1';
@@ -27,7 +27,6 @@ let todayDate = new Date();
 const notificationTarget = (()=>{try{const url=new URL(location.href),month=url.searchParams.get('month'),day=Number(url.searchParams.get('day')),endDay=Number(url.searchParams.get('endDay')),rawDays=url.searchParams.get('days');if(/^20\d\d-(0[1-9]|1[0-2])$/.test(month||'')&&Number.isInteger(day)&&day>0&&day<=new Date(Number(month.slice(0,4)),Number(month.slice(5,7)),0).getDate())return{month,day,endDay:Number.isInteger(endDay)&&endDay>=day&&endDay<=new Date(Number(month.slice(0,4)),Number(month.slice(5,7)),0).getDate()?endDay:day,days:rawDays&&/^\d{1,2}(,\d{1,2})*$/.test(rawDays)?rawDays.split(',').map(Number).filter(d=>d>=1&&d<=new Date(Number(month.slice(0,4)),Number(month.slice(5,7)),0).getDate()):null};}catch{}return null;})();
 let currentDate = notificationTarget ? new Date(Number(notificationTarget.month.slice(0,4)),Number(notificationTarget.month.slice(5,7))-1,1) : new Date(todayDate.getFullYear(), todayDate.getMonth(), 1);
 let employees = [], banquets = {}, unsubscribe = null, generation = 0;
-let employeeAvatars = {}, stopAvatarWatch = null;
 let stopViewerAccess=null,stopApprovalAccess=null,viewerMode=false;
 let stopTeamAccess = null, accessGeneration = 0, boundEmployeeId = null;
 let ready = false, allowed = false, loadError = false, initialScrollDone = false;
@@ -123,11 +122,9 @@ function clearPrivateContent() {
 }
 async function loadData() {
   unsubscribe?.();
-  stopAvatarWatch?.(); stopAvatarWatch = null; employeeAvatars = {};
   const ticket = ++generation;
   ready = false; loadError = false; employees = []; banquets = {}; closeAll(); render();
   if (!allowed) return;
-  stopAvatarWatch = watchEmployeeAvatars(records => { employeeAvatars = records; render(); });
   status('Підключення…');
   if (admin) {
     try { await ensureMonthRoster(getDocId()); }
@@ -730,17 +727,6 @@ function dayHeaderMarkup(day, dayIndex, thClass, duty, banquetLabel, clickHandle
   </th>`;
 }
 
-    function avatarMarkup(emp) {
-        const record = employeeAvatars[String(emp.id)];
-        const index = Number(String(record?.avatarId || '').replace('avatar-', ''));
-        if (index >= 1 && index <= 10) {
-            const x = ((index - 1) % 5) * 25;
-            const y = Math.floor((index - 1) / 5) * 100;
-            return `<span class="employee-avatar has-avatar" style="background-position:${x}% ${y}%" role="img" aria-label="Аватар ${escapeHTML(emp.name)}"></span>`;
-        }
-        return `<span class="employee-avatar" aria-hidden="true">${escapeHTML((emp.name || '?').trim().slice(0,1).toLocaleUpperCase('uk-UA'))}</span>`;
-    }
-
     function renderIndex() {
         const year = currentDate.getFullYear();
         const month = currentDate.getMonth();
@@ -782,7 +768,7 @@ function dayHeaderMarkup(day, dayIndex, thClass, duty, banquetLabel, clickHandle
             const worksOnActiveDay = activeColDay && (emp.shifts.includes(activeColDay) || emp.shiftsFirst.includes(activeColDay) || emp.shiftsSecond.includes(activeColDay) || (emp.shiftsSoho||[]).includes(activeColDay) || (emp.shiftsSupra||[]).includes(activeColDay));
             
             return `<tr class="${isRowHighlighted ? 'highlight-row' : ''}">
-                <td onclick="showEmployeeInfo(event, ${safeId(emp.id)})" class="${worksOnActiveDay ? 'highlight-name' : ''}"><div class="employee-identity">${avatarMarkup(emp)}<span class="employee-row-name">${escapeHTML(emp.name)}</span></div></td>
+                <td onclick="showEmployeeInfo(event, ${safeId(emp.id)})" class="${worksOnActiveDay ? 'highlight-name' : ''}">${escapeHTML(emp.name)}</td>
                 ${Array.from({length:daysInMonth}, (_, i) => {
                     const day = i + 1;
                     const isWeekend = (new Date(year, month, day).getDay() % 6 === 0);
@@ -860,9 +846,8 @@ function dayHeaderMarkup(day, dayIndex, thClass, duty, banquetLabel, clickHandle
             
             return `<tr ondragover="overEmployeeRow(event)" ondragleave="leaveEmployeeRow(event)" ondrop="dropEmployeeRow(event, ${safeId(emp.id)})" class="${isRowHighlighted ? 'highlight-row' : ''}">
                 <td onclick="showEmployeeInfo(event, ${safeId(emp.id)})" class="${worksOnActiveDay ? 'highlight-name' : ''}">
-                    <div class="employee-identity">
-                        ${avatarMarkup(emp)}
-                        <span class="employee-row-name">${escapeHTML(emp.name)}</span>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span>${escapeHTML(emp.name)}</span>
                         <span class="row-order-controls" onclick="event.stopPropagation()">
                             <button class="row-drag" draggable="true" ondragstart="startEmployeeDrag(event, ${safeId(emp.id)})" ondragend="endEmployeeDrag()" title="Перетягніть рядок або скористайтеся стрілками" aria-label="Перетягнути рядок ${escapeHTML(emp.name)}">⠿</button>
                             <button onclick="moveEmployeeRow(event, ${safeId(emp.id)}, -1)" ${index === 0 ? 'disabled' : ''} aria-label="Перемістити ${escapeHTML(emp.name)} вгору">↑</button>

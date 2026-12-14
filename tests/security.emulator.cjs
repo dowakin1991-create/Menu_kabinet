@@ -40,7 +40,6 @@ const {doc,setDoc,updateDoc,getDoc,getDocs,collection,serverTimestamp}=require('
   await assertFails(getDoc(doc(viewer,'schedules','2026-10')));
   await assertSucceeds(updateDoc(doc(owner,'userDirectory','viewer'),{status:'approved'}));
   await assertSucceeds(getDoc(doc(viewer,'schedules','2026-10')));
-  await assertSucceeds(getDocs(collection(viewer,'employeeAvatars')));
   // Presence is self-writable but other users' activity is owner-only.
   await assertSucceeds(setDoc(doc(worker,'presence','worker'),{lastSeen:serverTimestamp()}));
   await assertSucceeds(getDoc(doc(worker,'presence','worker')));
@@ -62,12 +61,6 @@ const {doc,setDoc,updateDoc,getDoc,getDocs,collection,serverTimestamp}=require('
   await assertSucceeds(getDocs(collection(other,'availability','2026-10','employees')));
   await assertFails(getDocs(collection(worker,'availability','2026-10','employees')));
   await assertFails(getDoc(doc(worker,'schedules','2026-10','receipts','test')));
-  await assertSucceeds(setDoc(doc(owner,'teamAccess','worker'),{employeeId:'e2'}));
-  await assertSucceeds(setDoc(doc(worker,'employeeAvatars','e2'),{uid:'worker',avatarId:'avatar-01'}));
-  await assertFails(setDoc(doc(worker,'employeeAvatars','e1'),{uid:'worker',avatarId:'avatar-02'}));
-  await assertFails(setDoc(doc(worker,'employeeAvatars','e2'),{uid:'worker',avatarId:'unknown'}));
-  await assertSucceeds(getDocs(collection(worker,'employeeAvatars')));
-  await assertSucceeds(setDoc(doc(other,'employeeAvatars','e1'),{uid:'other',avatarId:'avatar-10'}));
   await assertSucceeds(setDoc(doc(owner,'employeeAccess','e1'),{uid:''}));
   await assertFails(getDoc(doc(other,'schedules','2026-10')));
   await assertSucceeds(getDoc(doc(owner,'schedules','2026-10')));
