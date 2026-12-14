@@ -147,3 +147,34 @@ html[data-theme="dark"] body[data-page] .hint-legend .legend-item { color:var(--
 @media(prefers-reduced-motion:reduce) {
   body[data-page] *,body[data-page] *::before,body[data-page] *::after { transition-duration:.01ms!important; animation-duration:.01ms!important; scroll-behavior:auto!important; }
 }
+
+/* Avatar chooser and schedule identity */
+body[data-page="index"] .personal-view { display:grid; gap:14px; }
+body[data-page="index"] .personal-card { background:var(--bento-surface)!important; color:var(--bento-text)!important; border:1px solid var(--bento-line)!important; border-radius:22px!important; box-shadow:var(--bento-shadow)!important; }
+body[data-page="index"] .avatar-picker h3 { margin:0 0 6px; color:var(--bento-text); }
+body[data-page="index"] .avatar-picker p { color:var(--bento-muted); font-size:.86rem; line-height:1.45; }
+body[data-page="index"] .avatar-options { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin:12px 0; }
+body[data-page="index"] .avatar-option {
+  aspect-ratio:1; width:100%; min-width:0; min-height:0!important; padding:0!important;
+  border-radius:50%!important; border:2px solid var(--bento-line)!important;
+  background-image:url("assets/avatar-sprite.webp")!important; background-size:500% 200%!important;
+  background-repeat:no-repeat!important; box-shadow:0 4px 12px rgba(0,0,0,.12)!important;
+}
+body[data-page="index"] .avatar-option.is-selected { border:3px solid var(--bento-teal)!important; box-shadow:0 0 0 4px color-mix(in srgb,var(--bento-teal) 18%,transparent)!important; transform:scale(1.04); }
+body[data-page="index"] .avatar-option:disabled { opacity:.55; }
+body[data-page="index"] #avatar-status { min-height:1.2em; margin:4px 0 0; }
+body[data-page] .employee-identity { display:flex; align-items:center; gap:9px; min-width:0; }
+body[data-page] .employee-avatar {
+  display:inline-flex; flex:0 0 34px; width:34px; height:34px; align-items:center; justify-content:center;
+  overflow:hidden; border-radius:50%; background:var(--bento-surface-2); border:1px solid var(--bento-line);
+  color:var(--bento-muted); font-size:.78rem; font-weight:800;
+}
+body[data-page] .employee-avatar.has-avatar {
+  background-image:url("assets/avatar-sprite.webp"); background-size:500% 200%; background-repeat:no-repeat;
+}
+body[data-page] .employee-name { flex:1 1 auto; min-width:0; }
+@media(max-width:600px) {
+  body[data-page] .avatar-options { gap:7px; }
+  body[data-page] .employee-identity { gap:6px; }
+  body[data-page] .employee-avatar { flex-basis:30px; width:30px; height:30px; }
+}
