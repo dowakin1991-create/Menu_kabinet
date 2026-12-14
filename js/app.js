@@ -1,7 +1,6 @@
 import { readLocal, writeLocal, withBusy } from "./session.js?v=20261015.2";
 import { renderReceipts } from "./receipts.js?v=20261015.2";
 import { ensureWorkerSession } from "./auth.js?v=20261015.2";
-import { watchEmployeeAvatars } from "./user-directory.js?v=20261214.1";
 import { monthId, setAvailability, subscribeSchedule } from "./store.js?v=20261015.2";
 import {
   bindModalDismissals,
@@ -28,9 +27,7 @@ const state = {
   unsubscribe: null,
   generation: 0,
   loaded: false,
-  authenticated: false,
-  avatars: {},
-  avatarUnsubscribe: null
+  authenticated: false
 };
 
 function currentEmployee() {
@@ -57,7 +54,6 @@ function render() {
     table: qs("#schedule"),
     date: state.date,
     data: state.data,
-    avatars: state.avatars,
     selectedEmployeeId: state.selectedEmployeeId,
     highlightedDay: state.highlightedDay,
     editableEmployeeId: state.editing ? state.selectedEmployeeId : null,
@@ -77,8 +73,6 @@ function render() {
 
 function subscribe() {
   state.unsubscribe?.();
-  state.avatarUnsubscribe?.();
-  state.avatarUnsubscribe = watchEmployeeAvatars(avatars => { state.avatars = avatars; render(); });
   const generation = ++state.generation;
   state.loaded = false;
   state.editing = false;
