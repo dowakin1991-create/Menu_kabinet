@@ -165,6 +165,9 @@
 <link rel="stylesheet" href="desktop-stability.css?v=20261110.rollback1">
 <link rel="stylesheet" href="accessible-layout.css?v=20261211.1">
 <link rel="stylesheet" href="aaa-interactions.css?v=20261213.account-actions2">
+<link rel="stylesheet" href="adaptive-bento.css?v=20261214.1">
+<script type="module" src="js/theme.js?v=20261214.1"></script>
+<script type="module" src="js/avatars.js?v=20261214.1"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="IMG_9802.png">
 <meta name="theme-color" content="#173e3a">
@@ -178,6 +181,7 @@
             <span id="month-label" style="font-weight:900; font-size: 1.1rem; text-align: center; min-width: 140px;">...</span>
             <button class="nav-btn" onclick="changeMonth(1)">▶</button>
         </div>
+        <button id="theme-toggle" type="button" aria-label="Перемкнути тему" title="Перемкнути тему">🌙</button>
     </header>
     <div id="connection-status" role="status" data-schedule-only hidden><span>Підключення…</span><button id="retry-load" type="button" hidden>Повторити</button></div>
 
@@ -271,6 +275,23 @@
     </div>
     </section>
     <section id="personal-view" class="personal-view" hidden aria-labelledby="personal-heading">
+      <article id="avatar-picker" class="personal-card avatar-picker" hidden>
+        <h3>Обери свій аватар</h3>
+        <p>Твій персонаж відображатиметься біля імені в загальному графіку.</p>
+        <div id="avatar-options" class="avatar-options" aria-label="Доступні аватари">
+          <button type="button" class="avatar-option" data-avatar="avatar-01" aria-label="Аватар 1" aria-pressed="false"></button>
+          <button type="button" class="avatar-option" data-avatar="avatar-02" aria-label="Аватар 2" aria-pressed="false"></button>
+          <button type="button" class="avatar-option" data-avatar="avatar-03" aria-label="Аватар 3" aria-pressed="false"></button>
+          <button type="button" class="avatar-option" data-avatar="avatar-04" aria-label="Аватар 4" aria-pressed="false"></button>
+          <button type="button" class="avatar-option" data-avatar="avatar-05" aria-label="Аватар 5" aria-pressed="false"></button>
+          <button type="button" class="avatar-option" data-avatar="avatar-06" aria-label="Аватар 6" aria-pressed="false"></button>
+          <button type="button" class="avatar-option" data-avatar="avatar-07" aria-label="Аватар 7" aria-pressed="false"></button>
+          <button type="button" class="avatar-option" data-avatar="avatar-08" aria-label="Аватар 8" aria-pressed="false"></button>
+          <button type="button" class="avatar-option" data-avatar="avatar-09" aria-label="Аватар 9" aria-pressed="false"></button>
+          <button type="button" class="avatar-option" data-avatar="avatar-10" aria-label="Аватар 10" aria-pressed="false"></button>
+        </div>
+        <p id="avatar-status" role="status" aria-live="polite"></p>
+      </article>
       <article class="personal-card">
         <p class="personal-eyebrow">МІЙ КАБІНЕТ · <span id="month-label-profile"></span></p>
         <h2 id="personal-heading">Особиста статистика</h2>
@@ -324,6 +345,6 @@
     </div>
 </div>
 
-<script type="module" src="js/legacy-ui.js?v=20261213.rosterfix1"></script>
+<script type="module" src="js/legacy-ui.js?v=20261214.adaptive1"></script>
 </body>
 </html>
