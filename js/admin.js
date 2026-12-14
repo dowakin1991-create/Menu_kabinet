@@ -2,7 +2,6 @@ import { changeJournal, recordChange, withBusy } from "./session.js?v=20261015.2
 import { exportHalfMonth } from "./export.js?v=20261015.2";
 import { renderReceipts, compressReceipt } from "./receipts.js?v=20261015.2";
 import { isAdmin, login, logout, watchAuth } from "./auth.js?v=20261015.2";
-import { watchEmployeeAvatars } from "./user-directory.js?v=20261214.1";
 import { addReceipt, deleteReceipt, removeBanquet, saveEmployeeProfile, employeeAccess, monthId, subscribeSchedule, updateSchedule } from "./store.js?v=20261015.2";
 import {
   bindModalDismissals,
@@ -30,9 +29,7 @@ const state = {
   banquetDay: null,
   highlightedDay: null,
   changedShiftDays: new Set(),
-  changedBanquetDays: new Set(),
-  avatars: {},
-  avatarUnsubscribe: null
+  changedBanquetDays: new Set()
 };
 
 const sameId = (a, b) => String(a) === String(b);
@@ -43,7 +40,6 @@ function render() {
     table: qs("#schedule"),
     date: state.date,
     data: state.data,
-    avatars: state.avatars,
     highlightedDay: state.highlightedDay,
     editableEmployeeId: state.loaded ? "*" : null,
     onEmployee: withBusy(openEmployee),
@@ -54,8 +50,6 @@ function render() {
 
 function subscribe() {
   state.unsubscribe?.();
-  state.avatarUnsubscribe?.();
-  state.avatarUnsubscribe = watchEmployeeAvatars(avatars => { state.avatars = avatars; render(); });
   const generation = ++state.generation;
   state.loaded = false;
   state.data = { employees: [], banquets: {} };
