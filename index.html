@@ -167,6 +167,7 @@
 <link rel="stylesheet" href="aaa-interactions.css?v=20261213.account-actions2">
 <link rel="stylesheet" href="adaptive-bento.css?v=20261214.1">
 <script type="module" src="js/theme.js?v=20261214.1"></script>
+<script type="module" src="js/avatars.js?v=20261214.1"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="IMG_9802.png">
 <meta name="theme-color" content="#173e3a">
@@ -274,6 +275,23 @@
     </div>
     </section>
     <section id="personal-view" class="personal-view" hidden aria-labelledby="personal-heading">
+      <article id="avatar-picker" class="personal-card avatar-picker" hidden>
+        <h3>Обери свій аватар</h3>
+        <p>Твій персонаж відображатиметься біля імені в загальному графіку.</p>
+        <div id="avatar-options" class="avatar-options" aria-label="Доступні аватари">
+          <button type="button" class="avatar-option" data-avatar="avatar-01" aria-label="Аватар 1" aria-pressed="false"></button>
+          <button type="button" class="avatar-option" data-avatar="avatar-02" aria-label="Аватар 2" aria-pressed="false"></button>
+          <button type="button" class="avatar-option" data-avatar="avatar-03" aria-label="Аватар 3" aria-pressed="false"></button>
+          <button type="button" class="avatar-option" data-avatar="avatar-04" aria-label="Аватар 4" aria-pressed="false"></button>
+          <button type="button" class="avatar-option" data-avatar="avatar-05" aria-label="Аватар 5" aria-pressed="false"></button>
+          <button type="button" class="avatar-option" data-avatar="avatar-06" aria-label="Аватар 6" aria-pressed="false"></button>
+          <button type="button" class="avatar-option" data-avatar="avatar-07" aria-label="Аватар 7" aria-pressed="false"></button>
+          <button type="button" class="avatar-option" data-avatar="avatar-08" aria-label="Аватар 8" aria-pressed="false"></button>
+          <button type="button" class="avatar-option" data-avatar="avatar-09" aria-label="Аватар 9" aria-pressed="false"></button>
+          <button type="button" class="avatar-option" data-avatar="avatar-10" aria-label="Аватар 10" aria-pressed="false"></button>
+        </div>
+        <p id="avatar-status" role="status" aria-live="polite"></p>
+      </article>
       <article class="personal-card">
         <p class="personal-eyebrow">МІЙ КАБІНЕТ · <span id="month-label-profile"></span></p>
         <h2 id="personal-heading">Особиста статистика</h2>
