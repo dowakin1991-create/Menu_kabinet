@@ -860,8 +860,9 @@ function dayHeaderMarkup(day, dayIndex, thClass, duty, banquetLabel, clickHandle
             
             return `<tr ondragover="overEmployeeRow(event)" ondragleave="leaveEmployeeRow(event)" ondrop="dropEmployeeRow(event, ${safeId(emp.id)})" class="${isRowHighlighted ? 'highlight-row' : ''}">
                 <td onclick="showEmployeeInfo(event, ${safeId(emp.id)})" class="${worksOnActiveDay ? 'highlight-name' : ''}">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span>${escapeHTML(emp.name)}</span>
+                    <div class="employee-identity">
+                        ${avatarMarkup(emp)}
+                        <span class="employee-row-name">${escapeHTML(emp.name)}</span>
                         <span class="row-order-controls" onclick="event.stopPropagation()">
                             <button class="row-drag" draggable="true" ondragstart="startEmployeeDrag(event, ${safeId(emp.id)})" ondragend="endEmployeeDrag()" title="Перетягніть рядок або скористайтеся стрілками" aria-label="Перетягнути рядок ${escapeHTML(emp.name)}">⠿</button>
                             <button onclick="moveEmployeeRow(event, ${safeId(emp.id)}, -1)" ${index === 0 ? 'disabled' : ''} aria-label="Перемістити ${escapeHTML(emp.name)} вгору">↑</button>
