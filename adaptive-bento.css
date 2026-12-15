@@ -35,8 +35,8 @@ header{display:flex;align-items:center;gap:clamp(8px,2vw,18px);min-height:88px;p
 #month-label{font-size:clamp(17px,2.4vw,27px)!important;font-weight:850!important;color:var(--ab-text);white-space:nowrap}
 .nav-btn{display:grid;place-items:center;width:54px;height:54px;padding:0!important;border:1px solid var(--ab-line)!important;border-radius:17px!important;background:var(--ab-card)!important;color:#36566b!important;font-size:0!important;box-shadow:var(--ab-shadow)!important}
 .nav-btn:first-letter{font-size:0}
-.nav-btn[onclick*="-1"]::before{content:"‹";font-size:34px;line-height:1}
-.nav-btn[onclick*="1)"]::before{content:"›";font-size:34px;line-height:1}
+.nav-btn[onclick*="changeMonth(-1)"]::before{content:"‹";font-size:34px;line-height:1}
+.nav-btn[onclick*="changeMonth(1)"]::before{content:"›";font-size:34px;line-height:1}
 .ab-theme-toggle{flex:0 0 42px;width:42px;height:42px;border:1px solid var(--ab-edge);border-radius:14px;background:var(--ab-card);color:var(--ab-text);box-shadow:var(--ab-shadow);font-size:19px;cursor:pointer}
 .profile-push-row{display:flex;align-items:stretch;gap:12px;margin:0 0 18px!important}
 #account-panel,.account-panel{min-width:0;border:1px solid var(--ab-line)!important;border-radius:24px!important;background:var(--ab-surface)!important;box-shadow:var(--ab-shadow)!important;color:var(--ab-text)!important;overflow:hidden}
@@ -149,3 +149,17 @@ button{font-family:inherit}
  .admin-schedule-actions{grid-template-columns:1fr}
  .schedule-edit-toolbar,.admin-tools-panel{min-height:58px}
 }
+
+.schedule-day-header{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:138px;padding:8px 2px}
+.schedule-day-number{font-size:clamp(18px,2vw,25px);font-weight:900;line-height:1.1}
+.schedule-day-name{font-size:14px;font-weight:600;opacity:.88}
+.schedule-duty-icon{font-size:23px;line-height:1.15;margin-top:3px}
+.schedule-day-header .duty-text{display:block;margin:0;color:inherit;font-size:12px;font-weight:700;letter-spacing:0}
+th.cleaning-th{background:linear-gradient(145deg,#df7779,#b94c57)!important;color:white!important;border-radius:16px 16px 0 0}
+td.cleaning-td{background:rgba(212,91,103,.12)!important}
+.cleaning-label{display:inline-block;margin-top:5px;padding:3px 7px;border-radius:999px;background:#ffe8e9;color:#a43d48;font-size:10px;font-weight:900}
+th.highlight-col:not(.current-day-th){background:#078f80!important;color:#fff!important}
+td.highlight-col{background:var(--ab-teal-soft)!important}
+tr.highlight-row td{background:rgba(57,127,184,.14)!important}
+tr.highlight-row td:first-child{background:rgba(57,127,184,.22)!important}
+@media(max-width:680px){.schedule-day-header{min-height:130px}.schedule-day-number{font-size:21px}.schedule-day-name{font-size:13px}.schedule-duty-icon{font-size:21px}.schedule-day-header .duty-text{font-size:11px}}
