@@ -163,3 +163,21 @@ td.highlight-col{background:var(--ab-teal-soft)!important}
 tr.highlight-row td{background:rgba(57,127,184,.14)!important}
 tr.highlight-row td:first-child{background:rgba(57,127,184,.22)!important}
 @media(max-width:680px){.schedule-day-header{min-height:130px}.schedule-day-number{font-size:21px}.schedule-day-name{font-size:13px}.schedule-duty-icon{font-size:21px}.schedule-day-header .duty-text{font-size:11px}}
+
+/* Original 10-avatar sprite supplied by the user: 7 male + 3 female portraits. */
+body[data-page] .employee-identity{display:flex;align-items:center;gap:7px;min-width:0;width:100%}
+body[data-page] .employee-row-name{min-width:0;flex:1 1 auto;overflow-wrap:anywhere;text-align:left}
+body[data-page] .employee-avatar{display:inline-flex;flex:0 0 32px;width:32px;height:32px;align-items:center;justify-content:center;overflow:hidden;border-radius:50%;background:var(--ab-raised);border:1px solid var(--ab-edge);color:var(--ab-muted);font-size:.78rem;font-weight:800}
+body[data-page] .employee-avatar.has-avatar{background-image:url("assets/avatar-sprite.webp");background-size:500% 200%;background-repeat:no-repeat}
+body[data-page="admin"] .employee-identity .row-order-controls{display:inline-flex;flex:0 0 auto;gap:3px}
+body[data-page="admin"] .employee-identity .row-order-controls button{min-width:25px;width:25px;min-height:27px;height:27px;padding:0;font-size:.75rem;border-radius:9px!important}
+body[data-page="admin"] .employee-identity>.edit-btn{flex:0 0 30px;width:30px;min-height:30px;height:30px;padding:0}
+.avatar-picker>h3{margin:0 0 6px;color:var(--ab-text)}
+.avatar-picker>p{margin:0 0 12px;color:var(--ab-muted);font-size:13px}
+.avatar-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.avatar-option{width:100%;aspect-ratio:1;border:2px solid var(--ab-edge);border-radius:50%;padding:0;background-color:var(--ab-raised);background-image:url("assets/avatar-sprite.webp");background-size:500% 200%;background-repeat:no-repeat;box-shadow:var(--ab-shadow);cursor:pointer;transition:transform .16s,border-color .16s,box-shadow .16s}
+.avatar-option:active{transform:scale(.96)}
+.avatar-option.is-selected{border:3px solid var(--ab-teal-2);box-shadow:0 0 0 4px var(--ab-teal-soft),var(--ab-shadow)}
+.avatar-option:disabled{opacity:.55;cursor:wait}
+#avatar-status{min-height:18px;margin:10px 0 0;color:var(--ab-muted);font-size:12px}
+@media(max-width:600px){body[data-page] .employee-avatar{flex-basis:29px;width:29px;height:29px}body[data-page] .employee-identity{gap:5px}body[data-page="admin"] .employee-identity .row-order-controls button{min-width:22px;width:22px}.avatar-options{gap:7px}}
