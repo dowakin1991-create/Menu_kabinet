@@ -15,7 +15,7 @@ import {
   shiftCount,
   showModal,
   toast
-} from "./ui.js?v=20261015.2";
+} from "./ui.js?v=20261220.dutyicons1";
 
 const state = {
   date: new Date(new Date().getFullYear(), new Date().getMonth(), 1),
