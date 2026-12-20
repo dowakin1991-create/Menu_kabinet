@@ -65,7 +65,23 @@ export function renderSchedule({ table, date, data, selectedEmployeeId = null, h
     if (banquet?.active) th.classList.add("banquet-day");
     const number = element("span", "day-number", String(day));
     const name = element("span", "day-name", DAYS[new Date(date.getFullYear(), date.getMonth(), day).getDay()]);
-    const duty = element("span", "duty", dutyName(date.getFullYear(), date.getMonth(), day));
+    const dutyParts = String(dutyName(date.getFullYear(), date.getMonth(), day) || "").trim().split(/\s+/);
+    const dutyIcon = dutyParts.shift() || "";
+    const dutyLabels = { "🧽": "Столи", "💨": "Витяжки", "🍟": "Фритюр" };
+    const dutyFiles = { "🧽": "tables.webp", "💨": "hood.webp", "🍟": "fryer.webp" };
+    const duty = element("span", "duty");
+    duty.style.cssText = "display:flex;flex-direction:column;align-items:center;gap:2px";
+    if (dutyFiles[dutyIcon]) {
+      const icon = element("img", "schedule-duty-image");
+      icon.src = `assets/icons/${dutyFiles[dutyIcon]}`;
+      icon.alt = dutyLabels[dutyIcon];
+      icon.width = 34;
+      icon.height = 34;
+      icon.style.cssText = "width:34px;height:34px;object-fit:contain;display:block";
+      duty.append(icon, element("span", "duty-label", dutyLabels[dutyIcon]));
+    } else {
+      duty.textContent = [dutyIcon, ...dutyParts].filter(Boolean).join(" ");
+    }
     th.append(number, name, duty);
     if (banquet?.active) th.append(element("span", "banquet-badge", "БЕНКЕТ"));
     if (onDay) {

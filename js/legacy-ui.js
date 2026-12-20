@@ -716,11 +716,15 @@ function dayHeaderMarkup(day, dayIndex, thClass, duty, banquetLabel, clickHandle
   const parts = String(duty || '').trim().split(/\s+/);
   const dutyIcon = parts.shift() || '';
   const dutyLabel = parts.join(' ');
+  const dutyFiles = { '🧽': 'tables.webp', '💨': 'hood.webp', '🍟': 'fryer.webp' };
+  const dutyImage = dutyFiles[dutyIcon]
+    ? `<img src="assets/icons/${dutyFiles[dutyIcon]}" alt="${escapeHTML(dutyLabel)}" width="36" height="36" style="width:36px;height:36px;object-fit:contain;display:block;margin:0 auto" loading="eager">`
+    : escapeHTML(dutyIcon);
   return `<th data-day="${day}" class="${thClass}" style="min-width:50px;cursor:pointer" onclick="${clickHandler}(${day})">
     <div class="schedule-day-header">
       <span class="schedule-day-number">${day}</span>
       <span class="schedule-day-name">${dayNames[dayIndex]}</span>
-      <span class="schedule-duty-icon" aria-hidden="true">${escapeHTML(dutyIcon)}</span>
+      <span class="schedule-duty-icon" aria-hidden="true">${dutyImage}</span>
       <span class="duty-text">${escapeHTML(dutyLabel)}</span>
       <span class="schedule-event-slot">${banquetLabel}</span>
     </div>
