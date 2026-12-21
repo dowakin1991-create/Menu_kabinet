@@ -80,6 +80,7 @@ export function initScheduleLayout() {
     document.getElementById('account-panel'),
     document.querySelector('.worker-tabs'),
     document.getElementById('redDotToggleBtn'),
+    document.getElementById('viewer-export'),
     wrapper,
     table.tHead
   ].filter(Boolean).forEach(node => resizeObserver?.observe(node));
@@ -94,7 +95,6 @@ export function initScheduleLayout() {
   window.addEventListener('resize', scheduleUpdate, { passive: true });
   window.addEventListener('orientationchange', scheduleUpdate, { passive: true });
   window.visualViewport?.addEventListener('resize', scheduleUpdate, { passive: true });
-  window.visualViewport?.addEventListener('scroll', scheduleUpdate, { passive: true });
   media?.addEventListener?.('change', scheduleUpdate);
   document.fonts?.ready?.then(scheduleUpdate).catch(() => {});
   scheduleUpdate();
@@ -106,7 +106,6 @@ export function initScheduleLayout() {
     window.removeEventListener('resize', scheduleUpdate);
     window.removeEventListener('orientationchange', scheduleUpdate);
     window.visualViewport?.removeEventListener('resize', scheduleUpdate);
-    window.visualViewport?.removeEventListener('scroll', scheduleUpdate);
     media?.removeEventListener?.('change', scheduleUpdate);
     clearFit();
   };
