@@ -186,3 +186,102 @@ th.event-day-th .banquet-label{white-space:nowrap}
 
 /* Prevent iOS auto-zoom when focusing form fields; keep table scrolling intact. */
 @media (pointer:coarse){input,textarea,select{font-size:16px!important}}
+
+
+/* Personal cabinet — focused Liquid Glass shift calendar. */
+body.personal-mode {
+  background:
+    radial-gradient(ellipse 78% 42% at 0% 12%,rgba(165,239,224,.48),transparent 72%),
+    radial-gradient(ellipse 72% 48% at 100% 35%,rgba(191,207,255,.42),transparent 72%),
+    #f4f4fa !important;
+  color:#14213d !important;
+}
+body.personal-mode .personal-view { display:grid; gap:12px; }
+body.personal-mode .personal-card {
+  padding:clamp(16px,4.2vw,28px);
+  border:1.5px solid rgba(177,187,211,.72);
+  border-radius:28px;
+  background:rgba(255,255,255,.88);
+  box-shadow:0 12px 32px rgba(35,62,91,.07),inset 0 1px 0 rgba(255,255,255,.9);
+  color:#14213d;
+}
+body.personal-mode .personal-stats-card { padding-block:16px; }
+body.personal-mode .personal-stats-card h2 {
+  margin:0 0 12px;
+  font-size:clamp(21px,5.8vw,30px);
+  line-height:1.15;
+  letter-spacing:-.035em;
+}
+body.personal-mode .personal-total {
+  display:flex; align-items:center; flex-wrap:wrap; gap:9px;
+  margin:0;
+}
+body.personal-mode .personal-total strong {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:82px; min-height:52px; padding:4px 12px;
+  border-radius:14px; background:#087b88; color:#fff;
+  font-size:clamp(26px,7vw,36px); line-height:1;
+}
+body.personal-mode .personal-total-copy { color:#34445f; font-size:14px; }
+body.personal-mode .personal-breakdown {
+  margin:9px 0 0; color:#4b5870; font-size:13px; line-height:1.45;
+}
+body.personal-mode .personal-calendar-card { padding:clamp(17px,4.2vw,28px); }
+body.personal-mode .personal-calendar-heading {
+  display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:6px 12px; margin-bottom:20px;
+}
+body.personal-mode .personal-calendar-heading h3 {
+  margin:0; color:#14213d; font-size:clamp(23px,6.1vw,32px); line-height:1.15; letter-spacing:-.035em;
+}
+body.personal-mode .personal-calendar-heading > span { color:#53617a; font-size:13px; font-weight:650; }
+body.personal-mode .personal-weekdays,
+body.personal-mode .personal-calendar-grid {
+  display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:7px;
+}
+body.personal-mode .personal-weekdays { margin-bottom:8px; text-align:center; color:#46536d; font-size:12px; font-weight:650; }
+body.personal-mode .personal-day-spacer { min-width:0; }
+body.personal-mode .personal-day {
+  position:relative; display:flex; align-items:center; justify-content:center;
+  min-width:0; min-height:clamp(52px,12vw,76px); border:0; border-radius:13px;
+  background:#f0f0f6; color:#17233e; font-size:clamp(17px,4.7vw,24px); font-weight:500;
+  font-variant-numeric:tabular-nums; box-sizing:border-box;
+}
+body.personal-mode .personal-day.is-full { background:#087b88; color:#fff; font-weight:750; }
+body.personal-mode .personal-day.is-half {
+  background:linear-gradient(90deg,#087b88 0 50%,#a5dce0 50% 100%); color:#fff; font-weight:750;
+}
+body.personal-mode .personal-day.is-half .personal-day-number { position:absolute; top:50%; left:25%; transform:translate(-50%,-50%); }
+body.personal-mode .personal-day.is-half .personal-half-mark { position:absolute; top:50%; right:17%; transform:translateY(-50%); color:#fff; font-size:18px; font-weight:800; }
+body.personal-mode .personal-day.is-special {
+  background:#e6ad2c !important; color:#60420b !important; border:0 !important; outline:0 !important;
+  box-shadow:none !important; font-weight:800;
+}
+body.personal-mode .personal-day.is-today {
+  z-index:1; box-shadow:0 0 0 3px #ef777b,0 5px 14px rgba(225,89,99,.18);
+}
+body.personal-mode .personal-today-label {
+  position:absolute; bottom:3px; left:3px; right:3px; text-align:center;
+  color:#fff; font-size:9px; line-height:1.2; font-weight:800;
+}
+body.personal-mode .personal-day.is-today .personal-day-number { transform:translateY(-5px); }
+body.personal-mode .personal-legend {
+  display:flex; flex-wrap:wrap; align-items:center; gap:9px 16px; margin-top:22px;
+  color:#26344f; font-size:12px;
+}
+body.personal-mode .personal-legend > span { display:inline-flex; align-items:center; gap:6px; }
+body.personal-mode .legend-dot { display:inline-block; width:11px; height:11px; border-radius:50%; background:#e5e6ee; }
+body.personal-mode .legend-dot.is-full { background:#087b88; }
+body.personal-mode .legend-dot.is-half { background:linear-gradient(90deg,#087b88 0 50%,#a5dce0 50% 100%); }
+body.personal-mode .legend-dot.is-off { background:#e5e6ee; }
+body.personal-mode #connection-status:not(.error) { display:none !important; }
+body.personal-mode .worker-tabs { background:rgba(255,255,255,.74); border-color:rgba(177,187,211,.72); }
+body.personal-mode .worker-tabs button[aria-pressed="true"] { background:#087b88; }
+@media (max-width:390px) {
+  body.personal-mode .personal-weekdays,
+  body.personal-mode .personal-calendar-grid { gap:5px; }
+  body.personal-mode .personal-day { border-radius:11px; min-height:51px; }
+  body.personal-mode .personal-legend { gap:8px 11px; font-size:11px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  body.personal-mode .personal-day { transition:none; }
+}
