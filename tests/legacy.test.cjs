@@ -143,7 +143,7 @@ test('calendar today stays centered and schedule Bento column outline is continu
  assert.match(redesign,/current-day-td\s*\{[\s\S]*?box-shadow:\s*none !important/);
  assert.match(redesign,/thead th:first-child\s*\{[\s\S]*?text-align:\s*center !important/);
  assert.match(redesign,/#admin-link\.admin-open-button\s*\{[^}]*border-radius:\s*14px/);
- assert.match(redesign,/current-day-th::after/);
+ assert.match(css,/th\.current-day-th::after/);
  assert.match(css,/\.weekend\s*\{\s*background:#e8ecf2 !important/);
  assert.doesNotMatch(ui,/Дані актуальні/);
  assert.ok(!viewer.includes('class="hint-legend"'));
