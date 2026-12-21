@@ -805,7 +805,7 @@ function dayHeaderMarkup(day, dayIndex, thClass, duty, banquetLabel, clickHandle
             const worksOnActiveDay = activeColDay && (emp.shifts.includes(activeColDay) || emp.shiftsFirst.includes(activeColDay) || emp.shiftsSecond.includes(activeColDay) || (emp.shiftsSoho||[]).includes(activeColDay) || (emp.shiftsSupra||[]).includes(activeColDay));
             
             return `<tr class="${isRowHighlighted ? 'highlight-row' : ''}">
-                <td onclick="showEmployeeInfo(event, ${safeId(emp.id)})" data-initials="${escapeHTML(nameInitials(emp.name))}" class="${worksOnActiveDay ? 'highlight-name' : ''}">${escapeHTML(emp.name)}</td>
+                <td onclick="showEmployeeInfo(event, ${safeId(emp.id)})" class="${worksOnActiveDay ? 'highlight-name' : ''}">${escapeHTML(emp.name)}</td>
                 ${Array.from({length:daysInMonth}, (_, i) => {
                     const day = i + 1;
                     const isWeekend = (new Date(year, month, day).getDay() % 6 === 0);

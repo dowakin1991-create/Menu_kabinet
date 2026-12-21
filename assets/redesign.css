@@ -278,7 +278,7 @@ body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody tr.hi
 /* Імена: найвищий шар і найбільший шрифт */
 body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th:first-child {
   position: sticky; left: 0; z-index: 40;
-  min-width: 142px; width: 142px; max-width: 142px;
+  min-width: 116px; width: 116px; max-width: 116px;
   background: var(--k-surface) !important;
   box-shadow: 0 0 0 var(--k-gap) var(--k-surface);
   color: var(--k-text) !important;
@@ -297,8 +297,8 @@ body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th:fi
 }
 body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td:first-child {
   position: sticky; left: 0; z-index: 30;
-  min-width: 142px; width: 142px; max-width: 142px;
-  padding: 0 12px;
+  min-width: 116px; width: 116px; max-width: 116px;
+  padding: 0 8px;
   background-color: var(--k-name) !important;
   box-shadow: 0 0 0 var(--k-gap) var(--k-surface);
   color: var(--k-text);
@@ -306,20 +306,6 @@ body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td:fi
   font-weight: 800;
   letter-spacing: -.005em;
   text-align: left;
-}
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td:first-child::before {
-  content: attr(data-initials);
-  display: inline-grid;
-  place-items: center;
-  width: 34px; height: 34px;
-  margin-right: 9px;
-  border-radius: 50%;
-  background: var(--k-surface);
-  color: #5b6b78;
-  font-size: 11px;
-  font-weight: 750;
-  letter-spacing: .02em;
-  vertical-align: middle;
 }
 body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td:first-child.highlight-name {
   background-color: #cdf0dc !important;
@@ -331,7 +317,6 @@ body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody tr.hi
 }
 @media (prefers-color-scheme: dark) {
   body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th:first-child::before { filter: invert(1) brightness(1.4); }
-  body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td:first-child::before { color: #b6c8d2; }
   body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td:first-child.highlight-name { background-color: #1d5233 !important; }
   body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody tr.highlight-row td:first-child { background-color: #1f4766 !important; }
 }
@@ -391,6 +376,5 @@ body[data-page="index"]:not(.personal-mode) #schedule-view #redDotToggleBtn.off 
 }
 @media (max-width: 380px) {
   body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th:first-child,
-  body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td:first-child { min-width: 120px; width: 120px; max-width: 120px; font-size: 1.02rem; }
-  body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td:first-child::before { width: 28px; height: 28px; margin-right: 7px; }
+  body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td:first-child { min-width: 108px; width: 108px; max-width: 108px; font-size: .98rem; }
 }
