@@ -271,17 +271,30 @@
     </div>
     </section>
     <section id="personal-view" class="personal-view" hidden aria-labelledby="personal-heading">
-      <article class="personal-card">
-        <p class="personal-eyebrow">МІЙ КАБІНЕТ · <span id="month-label-profile"></span></p>
+      <article class="personal-card personal-stats-card">
         <h2 id="personal-heading">Особиста статистика</h2>
-        <h3 id="personal-title">Працівник</h3>
-        <div class="personal-total"><strong id="personal-days">0</strong><span id="personal-soho" class="soho-count"></span><span id="personal-supra" class="supra-count"></span><span>днів роботи</span></div>
+        <div class="personal-total">
+          <strong id="personal-days">0</strong>
+          <span class="personal-total-copy">днів роботи</span>
+          <span id="personal-soho" class="soho-count"></span>
+          <span id="personal-supra" class="supra-count"></span>
+        </div>
         <p id="personal-breakdown" class="personal-breakdown"></p>
       </article>
-      <article class="personal-card">
-        <h3>Зміни за днями</h3>
-        <div id="personal-chart" class="personal-chart" role="img"></div>
-        <div class="personal-legend"><span>— немає зміни</span><span>½ половина дня</span><span>● повний день</span></div>
+      <article class="personal-card personal-calendar-card">
+        <div class="personal-calendar-heading">
+          <h3>Календарний графік змін</h3>
+          <span id="month-label-profile"></span>
+        </div>
+        <div class="personal-weekdays" aria-hidden="true">
+          <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Нд</span>
+        </div>
+        <div id="personal-chart" class="personal-calendar-grid" role="group" aria-label="Календар змін"></div>
+        <div class="personal-legend" aria-label="Легенда календаря">
+          <span><i class="legend-dot is-full"></i>повний день</span>
+          <span><i class="legend-dot is-half"></i>½ половина дня</span>
+          <span><i class="legend-dot is-off"></i>немає зміни</span>
+        </div>
       </article>
     </section>
     </div>
