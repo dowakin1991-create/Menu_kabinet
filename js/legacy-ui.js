@@ -42,9 +42,11 @@ const emptyMessage = () => loadError ? 'Не вдалося завантажит
 const show = id => { $(id).style.display = 'flex'; };
 const hide = id => { $(id).style.display = 'none'; };
 function status(text, error = false) {
-  $('connection-status').querySelector('span').textContent = text;
-  $('connection-status').className = error ? 'error' : '';
+  const node = $('connection-status');
+  node.querySelector('span').textContent = text;
+  node.className = error ? 'error' : '';
   $('retry-load').hidden = !error;
+  node.hidden = !error && text === 'Дані актуальні';
 }
 function render() {
   $('month-label').textContent = `${monthNames[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
@@ -62,28 +64,49 @@ function focusNotificationDay(day,endDay=day,days=null) {
   clearTimeout(notificationFocusTimer);
   notificationFocusTimer=setTimeout(()=>nodes.forEach(node=>node.classList.remove('notification-focus')),4200);
 }
-window.showScheduleView=()=>{if($('schedule-view'))$('schedule-view').hidden=false;if($('personal-view'))$('personal-view').hidden=true;$('schedule-tab')?.setAttribute('aria-pressed','true');$('personal-tab')?.setAttribute('aria-pressed','false');};
-window.showPersonalView=()=>{if($('schedule-view'))$('schedule-view').hidden=true;if($('personal-view'))$('personal-view').hidden=false;$('schedule-tab')?.setAttribute('aria-pressed','false');$('personal-tab')?.setAttribute('aria-pressed','true');renderPersonalDashboard();};
+window.showScheduleView=()=>{if($('schedule-view'))$('schedule-view').hidden=false;if($('personal-view'))$('personal-view').hidden=true;$('schedule-tab')?.setAttribute('aria-pressed','true');$('personal-tab')?.setAttribute('aria-pressed','false');document.body.classList.remove('personal-mode');};
+window.showPersonalView=()=>{if($('schedule-view'))$('schedule-view').hidden=true;if($('personal-view'))$('personal-view').hidden=false;$('schedule-tab')?.setAttribute('aria-pressed','false');$('personal-tab')?.setAttribute('aria-pressed','true');document.body.classList.add('personal-mode');renderPersonalDashboard();};
 function renderPersonalDashboard(){
-  $('month-label-profile').textContent=`${monthNames[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
+  const monthLabel=`${monthNames[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
+  $('month-label-profile').textContent=monthLabel;
   const employee=employees.find(item=>String(item.id)===String(boundEmployeeId));
-  if(!employee){$('personal-title').textContent='Персональний кабінет';$('personal-days').textContent='0';$('personal-soho').textContent='';$('personal-supra').textContent='';$('personal-breakdown').textContent='Працівника ще не прив’язано до облікового запису.';$('personal-chart').replaceChildren();return;}
+  const chart=$('personal-chart');
+  chart.replaceChildren();
+  if(!employee){
+    $('personal-heading').textContent='Особиста статистика';
+    $('personal-days').textContent='0';
+    $('personal-soho').textContent='';
+    $('personal-supra').textContent='';
+    $('personal-breakdown').textContent='Працівника ще не прив’язано до облікового запису.';
+    chart.setAttribute('aria-label','Немає прив’язаного працівника');
+    return;
+  }
   const year=currentDate.getFullYear(),month=currentDate.getMonth(),totalDays=new Date(year,month+1,0).getDate();
-  const full=new Set(employee.shifts),first=new Set(employee.shiftsFirst),second=new Set(employee.shiftsSecond),soho=new Set(employee.shiftsSoho||[]),supra=new Set(employee.shiftsSupra||[]);
+  const full=new Set(employee.shifts||[]),first=new Set(employee.shiftsFirst||[]),second=new Set(employee.shiftsSecond||[]),soho=new Set(employee.shiftsSoho||[]),supra=new Set(employee.shiftsSupra||[]);
   const count=full.size+(first.size+second.size)/2;
-  $('personal-title').textContent=employee.name;
   $('personal-heading').textContent=`Особиста статистика · ${employee.name}`;
   $('personal-days').textContent=Number.isInteger(count)?String(count):count.toFixed(1).replace('.',',');
-  $('personal-soho').textContent=soho.size?`+${soho.size}`:'';
-  $('personal-supra').textContent=supra.size?`+${supra.size}`:'';
-  $('personal-breakdown').textContent=`${full.size} повних · ${first.size} перших половин · ${second.size} других половин · ${soho.size} SOHO · ${supra.size} SUPRA`;
-  const chart=$('personal-chart');chart.replaceChildren();chart.setAttribute('aria-label',`Діаграма змін за ${monthNames[month]} ${year}`);
+  $('personal-soho').textContent=soho.size?`+${soho.size} SOHO`:'';
+  $('personal-supra').textContent=supra.size?`+${supra.size} SUPRA`:'';
+  $('personal-breakdown').textContent=`${full.size} повних · ${first.size} перша половина · ${second.size} друга половина · ${soho.size} SOHO · ${supra.size} SUPRA`;
+  chart.setAttribute('aria-label',`Календар змін за ${monthLabel}`);
+  const offset=(new Date(year,month,1).getDay()+6)%7;
+  for(let blank=0;blank<offset;blank++){
+    const spacer=document.createElement('span');spacer.className='personal-day-spacer';spacer.setAttribute('aria-hidden','true');chart.append(spacer);
+  }
+  const today=new Date();
   for(let day=1;day<=totalDays;day++){
-    const value=(full.has(day)||soho.has(day)||supra.has(day))?1:(first.has(day)||second.has(day))?.5:0;
-    const column=document.createElement('div');column.className='personal-bar-column';
-    const bar=document.createElement('span');bar.className='personal-bar'+(value?' is-work':'');bar.style.setProperty('--bar-height',`${Math.max(value*100,4)}%`);bar.title=`${day}: ${soho.has(day)?'SOHO':supra.has(day)?'SUPRA':value===1?'1 день':value===.5?'½ дня':'без зміни'}`;
-    const label=document.createElement('small');label.textContent=String(day);
-    column.append(bar,label);chart.append(column);
+    const isFull=full.has(day)||soho.has(day)||supra.has(day);
+    const isHalf=!isFull&&(first.has(day)||second.has(day));
+    const isSpecial=!!banquets[day]?.active;
+    const isToday=today.getFullYear()===year&&today.getMonth()===month&&today.getDate()===day;
+    const cell=document.createElement('div');
+    cell.className='personal-day '+(isSpecial?'is-special':isFull?'is-full':isHalf?'is-half':'is-off')+(isToday?' is-today':'');
+    cell.setAttribute('aria-label',`${day} грудня: ${isSpecial?'особливий день':isFull?'повна зміна':isHalf?'половина зміни':'немає зміни'}${isToday?', сьогодні':''}`);
+    const number=document.createElement('span');number.className='personal-day-number';number.textContent=String(day);cell.append(number);
+    if(isHalf){const half=document.createElement('span');half.className='personal-half-mark';half.textContent='½';cell.append(half);}
+    if(isToday){const label=document.createElement('span');label.className='personal-today-label';label.textContent='Сьогодні';cell.append(label);}
+    chart.append(cell);
   }
 }
 
