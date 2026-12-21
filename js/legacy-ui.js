@@ -9,6 +9,10 @@ import { dutyName as getDutyName, shiftCount, toast } from './ui.js?v=20261220.d
 import { withBusy, recordChange, changeJournal, clearChangeJournal } from './session.js?v=20261017.4';
 import { compressReceipt } from './receipts.js?v=20261015.2';
 import { exportHalfMonth as exportPNG } from './export.js?v=20261110.supra';
+import { initScheduleLayout } from './schedule-layout.js?v=20261221.adaptive-viewport1';
+
+// Keep the page controls unchanged; only the schedule surface adapts to the visible viewport.
+initScheduleLayout();
 
 function renderRoleBadge(user) {
   const badge = document.getElementById('role-badge');
