@@ -102,7 +102,7 @@ function renderPersonalDashboard(){
     const isToday=today.getFullYear()===year&&today.getMonth()===month&&today.getDate()===day;
     const cell=document.createElement('div');
     cell.className='personal-day '+(isSpecial?'is-special':isFull?'is-full':isHalf?'is-half':'is-off')+(isToday?' is-today':'');
-    cell.setAttribute('aria-label',`${day} грудня: ${isSpecial?'особливий день':isFull?'повна зміна':isHalf?'половина зміни':'немає зміни'}${isToday?', сьогодні':''}`);
+    cell.setAttribute('aria-label',`${day} ${monthNames[month]}: ${isSpecial?'особливий день':isFull?'повна зміна':isHalf?'половина зміни':'немає зміни'}${isToday?', сьогодні':''}`);
     const number=document.createElement('span');number.className='personal-day-number';number.textContent=String(day);cell.append(number);
     if(isHalf){const half=document.createElement('span');half.className='personal-half-mark';half.textContent='½';cell.append(half);}
     if(isToday){const label=document.createElement('span');label.className='personal-today-label';label.textContent='Сьогодні';cell.append(label);}
