@@ -413,3 +413,26 @@ body[data-page="index"]:not(.personal-mode) #schedule-view #redDotToggleBtn.off 
   body[data-page="index"]:not(.personal-mode) #schedule-view #schedule .shift-icon { width:17px; height:17px; }
   body[data-page="index"]:not(.personal-mode) #schedule-view .hint-text { display:none; }
 }
+
+
+/* Adaptive viewport fill: only the schedule surface changes; the controls above
+   it retain their existing dimensions and spacing. */
+@media (max-width: 700px) and (pointer: coarse) {
+  body[data-page="index"]:not(.personal-mode) #schedule-view .table-wrapper.schedule-viewport-fit {
+    box-sizing: border-box;
+    overflow-x: auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+  body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td {
+    height: var(--schedule-row-height, 31px);
+    min-height: var(--schedule-row-height, 31px);
+    box-sizing: border-box;
+  }
+  body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td:first-child {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

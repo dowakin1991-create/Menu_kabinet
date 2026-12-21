@@ -12,7 +12,7 @@ test('all original static interface IDs and entire original CSS are retained on 
 });
 function setup(){
  const elements={};const el=id=>elements[id]??={innerHTML:'',textContent:'',value:'',style:{},addEventListener(){},querySelector:()=>({textContent:''})};
- const context={initPush:()=>{},initOwnerPanel:()=>{},initUserDirectory:()=>{},installOwnerSelfBinding:()=>{},console,document:{body:{dataset:{page:'admin'}},getElementById:el,querySelector:()=>({scrollLeft:0}),querySelectorAll:()=>[],addEventListener(){}},watchAuth:()=>{},withBusy:fn=>fn,setTimeout:()=>{},getDutyName:()=> 'Столи',monthId:()=> '2026-10',isAdmin:()=>true};context.window=context;
+ const context={initPush:()=>{},initOwnerPanel:()=>{},initUserDirectory:()=>{},installOwnerSelfBinding:()=>{},initScheduleLayout:()=>{},console,document:{body:{dataset:{page:'admin'}},getElementById:el,querySelector:()=>({scrollLeft:0}),querySelectorAll:()=>[],addEventListener(){}},watchAuth:()=>{},withBusy:fn=>fn,setTimeout:()=>{},getDutyName:()=> 'Столи',monthId:()=> '2026-10',isAdmin:()=>true};context.window=context;
  vm.createContext(context);vm.runInContext(source,context);return {context,elements,run:s=>vm.runInContext(s,context)};
 }
 test('all original inline handlers resolve, including the previously broken pencil',()=>{
@@ -77,7 +77,7 @@ test('compact event badges fit schedule cells and new-schedule dropdown is remov
  assert.match(ui,/await notifyTeamEvent\(month,oldType==='cleaning'\?'cancel-cleaning':'cancel-banquet'/);
  for(const html of [admin,viewer]) assert.ok(html.includes('event-labels.css?v=20261211.2'));
  assert.ok(admin.includes('js/legacy-ui.js?v=20261220.dutyicons1'));
- assert.ok(viewer.includes('js/legacy-ui.js?v=20261221.redesign1'));
+ assert.ok(viewer.includes('js/legacy-ui.js?v=20261221.adaptive-viewport1'));
  assert.match(css,/max-width:calc\(100% - 2px\)/);
  assert.match(css,/white-space:nowrap/);
 });
@@ -152,4 +152,14 @@ test('calendar today stays centered and schedule Bento column outline is continu
  assert.ok(!viewer.includes('class="hint-legend"'));
  assert.match(viewer,/assets\/redesign\.css\?v=[^"']+/);
  assert.match(viewer,/glass\.css\?v=[^"']+/);
+});
+
+
+test('adaptive schedule layout fills the visible mobile viewport without touching the page controls',async()=>{
+ const layout=await import('../js/schedule-layout.js');
+ const fit=layout.calculateScheduleRowHeight;
+ assert.equal(fit({availableHeight:600,headerHeight:70,rowCount:10,rowGap:6,minRowHeight:31}),46.4);
+ assert.equal(fit({availableHeight:360,headerHeight:70,rowCount:20,rowGap:6,minRowHeight:31}),31);
+ assert.match(fs.readFileSync(path.join(root,'assets/redesign.css'),'utf8'),/\.table-wrapper\.schedule-viewport-fit[\s\S]*?overflow-y:\s*auto/);
+ assert.match(fs.readFileSync(path.join(root,'js/legacy-ui.js'),'utf8'),/initScheduleLayout\(\)/);
 });
