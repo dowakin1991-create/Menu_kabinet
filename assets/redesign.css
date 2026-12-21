@@ -348,9 +348,9 @@ body[data-page="index"]:not(.personal-mode) #schedule-view #schedule .unavailabl
    Псевдоелементи зі glass.css малюють лише зовнішні боки,
    верхню межу заголовка та нижню межу останньої комірки. */
 body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th.current-day-th {
-  border-top: 3px solid var(--k-red) !important;
-  border-left: 3px solid var(--k-red) !important;
-  border-right: 3px solid var(--k-red) !important;
+  border-top: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
   box-shadow: none !important;
 }
 body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th.current-day-th .schedule-day-header {
@@ -358,11 +358,13 @@ body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th.cu
 }
 body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td.current-day-td {
   position: relative;
+  border-left: 0 !important;
+  border-right: 0 !important;
   background-color: rgba(239,83,80,.16) !important;
   box-shadow: none !important;
 }
 body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td.current-day-td-bottom {
-  border-bottom: 3px solid var(--k-red) !important;
+  border-bottom: 0 !important;
 }
 
 /* ---------- Підказка ---------- */
