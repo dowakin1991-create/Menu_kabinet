@@ -613,3 +613,74 @@ body:not(.personal-mode) #schedule-view .hint-legend { display:none !important; 
   body:not(.personal-mode) #schedule-view #schedule th:first-child,
   body:not(.personal-mode) #schedule-view #schedule td:first-child { min-width:132px; width:132px; }
 }
+
+
+/* My Cabinet — preserve the same Light/Dark system theme as the schedule. */
+@media (prefers-color-scheme: dark) {
+  body.personal-mode {
+    background:
+      radial-gradient(ellipse 78% 42% at 0% 12%,rgba(20,91,85,.24),transparent 72%),
+      radial-gradient(ellipse 72% 48% at 100% 35%,rgba(48,62,105,.28),transparent 72%),
+      #111a24 !important;
+    color:#e8eef5 !important;
+  }
+  body.personal-mode .personal-card {
+    background:rgba(29,41,53,.94) !important;
+    border-color:#3b4a5a !important;
+    color:#e8eef5 !important;
+    box-shadow:0 12px 30px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.04) !important;
+  }
+  body.personal-mode .personal-calendar-heading h3,
+  body.personal-mode .personal-stats-card h2 { color:#edf3fa !important; }
+  body.personal-mode .personal-calendar-heading > span,
+  body.personal-mode .personal-weekdays,
+  body.personal-mode .personal-breakdown,
+  body.personal-mode .personal-legend { color:#b7c4d4 !important; }
+  body.personal-mode .personal-total-copy { color:#c3cfdd !important; }
+  body.personal-mode .personal-day {
+    background:#263442 !important;
+    color:#eaf0f6 !important;
+  }
+  body.personal-mode .personal-day.is-full { background:#087b88 !important; color:#fff !important; }
+  body.personal-mode .personal-day.is-half {
+    background:linear-gradient(90deg,#087b88 0 50%,#405b68 50% 100%) !important;
+    color:#fff !important;
+  }
+  body.personal-mode .personal-day.is-half-first {
+    background:linear-gradient(90deg,#087b88 0 50%,#263442 50% 100%) !important;
+  }
+  body.personal-mode .personal-day.is-half-second {
+    background:linear-gradient(90deg,#263442 0 50%,#087b88 50% 100%) !important;
+  }
+  body.personal-mode .personal-day.is-special,
+  body.personal-mode .personal-day.is-banquet { color:#392b0c !important; }
+  body.personal-mode .personal-day.is-soho,
+  body.personal-mode .personal-day.is-supra,
+  body.personal-mode .personal-day.is-cleaning { color:#fff !important; }
+  body.personal-mode .worker-tabs {
+    background:rgba(255,255,255,.07) !important;
+    border-color:#3b4a5a !important;
+  }
+  body.personal-mode .worker-tabs button { color:#e8eef5 !important; }
+  body.personal-mode .worker-tabs button[aria-pressed="true"] {
+    background:linear-gradient(180deg,#14907f,#0c6b62) !important;
+    color:#fff !important;
+  }
+  body.personal-mode header,
+  body.personal-mode .account-panel {
+    background:rgba(29,41,53,.94) !important;
+    border-color:#3b4a5a !important;
+    color:#e8eef5 !important;
+    box-shadow:0 10px 28px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.04) !important;
+  }
+  body.personal-mode .account-panel .profile-heading,
+  body.personal-mode .account-panel #account-summary,
+  body.personal-mode .account-panel #profile-hint,
+  body.personal-mode header .nav-btn,
+  body.personal-mode header #month-label { color:#e8eef5 !important; }
+  body.personal-mode .account-panel #profile-hint { color:#a9bcc6 !important; }
+  body.personal-mode header .nav-btn {
+    background:#263442 !important;
+    border-color:#3b4a5a !important;
+  }
+}
