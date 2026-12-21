@@ -69,6 +69,7 @@ window.showPersonalView=()=>{if($('schedule-view'))$('schedule-view').hidden=tru
 function renderPersonalDashboard(){
   const monthLabel=`${monthNames[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
   $('month-label-profile').textContent=monthLabel;
+  $('month-label').textContent=monthLabel;
   const employee=employees.find(item=>String(item.id)===String(boundEmployeeId));
   const chart=$('personal-chart');
   chart.replaceChildren();
@@ -96,13 +97,19 @@ function renderPersonalDashboard(){
   }
   const today=new Date();
   for(let day=1;day<=totalDays;day++){
-    const isFull=full.has(day)||soho.has(day)||supra.has(day);
+    const isCabinetShift=full.has(day)||first.has(day)||second.has(day);
+    const isFull=full.has(day);
     const isHalf=!isFull&&(first.has(day)||second.has(day));
-    const isSpecial=!!banquets[day]?.active;
+    const venue=soho.has(day)?'soho':supra.has(day)?'supra':null;
+    const event=banquets[day];
+    const isCleaning=!!event?.active&&event.type==='cleaning';
+    const isPersonalBanquet=!!event?.active&&event.type!=='cleaning'&&isCabinetShift;
     const isToday=today.getFullYear()===year&&today.getMonth()===month&&today.getDate()===day;
+    const stateClass=isCleaning?'is-cleaning':isPersonalBanquet?'is-banquet':venue?'is-'+venue:isFull?'is-full':isHalf?'is-half':'is-off';
     const cell=document.createElement('div');
-    cell.className='personal-day '+(isSpecial?'is-special':isFull?'is-full':isHalf?'is-half':'is-off')+(isToday?' is-today':'');
-    cell.setAttribute('aria-label',`${day} ${monthNames[month]}: ${isSpecial?'особливий день':isFull?'повна зміна':isHalf?'половина зміни':'немає зміни'}${isToday?', сьогодні':''}`);
+    cell.className='personal-day '+stateClass+(isToday?' is-today':'');
+    const description=isCleaning?'генеральне прибирання для всіх':isPersonalBanquet?'бенкет у вашу зміну':venue==='soho'?'зміна SOHO':venue==='supra'?'зміна SUPRA':isFull?'повна зміна':isHalf?'половина зміни':'немає зміни';
+    cell.setAttribute('aria-label',`${day} ${monthNames[month]}: ${description}${isToday?', сьогодні':''}`);
     const number=document.createElement('span');number.className='personal-day-number';number.textContent=String(day);cell.append(number);
     if(isHalf){const half=document.createElement('span');half.className='personal-half-mark';half.textContent='½';cell.append(half);}
     if(isToday){const label=document.createElement('span');label.className='personal-today-label';label.textContent='Сьогодні';cell.append(label);}
