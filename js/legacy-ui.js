@@ -46,7 +46,7 @@ function status(text, error = false) {
   node.querySelector('span').textContent = text;
   node.className = error ? 'error' : '';
   $('retry-load').hidden = !error;
-  node.hidden = false;
+  node.hidden = !text && !error;
 }
 function render() {
   $('month-label').textContent = `${monthNames[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
@@ -168,7 +168,7 @@ async function loadData() {
   unsubscribe = subscribeSchedule(getDocId(), data => {
     if (ticket !== generation) return;
     employees = data.employees; banquets = data.banquets; ready = true; loadError = false;
-    status(data.availabilityError ? 'Графік відкрито, але вихідні тимчасово недоступні (Firestore: availability).' : 'Дані актуальні', !!data.availabilityError); render(); renderOwnerSelfBinding(); if(admin)refreshOwnerUserDirectory();
+    status(data.availabilityError ? 'Графік відкрито, але вихідні тимчасово недоступні (Firestore: availability).' : '', !!data.availabilityError); render(); renderOwnerSelfBinding(); if(admin)refreshOwnerUserDirectory();
     if($('personal-view')&&!$('personal-view').hidden)renderPersonalDashboard();
     if(!admin&&notificationTarget&&getDocId()===notificationTarget.month){focusNotificationDay(notificationTarget.day,notificationTarget.endDay,notificationTarget.days);history.replaceState(null,'',location.pathname+location.hash);}
     if (admin && currentSettingsDay !== null && $('daySettingsModal').style.display === 'flex') renderDaySettings();
