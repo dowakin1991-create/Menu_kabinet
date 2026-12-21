@@ -46,7 +46,7 @@ function status(text, error = false) {
   node.querySelector('span').textContent = text;
   node.className = error ? 'error' : '';
   $('retry-load').hidden = !error;
-  node.hidden = !error && text === 'Дані актуальні';
+  node.hidden = false;
 }
 function render() {
   $('month-label').textContent = `${monthNames[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
@@ -269,7 +269,7 @@ window.toggleRedDotMode = () => {
   if (!boundEmployeeId || !employees.some(employee => String(employee.id) === String(boundEmployeeId))) return toast('Адміністратор має прив’язати ваш обліковий запис до рядка працівника.', 'error');
   isRedDotMode = !isRedDotMode;
   $('redDotToggleBtn').className = 'mode-btn ' + (isRedDotMode ? 'on' : 'off');
-  $('redDotToggleBtn').textContent = isRedDotMode ? '❌ Вийти з режиму редагування' : '🔴 Поставити вихідний';
+  $('redDotToggleBtn').textContent = isRedDotMode ? '❌ Вийти з режиму редагування' : '🗓️ Поставити вихідний';
 };
 window.cancelRedDot = () => { hide('confirmModal'); pendingAction = null; };
 window.executeRedDot = action(async () => {
@@ -712,7 +712,7 @@ if (admin) {
       boundEmployeeId=access?employeeId:null;
       employees=[];banquets={};isRedDotMode=false;
       $('redDotToggleBtn').className='mode-btn off';
-      $('redDotToggleBtn').textContent='🔴 Поставити вихідний';
+      $('redDotToggleBtn').textContent='🗓️ Поставити вихідний';
       $('private-schedule').hidden=!access;
       $('viewer-export').hidden=!access || !viewerMode;
       $('redDotToggleBtn').hidden=viewerMode;
@@ -742,6 +742,9 @@ async function startWorker(){render();try{await ensureWorkerSession();}catch(err
 let lastRecoveryAt=0;
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&allowed&&!ready&&Date.now()-lastRecoveryAt>12000){lastRecoveryAt=Date.now();loadData();}});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'){const tools=$('admin-tools-panel');if(tools?.open){tools.open=false;tools.querySelector('summary')?.focus();}closeAll();}});
+function nameInitials(name) {
+  return Array.from(String(name || '').replace(/[^\p{L}\p{N}]/gu, '')).slice(0, 2).join('').toUpperCase();
+}
 function dayHeaderMarkup(day, dayIndex, thClass, duty, banquetLabel, clickHandler) {
   const parts = String(duty || '').trim().split(/\s+/);
   const dutyIcon = parts.shift() || '';
@@ -802,7 +805,7 @@ function dayHeaderMarkup(day, dayIndex, thClass, duty, banquetLabel, clickHandle
             const worksOnActiveDay = activeColDay && (emp.shifts.includes(activeColDay) || emp.shiftsFirst.includes(activeColDay) || emp.shiftsSecond.includes(activeColDay) || (emp.shiftsSoho||[]).includes(activeColDay) || (emp.shiftsSupra||[]).includes(activeColDay));
             
             return `<tr class="${isRowHighlighted ? 'highlight-row' : ''}">
-                <td onclick="showEmployeeInfo(event, ${safeId(emp.id)})" class="${worksOnActiveDay ? 'highlight-name' : ''}">${escapeHTML(emp.name)}</td>
+                <td onclick="showEmployeeInfo(event, ${safeId(emp.id)})" data-initials="${escapeHTML(nameInitials(emp.name))}" class="${worksOnActiveDay ? 'highlight-name' : ''}">${escapeHTML(emp.name)}</td>
                 ${Array.from({length:daysInMonth}, (_, i) => {
                     const day = i + 1;
                     const isWeekend = (new Date(year, month, day).getDay() % 6 === 0);
