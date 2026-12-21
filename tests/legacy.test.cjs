@@ -128,3 +128,15 @@ test('account menu action colors, alignment and equal spacing are defined withou
  assert.match(css,/#account-signed > #admin-link\s*\{\s*justify-content:\s*center/);
  assert.match(html,/aaa-interactions\.css\?v=20261213\.account-actions2/);
 });
+
+test('calendar today stays centered and schedule Bento column outline is continuous while weekends stay gray',()=>{
+ const css=fs.readFileSync(path.join(root,'assets/glass.css'),'utf8');
+ const viewer=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ assert.match(css,/\.personal-day\.is-today:not\(\.is-half-first\):not\(\.is-half-second\).*?\.personal-day-number/);
+ assert.match(css,/th\.current-day-th::after/);
+ assert.match(css,/td\.current-day-td::after/);
+ assert.match(css,/td\.current-day-td-bottom::after/);
+ assert.match(css,/\.weekend\s*\{\s*background:#e8ecf2 !important/);
+ assert.ok(!viewer.includes('class="hint-legend"'));
+ assert.ok(viewer.includes('glass.css?v=20261221.bento-schedule2'));
+});
