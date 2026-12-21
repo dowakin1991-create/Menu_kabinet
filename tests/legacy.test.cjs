@@ -136,6 +136,9 @@ test('calendar today stays centered and schedule Bento column outline is continu
  assert.match(css,/th\.current-day-th::after/);
  assert.match(css,/td\.current-day-td::after/);
  assert.match(css,/td\.current-day-td-bottom::after/);
+ assert.match(css,/inset:-5px 0/);
+ assert.match(css,/border-radius:14px 14px 0 0/);
+ assert.match(css,/border-radius:0 0 14px 14px/);
  const redesign=fs.readFileSync(path.join(root,'assets/redesign.css'),'utf8');
  const ui=fs.readFileSync(path.join(root,'js/legacy-ui.js'),'utf8');
  assert.match(redesign,/worker-tabs\s*\{[\s\S]*?border-radius:\s*20px/);
@@ -148,5 +151,5 @@ test('calendar today stays centered and schedule Bento column outline is continu
  assert.doesNotMatch(ui,/Дані актуальні/);
  assert.ok(!viewer.includes('class="hint-legend"'));
  assert.ok(viewer.includes('assets/redesign.css?v=20261221.redesign2'));
- assert.ok(viewer.includes('glass.css?v=20261221.bento-schedule2'));
+ assert.ok(viewer.includes('glass.css?v=20261221.today-outline1'));
 });
