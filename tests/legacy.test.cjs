@@ -77,7 +77,7 @@ test('compact event badges fit schedule cells and new-schedule dropdown is remov
  assert.match(ui,/await notifyTeamEvent\(month,oldType==='cleaning'\?'cancel-cleaning':'cancel-banquet'/);
  for(const html of [admin,viewer]) assert.ok(html.includes('event-labels.css?v=20261211.2'));
  assert.ok(admin.includes('js/legacy-ui.js?v=20261220.dutyicons1'));
- assert.ok(viewer.includes('js/legacy-ui.js?v=20261221.personal-calendar3'));
+ assert.ok(viewer.includes('js/legacy-ui.js?v=20261221.redesign1'));
  assert.match(css,/max-width:calc\(100% - 2px\)/);
  assert.match(css,/white-space:nowrap/);
 });
@@ -137,6 +137,7 @@ test('calendar today stays centered and schedule Bento column outline is continu
  assert.match(css,/td\.current-day-td::after/);
  assert.match(css,/td\.current-day-td-bottom::after/);
  assert.match(css,/\.weekend\s*\{\s*background:#e8ecf2 !important/);
- assert.ok(!viewer.includes('class="hint-legend"'));
+ assert.ok(viewer.includes('class="hint-legend"'));
+ assert.ok(viewer.includes('assets/redesign.css?v=20261221.redesign1'));
  assert.ok(viewer.includes('glass.css?v=20261221.bento-schedule2'));
 });
