@@ -100,6 +100,7 @@ function renderPersonalDashboard(){
     const isCabinetShift=full.has(day)||first.has(day)||second.has(day);
     const isFull=full.has(day);
     const isHalf=!isFull&&(first.has(day)||second.has(day));
+    const halfSide=first.has(day)?'first':second.has(day)?'second':null;
     const venue=soho.has(day)?'soho':supra.has(day)?'supra':null;
     const event=banquets[day];
     const isCleaning=!!event?.active&&event.type==='cleaning';
@@ -107,12 +108,11 @@ function renderPersonalDashboard(){
     const isToday=today.getFullYear()===year&&today.getMonth()===month&&today.getDate()===day;
     const stateClass=isCleaning?'is-cleaning':isPersonalBanquet?'is-banquet':venue?'is-'+venue:isFull?'is-full':isHalf?'is-half':'is-off';
     const cell=document.createElement('div');
-    cell.className='personal-day '+stateClass+(isToday?' is-today':'');
+    cell.className='personal-day '+stateClass+(isHalf?' is-half-'+halfSide:'')+(isToday?' is-today':'');
     const description=isCleaning?'генеральне прибирання для всіх':isPersonalBanquet?'бенкет у вашу зміну':venue==='soho'?'зміна SOHO':venue==='supra'?'зміна SUPRA':isFull?'повна зміна':isHalf?'половина зміни':'немає зміни';
     cell.setAttribute('aria-label',`${day} ${monthNames[month]}: ${description}${isToday?', сьогодні':''}`);
     const number=document.createElement('span');number.className='personal-day-number';number.textContent=String(day);cell.append(number);
-    if(isHalf){const half=document.createElement('span');half.className='personal-half-mark';half.textContent='½';cell.append(half);}
-    if(isToday){const label=document.createElement('span');label.className='personal-today-label';label.textContent='Сьогодні';cell.append(label);}
+    
     chart.append(cell);
   }
 }
