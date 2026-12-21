@@ -554,17 +554,24 @@ body:not(.personal-mode) #schedule-view #schedule th.current-day-th::after,
 body:not(.personal-mode) #schedule-view #schedule td.current-day-td::after {
   content:"";
   position:absolute;
-  inset:0;
+  inset:-5px 0;
   z-index:10;
+  box-sizing:border-box;
   border-left:3px solid #ef5350;
   border-right:3px solid #ef5350;
   pointer-events:none;
 }
+/* Extend each cell's side rails across the visual row gaps, so the
+   today marker reads as one outline rather than a stack of red segments. */
 body:not(.personal-mode) #schedule-view #schedule th.current-day-th::after {
+  inset:-5px 0 -5px;
   border-top:3px solid #ef5350;
+  border-radius:14px 14px 0 0;
 }
 body:not(.personal-mode) #schedule-view #schedule td.current-day-td-bottom::after {
+  inset:-5px 0 0;
   border-bottom:3px solid #ef5350;
+  border-radius:0 0 14px 14px;
 }
 body:not(.personal-mode) #schedule-view #schedule th.current-day-th .day-number {
   position:relative;
