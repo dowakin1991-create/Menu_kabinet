@@ -14,6 +14,13 @@ body[data-page="index"] {
   --k-gold-b: #f2c14e;
   --k-red: #ef5350;
   --k-shadow: 0 10px 28px rgba(20,66,80,.10), inset 0 1px 0 rgba(255,255,255,.9);
+  --k-r-outer: 22px;
+  --k-r-tile: 16px;
+  --k-gap: 6px;
+  --k-surface: #ffffff;
+  --k-tile: #f1f6f8;
+  --k-tile-weekend: #e4e9ee;
+  --k-name: #e9f1f3;
   --k-full: #14727a;
   --k-first: #3b5bdb;
   --k-second: #7c3aed;
@@ -26,6 +33,10 @@ body[data-page="index"] {
     --k-text: #eef5f8;
     --k-muted: #a9bcc6;
     --k-shadow: 0 12px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06);
+    --k-surface: #1b2830;
+    --k-tile: #243540;
+    --k-tile-weekend: #1e2d37;
+    --k-name: #2a3d49;
     --k-full: #5cd0c6;
     --k-first: #8da2ff;
     --k-second: #b794f6;
@@ -38,7 +49,7 @@ body[data-page="index"] header {
   align-items: center;
   gap: 10px;
   padding: 12px 14px;
-  border-radius: 24px;
+  border-radius: var(--k-r-outer);
   background: var(--k-card-soft);
   box-shadow: var(--k-shadow);
 }
@@ -115,7 +126,7 @@ body[data-page="index"] #connection-status[hidden] { display: none; }
 
 /* ---------- Картка профілю ---------- */
 body[data-page="index"] #account-panel:not(.auth-gate) {
-  border-radius: 24px;
+  border-radius: var(--k-r-outer);
   background: var(--k-card-soft);
   box-shadow: var(--k-shadow);
   margin: 0 0 12px;
@@ -168,7 +179,7 @@ body[data-page="index"] .worker-tabs button[aria-pressed="true"] {
 body[data-page="index"]:not(.personal-mode) #schedule-view .mode-btn {
   min-height: 56px;
   margin: 0 0 14px;
-  border-radius: 20px;
+  border-radius: var(--k-r-outer);
   font-size: 1.08rem;
   font-weight: 800;
   letter-spacing: -.005em;
@@ -181,82 +192,103 @@ body[data-page="index"]:not(.personal-mode) #schedule-view .mode-btn.off {
 }
 body[data-page="index"]:not(.personal-mode) #schedule-view .mode-btn.on { background: linear-gradient(180deg, #e0453f, #bd2d28); border-color: #a6231f; }
 
-/* ---------- Таблиця графіка ---------- */
+/* ---------- Таблиця графіка: bento-плитки ---------- */
 body[data-page="index"]:not(.personal-mode) #schedule-view .table-wrapper {
-  background: var(--k-card);
+  background: var(--k-surface);
   border: 1px solid var(--k-line);
-  border-radius: 26px;
+  border-radius: var(--k-r-outer);
   box-shadow: var(--k-shadow);
+  padding: 0;
   overflow-x: auto;
 }
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule { min-width: 0; width: max-content; min-width: 100%; background: transparent; }
+body[data-page="index"]:not(.personal-mode) #schedule-view #schedule {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: var(--k-gap);
+  background: transparent;
+}
 body[data-page="index"]:not(.personal-mode) #schedule-view #schedule th,
 body[data-page="index"]:not(.personal-mode) #schedule-view #schedule td {
-  border: 0;
-  border-right: 1px solid var(--k-line);
-  border-bottom: 1px solid var(--k-line);
+  border: 0 !important;
   box-shadow: none;
+  border-radius: var(--k-r-tile);
+  padding: 0;
+  background-clip: padding-box;
 }
-/* Заголовки днів — окремі кольорові картки */
 body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th {
   background: transparent !important;
   color: #fff;
-  padding: 8px 3px 7px;
-  height: auto !important;
-  min-width: 56px;
-  border-top: 0 !important;
-  border-bottom: 1px solid var(--k-line);
+  height: 1px !important; /* щоб картки дня стали однакової висоти */
+  min-width: 54px;
+  vertical-align: top;
 }
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th:not(:first-child) { border-left: 0 !important; }
+
+/* Заголовки днів — кольорові плитки */
 body[data-page="index"]:not(.personal-mode) #schedule-view #schedule .schedule-day-header {
-  min-height: 96px;
+  display: grid;
+  grid-template-rows: auto auto 34px auto;
+  row-gap: 3px;
+  align-content: center;
+  justify-items: center;
+  height: 100%;
+  min-height: 92px;
   padding: 9px 2px 8px;
-  border-radius: 16px;
+  border-radius: var(--k-r-tile);
   background: linear-gradient(165deg, var(--k-teal-a), var(--k-teal-b));
-  box-shadow: 0 4px 10px rgba(13,129,118,.25), inset 0 1px 0 rgba(255,255,255,.28);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28);
   color: #fff;
 }
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule .schedule-day-header { grid-template-rows: auto auto 30px auto auto; row-gap: 3px; }
 body[data-page="index"]:not(.personal-mode) #schedule-view #schedule .schedule-day-number { font-size: 1.25rem; line-height: 1.15; font-weight: 850; }
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule .schedule-day-name { font-size: .7rem; font-weight: 500; opacity: .85; }
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule .schedule-day-header .schedule-duty-icon { height: 28px !important; min-height: 28px !important; transform: none; }
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule .schedule-day-header .schedule-duty-icon img { width: 28px !important; height: 28px !important; filter: drop-shadow(0 1px 2px rgba(0,0,0,.3)); }
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule .schedule-day-header .duty-text { color: #fff; font-size: .62rem; font-weight: 800; letter-spacing: .1px; }
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th.weekend .schedule-day-header {
-  background: linear-gradient(165deg, var(--k-gray-a), var(--k-gray-b));
-  box-shadow: 0 4px 10px rgba(80,90,100,.2), inset 0 1px 0 rgba(255,255,255,.3);
+body[data-page="index"]:not(.personal-mode) #schedule-view #schedule .schedule-day-name { font-size: .7rem; font-weight: 500; opacity: .88; }
+body[data-page="index"]:not(.personal-mode) #schedule-view #schedule .schedule-day-header .schedule-duty-icon { height: 34px !important; min-height: 34px !important; transform: none; }
+body[data-page="index"]:not(.personal-mode) #schedule-view #schedule .schedule-day-header .schedule-duty-icon img { width: 32px !important; height: 32px !important; filter: drop-shadow(0 1px 2px rgba(0,0,0,.3)); }
+/* Підписи обладнання приховано візуально, для скрінрідерів лишаються */
+body[data-page="index"]:not(.personal-mode) #schedule-view #schedule .schedule-day-header .duty-text {
+  position: absolute !important;
+  width: 1px; height: 1px; min-height: 0;
+  margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0,0,0,0);
+  white-space: nowrap; border: 0;
 }
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th.banquet-th .schedule-day-header {
-  background: linear-gradient(165deg, var(--k-gold-a), var(--k-gold-b));
-  box-shadow: 0 4px 10px rgba(227,164,42,.35), inset 0 1px 0 rgba(255,255,255,.4);
-}
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th.cleaning-th .schedule-day-header {
-  background: var(--cleaning-head, linear-gradient(135deg,#c90070,#ff1493));
-}
+body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th.weekend .schedule-day-header { background: linear-gradient(165deg, var(--k-gray-a), var(--k-gray-b)); }
+body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th.banquet-th .schedule-day-header { background: linear-gradient(165deg, var(--k-gold-a), var(--k-gold-b)); }
+body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th.cleaning-th .schedule-day-header { background: var(--cleaning-head, linear-gradient(135deg,#c90070,#ff1493)); }
 body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th.highlight-col .schedule-day-header { outline: 3px solid #2ecc71; outline-offset: -1px; }
+body[data-page="index"]:not(.personal-mode) #schedule-view #schedule .schedule-event-slot { min-height: 0; }
+body[data-page="index"]:not(.personal-mode) #schedule-view #schedule .schedule-event-slot:empty { display: none; }
 body[data-page="index"]:not(.personal-mode) #schedule-view #schedule .schedule-event-slot .banquet-label,
 body[data-page="index"]:not(.personal-mode) #schedule-view #schedule .schedule-event-slot .cleaning-label {
-  display: inline-block;
-  width: auto;
-  padding: 2px 6px;
-  border-radius: 999px;
-  background: #fff3d6;
-  color: #a85a05;
-  font-size: .55rem;
-  font-weight: 900;
+  display: inline-block; width: auto;
+  padding: 2px 7px; border-radius: 999px;
+  background: #fff3d6; color: #a85a05;
+  font-size: .55rem; font-weight: 900;
   box-shadow: 0 1px 3px rgba(0,0,0,.18);
 }
 body[data-page="index"]:not(.personal-mode) #schedule-view #schedule .schedule-event-slot .cleaning-label { background: #ffe3f1; color: #a4005a; }
 
-/* Кутова клітинка «Ім'я» */
+/* Плитки змін */
+body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td {
+  height: 56px;
+  background-color: var(--k-tile) !important;
+  color: var(--k-text);
+  text-align: center;
+}
+body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td.weekend { background-color: var(--k-tile-weekend) !important; }
+body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td.banquet-td { background-color: rgba(242,193,78,.26) !important; }
+body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td.cleaning-td { background-color: rgba(230,0,126,.14) !important; }
+body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td.highlight-col { background-color: rgba(46,204,113,.24) !important; }
+body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody tr.highlight-row td { background-color: rgba(52,152,219,.22) !important; }
+
+/* Імена: найвищий шар і найбільший шрифт */
 body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th:first-child {
-  position: sticky; left: 0; z-index: 6;
-  min-width: 138px; width: 138px; max-width: 138px;
-  background: var(--k-card) !important;
+  position: sticky; left: 0; z-index: 40;
+  min-width: 142px; width: 142px; max-width: 142px;
+  background: var(--k-surface) !important;
+  box-shadow: 0 0 0 var(--k-gap) var(--k-surface);
   color: var(--k-text) !important;
   font-size: .95rem; font-weight: 800;
   text-align: center;
-  border-left: 0 !important;
 }
 body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th:first-child::before {
   content: "";
@@ -265,46 +297,26 @@ body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th:fi
   margin: 0 auto 5px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 24' fill='none' stroke='%2332434f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='7' r='4.5'/%3E%3Cpath d='M2.5 21c0-4.5 3.8-7.5 8.5-7.5s8.5 3 8.5 7.5'/%3E%3Cpath d='M19 3.2a4.5 4.5 0 0 1 0 8.6M22.5 14c2.8.9 5 3.2 5 7'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-@media (prefers-color-scheme: dark) {
-  body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th:first-child::before { filter: invert(1) brightness(1.4); }
-}
-
-/* Рядки */
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td {
-  height: 54px;
-  background-color: transparent !important;
-  color: var(--k-text);
-}
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody tr:last-child td { border-bottom: 0; }
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td:last-child,
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th:last-child { border-right: 0; }
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td.weekend { background-color: rgba(120,138,152,.10) !important; }
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td.banquet-td { background-color: rgba(242,193,78,.18) !important; }
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td.cleaning-td { background-color: rgba(230,0,126,.10) !important; }
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td.highlight-col { background-color: rgba(46,204,113,.18) !important; }
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody tr.highlight-row td { background-color: rgba(52,152,219,.16) !important; }
-
-/* Ім'я з аватаркою */
 body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td:first-child {
-  position: sticky; left: 0; z-index: 5;
-  min-width: 138px; width: 138px; max-width: 138px;
-  padding: 0 10px 0 10px;
-  background-color: var(--k-card) !important;
+  position: sticky; left: 0; z-index: 30;
+  min-width: 142px; width: 142px; max-width: 142px;
+  padding: 0 12px;
+  background-color: var(--k-name) !important;
+  box-shadow: 0 0 0 var(--k-gap) var(--k-surface);
   color: var(--k-text);
-  font-size: 1.02rem;
-  font-weight: 700;
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -.005em;
   text-align: left;
-  border-left: 0 !important;
-  border-right: 1px solid var(--k-line);
 }
 body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td:first-child::before {
   content: attr(data-initials);
   display: inline-grid;
   place-items: center;
-  width: 32px; height: 32px;
+  width: 34px; height: 34px;
   margin-right: 9px;
   border-radius: 50%;
-  background: #e5ecf0;
+  background: var(--k-surface);
   color: #5b6b78;
   font-size: 11px;
   font-weight: 750;
@@ -312,18 +324,18 @@ body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td:fi
   vertical-align: middle;
 }
 body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td:first-child.highlight-name {
-  background-color: #d9f5e5 !important;
-  box-shadow: inset 4px 0 0 #2ecc71;
+  background-color: #cdf0dc !important;
+  box-shadow: inset 4px 0 0 #2ecc71, 0 0 0 var(--k-gap) var(--k-surface);
 }
 body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody tr.highlight-row td:first-child {
-  background-color: #d6eaf9 !important;
-  box-shadow: inset 4px 0 0 #3498db;
+  background-color: #cbe4f7 !important;
+  box-shadow: inset 4px 0 0 #3498db, 0 0 0 var(--k-gap) var(--k-surface);
 }
 @media (prefers-color-scheme: dark) {
-  body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td:first-child::before { background: #2b3c46; color: #b6c8d2; }
+  body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th:first-child::before { filter: invert(1) brightness(1.4); }
+  body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td:first-child::before { color: #b6c8d2; }
   body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td:first-child.highlight-name { background-color: #1d5233 !important; }
   body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody tr.highlight-row td:first-child { background-color: #1f4766 !important; }
-  body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td.weekend { background-color: rgba(255,255,255,.05) !important; }
 }
 
 /* Позначки змін */
@@ -334,36 +346,21 @@ body[data-page="index"]:not(.personal-mode) #schedule-view #schedule .shift-soho
 body[data-page="index"]:not(.personal-mode) #schedule-view #schedule .shift-supra { border-radius: 6px; padding: 5px 7px; }
 body[data-page="index"]:not(.personal-mode) #schedule-view #schedule .unavailable { color: var(--k-red); }
 
-/* Сьогодні — червона заокруглена рамка навколо всього стовпця */
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th.current-day-th,
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td.current-day-td {
-  border-left: 0 !important;
-  border-right: 0 !important;
-  border-top: 0 !important;
-}
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td.current-day-td-bottom { border-bottom: 0 !important; }
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th.current-day-th { background: rgba(239,83,80,.07) !important; }
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td.current-day-td { background-color: rgba(239,83,80,.09) !important; }
+/* Сьогодні: червоне кільце навколо кожної плитки стовпця */
 body[data-page="index"]:not(.personal-mode) #schedule-view #schedule th.current-day-th::after,
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule td.current-day-td::after {
-  border-left: 2.5px solid var(--k-red);
-  border-right: 2.5px solid var(--k-red);
-}
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule th.current-day-th::after {
-  border-top: 2.5px solid var(--k-red);
-  border-radius: 18px 18px 0 0;
-}
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule td.current-day-td-bottom::after {
-  border-bottom: 2.5px solid var(--k-red);
-  border-radius: 0 0 18px 18px;
+body[data-page="index"]:not(.personal-mode) #schedule-view #schedule td.current-day-td::after { display: none !important; }
+body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th.current-day-th { box-shadow: none !important; }
+body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th.current-day-th .schedule-day-header { box-shadow: 0 0 0 3px var(--k-red), inset 0 1px 0 rgba(255,255,255,.28); }
+body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td.current-day-td {
+  background-color: rgba(239,83,80,.16) !important;
+  box-shadow: inset 0 0 0 2.5px var(--k-red) !important;
 }
 
-/* ---------- Підказка і легенда ---------- */
+/* ---------- Підказка ---------- */
 body[data-page="index"]:not(.personal-mode) #schedule-view .hint-text {
   margin-top: 14px;
-  padding: 14px 14px 16px;
-  gap: 12px;
-  border-radius: 22px;
+  padding: 14px;
+  border-radius: var(--k-r-outer);
   background: var(--k-card-soft);
   border: 1px solid var(--k-line);
   box-shadow: var(--k-shadow);
@@ -371,56 +368,18 @@ body[data-page="index"]:not(.personal-mode) #schedule-view .hint-text {
   font-size: .95rem;
   line-height: 1.45;
 }
-body[data-page="index"]:not(.personal-mode) #schedule-view .hint-legend { display: flex !important; justify-content: center; gap: 8px; }
-body[data-page="index"]:not(.personal-mode) #schedule-view .legend-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 12px;
-  border-radius: 999px;
-  font-size: .86rem;
-  font-weight: 650;
-  color: var(--k-text);
-  background: rgba(20,114,122,.12);
-}
-body[data-page="index"]:not(.personal-mode) #schedule-view .legend-chip .shift-icon { width: 17px; height: 17px; }
-body[data-page="index"] .legend-full { background: rgba(20,114,122,.13); }
-body[data-page="index"] .legend-first { background: rgba(59,91,219,.12); }
-body[data-page="index"] .legend-second { background: rgba(124,58,237,.12); }
-body[data-page="index"] .legend-first .shift-icon { background-color: var(--k-first); }
-body[data-page="index"] .legend-second .shift-icon { background-color: var(--k-second); }
-body[data-page="index"] .legend-full .shift-icon { background-color: var(--k-full); }
-body[data-page="index"] .legend-soho,
-body[data-page="index"] .legend-supra { background: rgba(120,138,152,.12); }
-body[data-page="index"]:not(.personal-mode) #schedule-view .legend-chip .shift-soho,
-body[data-page="index"]:not(.personal-mode) #schedule-view .legend-chip .shift-supra { border-radius: 6px; padding: 4px 6px; font-size: 9px; }
-
-@media (max-width: 380px) {
-  body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th:first-child,
-  body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td:first-child { min-width: 116px; width: 116px; max-width: 116px; }
-  body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td:first-child::before { width: 28px; height: 28px; margin-right: 7px; }
-}
-
-/* Прибрати застарілі рамки бенкету/прибирання та «плитки» біля імен */
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th.banquet-th,
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th.cleaning-th,
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th.event-day-th {
-  border-top: 0 !important; border-left: 0 !important; border-right: 1px solid var(--k-line) !important;
-}
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td.banquet-td,
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td.cleaning-td {
-  border-left: 0 !important; border-right: 1px solid var(--k-line) !important;
-}
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td:first-child,
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th:first-child { border-radius: 0; box-shadow: none; }
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th:first-child { border-top-left-radius: 25px; }
-body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody tr:last-child td:first-child { border-bottom-left-radius: 25px; }
+body[data-page="index"]:not(.personal-mode) #schedule-view .hint-legend { display: none !important; }
 
 /* Кнопка вихідного: перекрити старі правила за id */
-body[data-page="index"]:not(.personal-mode) #schedule-view #redDotToggleBtn { min-height: 56px; border-radius: 20px; font-size: 1.08rem; font-weight: 800; }
+body[data-page="index"]:not(.personal-mode) #schedule-view #redDotToggleBtn { min-height: 56px; border-radius: var(--k-r-outer); font-size: 1.08rem; font-weight: 800; }
 body[data-page="index"]:not(.personal-mode) #schedule-view #redDotToggleBtn.off {
   background: var(--k-card-soft);
   color: var(--k-text);
   border: 1px solid var(--k-line);
   box-shadow: var(--k-shadow);
+}
+@media (max-width: 380px) {
+  body[data-page="index"]:not(.personal-mode) #schedule-view #schedule thead th:first-child,
+  body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td:first-child { min-width: 120px; width: 120px; max-width: 120px; font-size: 1.02rem; }
+  body[data-page="index"]:not(.personal-mode) #schedule-view #schedule tbody td:first-child::before { width: 28px; height: 28px; margin-right: 7px; }
 }

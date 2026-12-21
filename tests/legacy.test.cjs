@@ -137,7 +137,7 @@ test('calendar today stays centered and schedule Bento column outline is continu
  assert.match(css,/td\.current-day-td::after/);
  assert.match(css,/td\.current-day-td-bottom::after/);
  assert.match(css,/\.weekend\s*\{\s*background:#e8ecf2 !important/);
- assert.ok(viewer.includes('class="hint-legend"'));
- assert.ok(viewer.includes('assets/redesign.css?v=20261221.redesign1'));
+ assert.ok(!viewer.includes('class="hint-legend"'));
+ assert.ok(viewer.includes('assets/redesign.css?v=20261221.redesign2'));
  assert.ok(viewer.includes('glass.css?v=20261221.bento-schedule2'));
 });
