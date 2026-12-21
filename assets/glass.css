@@ -324,3 +324,128 @@ body.personal-mode .legend-dot.is-banquet { background:#e6ad2c; }
 body.personal-mode .legend-dot.is-cleaning { background:#e9a0c4; }
 body.personal-mode .month-selector { display:flex !important; }
 body.personal-mode #month-label-profile { display:none; }
+
+
+/* Personal calendar: half shifts fill only the matching side; no text badge. */
+body.personal-mode .personal-day.is-half-first {
+  background:linear-gradient(90deg,#087b88 0 50%,#e8edf5 50% 100%) !important;
+}
+body.personal-mode .personal-day.is-half-second {
+  background:linear-gradient(90deg,#e8edf5 0 50%,#087b88 50% 100%) !important;
+}
+body.personal-mode .personal-day.is-half-first .personal-day-number {
+  left:25%; right:auto; top:50%; transform:translate(-50%,-50%); color:#fff;
+}
+body.personal-mode .personal-day.is-half-second .personal-day-number {
+  left:75%; right:auto; top:50%; transform:translate(-50%,-50%); color:#fff;
+}
+body.personal-mode .personal-day.is-today .personal-day-number { transform:translate(-50%,-50%); }
+body.personal-mode .personal-day.is-half-first.is-today .personal-day-number { transform:translate(-50%,-50%); }
+body.personal-mode .personal-day.is-half-second.is-today .personal-day-number { transform:translate(-50%,-50%); }
+body.personal-mode .personal-today-label,
+body.personal-mode .personal-legend { display:none !important; }
+
+/* Bento treatment for the employee schedule, matching My Cabinet cards. */
+body:not(.personal-mode) #schedule-view {
+  display:grid;
+  gap:14px;
+}
+body:not(.personal-mode) #schedule-view .table-wrapper {
+  padding:10px;
+  border:1.5px solid rgba(177,187,211,.72);
+  border-radius:24px;
+  background:rgba(255,255,255,.88);
+  box-shadow:0 12px 32px rgba(35,62,91,.07),inset 0 1px 0 rgba(255,255,255,.9);
+  overflow:auto;
+  -webkit-overflow-scrolling:touch;
+}
+body:not(.personal-mode) #schedule-view #schedule {
+  min-width:980px;
+  border-collapse:separate;
+  border-spacing:3px;
+  background:transparent;
+}
+body:not(.personal-mode) #schedule-view #schedule th,
+body:not(.personal-mode) #schedule-view #schedule td {
+  height:54px;
+  border:0;
+  border-radius:11px;
+  overflow:hidden;
+  background-clip:padding-box;
+}
+body:not(.personal-mode) #schedule-view #schedule th {
+  background:linear-gradient(145deg,#167b83,#245d70);
+  color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2);
+}
+body:not(.personal-mode) #schedule-view #schedule th:first-child {
+  background:linear-gradient(145deg,#167b83,#245d70);
+  border-radius:13px;
+}
+body:not(.personal-mode) #schedule-view #schedule td:first-child {
+  background:rgba(235,240,248,.96);
+  color:#17233e;
+  font-weight:750;
+  border-radius:12px;
+}
+body:not(.personal-mode) #schedule-view #schedule td:not(:first-child) {
+  background-color:#f0f2f7;
+}
+body:not(.personal-mode) #schedule-view #schedule .weekend {
+  background-color:#e7eaf1 !important;
+}
+body:not(.personal-mode) #schedule-view #schedule .current-day-td {
+  box-shadow:inset 0 0 0 2px #ef777b !important;
+}
+body:not(.personal-mode) #schedule-view #schedule th.current-day-th {
+  box-shadow:inset 0 0 0 2px #ff9a9d !important;
+}
+body:not(.personal-mode) #schedule-view #redDotToggleBtn,
+body:not(.personal-mode) #schedule-view .viewer-export button {
+  min-height:50px;
+  border:1px solid rgba(177,187,211,.72);
+  border-radius:16px;
+  background:rgba(255,255,255,.88);
+  color:#17233e;
+  box-shadow:0 8px 22px rgba(35,62,91,.06),inset 0 1px 0 rgba(255,255,255,.9);
+}
+body:not(.personal-mode) #schedule-view #redDotToggleBtn.on {
+  background:linear-gradient(135deg,#e34b52,#bd3542);
+  color:#fff;
+  border-color:#bd3542;
+}
+body:not(.personal-mode) #schedule-view .hint-text {
+  margin:0;
+  padding:13px 16px;
+  border:1px solid rgba(177,187,211,.65);
+  border-radius:18px;
+  background:rgba(255,255,255,.72);
+  color:#53617a;
+}
+body:not(.personal-mode) #schedule-view .hint-legend { gap:12px 18px; }
+@media (prefers-color-scheme:dark) {
+  body:not(.personal-mode) #schedule-view .table-wrapper,
+  body:not(.personal-mode) #schedule-view #redDotToggleBtn,
+  body:not(.personal-mode) #schedule-view .viewer-export button,
+  body:not(.personal-mode) #schedule-view .hint-text {
+    background:rgba(30,36,50,.92);
+    border-color:rgba(110,126,155,.38);
+    color:#e7edf8;
+  }
+  body:not(.personal-mode) #schedule-view #schedule td:first-child {
+    background:rgba(43,52,70,.98);
+    color:#edf2fb;
+  }
+  body:not(.personal-mode) #schedule-view #schedule td:not(:first-child) {
+    background-color:#30394b;
+  }
+  body:not(.personal-mode) #schedule-view #schedule .weekend {
+    background-color:#252d3d !important;
+  }
+}
+@media (max-width:600px) {
+  body:not(.personal-mode) #schedule-view .table-wrapper { padding:6px; border-radius:19px; }
+  body:not(.personal-mode) #schedule-view #schedule { min-width:940px; border-spacing:2px; }
+  body:not(.personal-mode) #schedule-view #schedule th,
+  body:not(.personal-mode) #schedule-view #schedule td { height:49px; border-radius:9px; }
+}
