@@ -305,3 +305,22 @@ body.personal-mode header .nav-btn {
   background:rgba(255,255,255,.76) !important;
   border:1px solid rgba(177,187,211,.8) !important;
 }
+
+
+/* Personal calendar: distinct venue/event semantics; TODAY is a fixed-size frame. */
+body.personal-mode .personal-day.is-soho { background:#e34b52 !important; color:#fff !important; font-weight:800; }
+body.personal-mode .personal-day.is-supra { background:#4aa9e8 !important; color:#fff !important; font-weight:800; }
+body.personal-mode .personal-day.is-banquet { background:#e6ad2c !important; color:#60420b !important; font-weight:800; }
+body.personal-mode .personal-day.is-cleaning { background:#e9a0c4 !important; color:#612443 !important; font-weight:800; }
+body.personal-mode .personal-day.is-today {
+  box-shadow:inset 0 0 0 3px #ef777b,0 5px 14px rgba(225,89,99,.18) !important;
+  outline:none !important;
+  box-sizing:border-box;
+}
+body.personal-mode .personal-day.is-today .personal-day-number { transform:translateY(-5px); }
+body.personal-mode .legend-dot.is-soho { background:#e34b52; }
+body.personal-mode .legend-dot.is-supra { background:#4aa9e8; }
+body.personal-mode .legend-dot.is-banquet { background:#e6ad2c; }
+body.personal-mode .legend-dot.is-cleaning { background:#e9a0c4; }
+body.personal-mode .month-selector { display:flex !important; }
+body.personal-mode #month-label-profile { display:none; }
