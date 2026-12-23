@@ -77,7 +77,7 @@ test('compact event badges fit schedule cells and new-schedule dropdown is remov
  assert.match(ui,/await notifyTeamEvent\(month,oldType==='cleaning'\?'cancel-cleaning':'cancel-banquet'/);
  for(const html of [admin,viewer]) assert.ok(html.includes('event-labels.css?v=20261211.2'));
  assert.ok(admin.includes('js/legacy-ui.js?v=20261220.dutyicons1'));
- assert.ok(viewer.includes('js/legacy-ui.js?v=20261221.adaptive-viewport1'));
+ assert.ok(viewer.includes('js/legacy-ui.js?v=20261223.personal-day-details1'));
  assert.match(css,/max-width:calc\(100% - 2px\)/);
  assert.match(css,/white-space:nowrap/);
 });
@@ -162,4 +162,19 @@ test('adaptive schedule layout fills the visible mobile viewport without touchin
  assert.equal(fit({availableHeight:360,headerHeight:70,rowCount:20,rowGap:6,minRowHeight:31}),31);
  assert.match(fs.readFileSync(path.join(root,'assets/redesign.css'),'utf8'),/\.table-wrapper\.schedule-viewport-fit[\s\S]*?overflow-y:\s*auto/);
  assert.match(fs.readFileSync(path.join(root,'js/legacy-ui.js'),'utf8'),/initScheduleLayout\(\)/);
+});
+
+
+test('personal calendar days open a separate details dialog with coworker and banquet receipt data',()=>{
+ const ui=fs.readFileSync(path.join(root,'js/legacy-ui.js'),'utf8');
+ const css=fs.readFileSync(path.join(root,'assets/redesign.css'),'utf8');
+ const viewer=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ assert.match(ui,/openPersonalDayDetails\(day,employee,year,month,cell\)/);
+ assert.match(ui,/personal-day-dialog-title/);
+ assert.match(ui,/Працюєш разом/);
+ assert.match(ui,/readReceipt\(monthId\(date\), id\)/);
+ assert.match(ui,/personalDayDialogTicket/);
+ assert.match(css,/backdrop-filter:blur\(13px\)/);
+ assert.match(css,/\.personal-day-dialog-close/);
+ assert.match(viewer,/js\/legacy-ui\.js\?v=20261223\.personal-day-details1/);
 });
