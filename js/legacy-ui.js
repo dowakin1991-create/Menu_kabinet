@@ -68,8 +68,170 @@ function focusNotificationDay(day,endDay=day,days=null) {
   clearTimeout(notificationFocusTimer);
   notificationFocusTimer=setTimeout(()=>nodes.forEach(node=>node.classList.remove('notification-focus')),4200);
 }
-window.showScheduleView=()=>{if($('schedule-view'))$('schedule-view').hidden=false;if($('personal-view'))$('personal-view').hidden=true;$('schedule-tab')?.setAttribute('aria-pressed','true');$('personal-tab')?.setAttribute('aria-pressed','false');document.body.classList.remove('personal-mode');};
+window.showScheduleView=()=>{closePersonalDayDialog();if($('schedule-view'))$('schedule-view').hidden=false;if($('personal-view'))$('personal-view').hidden=true;$('schedule-tab')?.setAttribute('aria-pressed','true');$('personal-tab')?.setAttribute('aria-pressed','false');document.body.classList.remove('personal-mode');};
 window.showPersonalView=()=>{if($('schedule-view'))$('schedule-view').hidden=true;if($('personal-view'))$('personal-view').hidden=false;$('schedule-tab')?.setAttribute('aria-pressed','false');$('personal-tab')?.setAttribute('aria-pressed','true');document.body.classList.add('personal-mode');renderPersonalDashboard();};
+
+let personalDayDialogReturnFocus = null;
+let personalDayDialogTicket = 0;
+function ensurePersonalDayDialog() {
+  let overlay = $('personal-day-dialog');
+  if (overlay) return overlay;
+  overlay = document.createElement('div');
+  overlay.id = 'personal-day-dialog';
+  overlay.className = 'personal-day-dialog-overlay';
+  overlay.hidden = true;
+  overlay.innerHTML = '<section class="personal-day-dialog" role="dialog" aria-modal="true" aria-labelledby="personal-day-dialog-title"><button class="personal-day-dialog-close" type="button" aria-label="Закрити вікно">×</button><div class="personal-day-dialog-kicker">МІЙ ГРАФІК</div><h2 id="personal-day-dialog-title"></h2><div class="personal-day-dialog-content"></div></section>';
+  document.body.append(overlay);
+  overlay.addEventListener('click', event => {
+    if (event.target === overlay || event.target.closest('.personal-day-dialog-close')) closePersonalDayDialog();
+  });
+  return overlay;
+}
+function closePersonalDayDialog() {
+  const overlay = $('personal-day-dialog');
+  if (!overlay || overlay.hidden) return;
+  overlay.hidden = true;
+  personalDayDialogTicket++;
+  document.body.classList.remove('personal-day-dialog-open');
+  personalDayDialogReturnFocus?.focus?.();
+  personalDayDialogReturnFocus = null;
+}
+function appendPersonalDayCard(container, title, className = '') {
+  const card = document.createElement('section');
+  card.className = 'personal-day-detail-card' + (className ? ' ' + className : '');
+  const heading = document.createElement('h3');
+  heading.textContent = title;
+  card.append(heading);
+  container.append(card);
+  return card;
+}
+function openPersonalDayDetails(day, employee, year, month, trigger) {
+  if (!employee || !ready) return;
+  const overlay = ensurePersonalDayDialog();
+  const dialog = overlay.querySelector('.personal-day-dialog');
+  const content = overlay.querySelector('.personal-day-dialog-content');
+  const ticket = ++personalDayDialogTicket;
+  personalDayDialogReturnFocus = trigger || document.activeElement;
+  content.replaceChildren();
+  const date = new Date(year, month, day);
+  const monthName = monthNames[month].toLocaleLowerCase('uk-UA');
+  $('personal-day-dialog-title').textContent = day + ' ' + monthName + ' ' + year;
+  const hasFull = (employee.shifts || []).includes(day);
+  const hasFirst = (employee.shiftsFirst || []).includes(day);
+  const hasSecond = (employee.shiftsSecond || []).includes(day);
+  const hasCabinetShift = hasFull || hasFirst || hasSecond;
+  const isSoho = (employee.shiftsSoho || []).includes(day);
+  const isSupra = (employee.shiftsSupra || []).includes(day);
+  const event = banquets[day]?.active ? banquets[day] : null;
+  const status = appendPersonalDayCard(content, 'Твій день', hasCabinetShift ? 'is-working' : isSoho || isSupra ? 'is-venue' : 'is-day-off');
+  const statusText = document.createElement('p');
+  statusText.className = 'personal-day-detail-status';
+  if (hasCabinetShift) statusText.textContent = hasFull || (hasFirst && hasSecond) ? 'Робоча зміна' : hasFirst ? 'Робоча зміна · перша половина' : 'Робоча зміна · друга половина';
+  else if (isSoho) statusText.textContent = 'Зміна в SOHO';
+  else if (isSupra) statusText.textContent = 'Зміна в SUPRA';
+  else statusText.textContent = 'Вихідний';
+  status.append(statusText);
+  if (hasCabinetShift) {
+    const coworkers = employees.filter(candidate => {
+      if (String(candidate.id) === String(employee.id)) return false;
+      const full = (candidate.shifts || []).includes(day);
+      const first = (candidate.shiftsFirst || []).includes(day);
+      const second = (candidate.shiftsSecond || []).includes(day);
+      if (hasFull || (hasFirst && hasSecond)) return full || first || second;
+      if (hasFirst) return full || first;
+      if (hasSecond) return full || second;
+      return false;
+    });
+    const team = appendPersonalDayCard(content, 'Працюєш разом');
+    if (coworkers.length) {
+      const list = document.createElement('ul');
+      list.className = 'personal-day-coworkers';
+      coworkers.forEach(candidate => {
+        const item = document.createElement('li');
+        item.textContent = candidate.name;
+        list.append(item);
+      });
+      team.append(list);
+    } else {
+      const empty = document.createElement('p');
+      empty.className = 'personal-day-detail-muted';
+      empty.textContent = 'Інших працівників на цю зміну не вказано.';
+      team.append(empty);
+    }
+  }
+  if (event?.type === 'cleaning') {
+    const cleaning = appendPersonalDayCard(content, 'Подія дня', 'is-cleaning');
+    const message = document.createElement('p');
+    message.className = 'personal-day-detail-status';
+    message.textContent = 'Генеральне прибирання';
+    cleaning.append(message);
+  } else if (event && hasCabinetShift) {
+    const banquetCard = appendPersonalDayCard(content, 'Бенкет', 'is-banquet');
+    const details = [event.time && 'Початок: ' + event.time, event.guests && 'Гостей: ' + event.guests, event.note].filter(Boolean);
+    if (details.length) {
+      const note = document.createElement('p');
+      note.className = 'personal-day-detail-muted';
+      note.textContent = details.join(' · ');
+      banquetCard.append(note);
+    }
+    const photos = document.createElement('div');
+    photos.className = 'personal-day-receipts';
+    banquetCard.append(photos);
+    const receiptIds = Array.isArray(event.receiptIds) ? event.receiptIds : [];
+    if (receiptIds.length) receiptIds.forEach((id, index) => {
+      const placeholder = document.createElement('div');
+      placeholder.className = 'personal-day-receipt-placeholder';
+      placeholder.textContent = 'Завантаження чеку ' + (index + 1) + '…';
+      photos.append(placeholder);
+      readReceipt(monthId(date), id).then(source => {
+        if (ticket !== personalDayDialogTicket || !overlay.isConnected) return;
+        if (typeof source !== 'string' || !/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(source)) throw new Error('Invalid receipt');
+        const image = document.createElement('img');
+        image.src = source;
+        image.alt = 'Фото чеку ' + (index + 1);
+        image.loading = 'lazy';
+        image.className = 'personal-day-receipt-image';
+        placeholder.replaceWith(image);
+      }).catch(() => {
+        if (ticket !== personalDayDialogTicket || !overlay.isConnected) return;
+        placeholder.textContent = 'Не вдалося завантажити чек ' + (index + 1) + '.';
+        placeholder.classList.add('is-error');
+      });
+    });
+    const links = (event.links || []).filter(url => typeof url === 'string' && /^https:\/\//.test(url));
+    links.forEach((url, index) => {
+      const link = document.createElement('a');
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.className = 'personal-day-receipt-link';
+      link.textContent = 'Відкрити чек ' + (index + 1) + ' ↗';
+      photos.append(link);
+    });
+    if (!receiptIds.length && !links.length) {
+      const empty = document.createElement('p');
+      empty.className = 'personal-day-detail-muted';
+      empty.textContent = 'Фото чеку ще не додано.';
+      photos.append(empty);
+    }
+  }
+  overlay.hidden = false;
+  document.body.classList.add('personal-day-dialog-open');
+  dialog.querySelector('.personal-day-dialog-close').focus();
+}
+document.addEventListener('keydown', event => {
+  const overlay = $('personal-day-dialog');
+  if (!overlay || overlay.hidden) return;
+  if (event.key === 'Escape') { closePersonalDayDialog(); return; }
+  if (event.key !== 'Tab') return;
+  const dialog = overlay.querySelector('.personal-day-dialog');
+  const focusable = [...dialog.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')];
+  if (!focusable.length) { event.preventDefault(); dialog.focus(); return; }
+  const first = focusable[0], last = focusable[focusable.length - 1];
+  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+});
+
 function renderPersonalDashboard(){
   const monthLabel=`${monthNames[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
   $('month-label-profile').textContent=monthLabel;
@@ -114,9 +276,12 @@ function renderPersonalDashboard(){
     const cell=document.createElement('div');
     cell.className='personal-day '+stateClass+(isHalf?' is-half-'+halfSide:'')+(isToday?' is-today':'');
     const description=isCleaning?'генеральне прибирання для всіх':isPersonalBanquet?'бенкет у вашу зміну':venue==='soho'?'зміна SOHO':venue==='supra'?'зміна SUPRA':isFull?'повна зміна':isHalf?'половина зміни':'немає зміни';
-    cell.setAttribute('aria-label',`${day} ${monthNames[month]}: ${description}${isToday?', сьогодні':''}`);
+    cell.setAttribute('aria-label',`${day} ${monthNames[month]}: ${description}${isToday?', сьогодні':''}, відкрити деталі дня`);
+    cell.setAttribute('role','button');
+    cell.tabIndex=0;
+    cell.addEventListener('click',()=>openPersonalDayDetails(day,employee,year,month,cell));
+    cell.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openPersonalDayDetails(day,employee,year,month,cell);}});
     const number=document.createElement('span');number.className='personal-day-number';number.textContent=String(day);cell.append(number);
-    
     chart.append(cell);
   }
 }
@@ -146,6 +311,7 @@ function renderOwnerSelfBinding() {
 }
 
 function closeAll() {
+  closePersonalDayDialog();
   document.querySelectorAll('.modal-overlay').forEach(node => { node.style.display = 'none'; });
   pendingAction = null; currentEditEmpId = null; currentEditDay = null; currentSettingsDay = null; currentReceiptDay = null;
 }
