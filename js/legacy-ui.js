@@ -68,7 +68,7 @@ function focusNotificationDay(day,endDay=day,days=null) {
   clearTimeout(notificationFocusTimer);
   notificationFocusTimer=setTimeout(()=>nodes.forEach(node=>node.classList.remove('notification-focus')),4200);
 }
-window.showScheduleView=()=>{if($('schedule-view'))$('schedule-view').hidden=false;if($('personal-view'))$('personal-view').hidden=true;$('schedule-tab')?.setAttribute('aria-pressed','true');$('personal-tab')?.setAttribute('aria-pressed','false');document.body.classList.remove('personal-mode');};
+window.showScheduleView=()=>{closePersonalDayDialog();if($('schedule-view'))$('schedule-view').hidden=false;if($('personal-view'))$('personal-view').hidden=true;$('schedule-tab')?.setAttribute('aria-pressed','true');$('personal-tab')?.setAttribute('aria-pressed','false');document.body.classList.remove('personal-mode');};
 window.showPersonalView=()=>{if($('schedule-view'))$('schedule-view').hidden=true;if($('personal-view'))$('personal-view').hidden=false;$('schedule-tab')?.setAttribute('aria-pressed','false');$('personal-tab')?.setAttribute('aria-pressed','true');document.body.classList.add('personal-mode');renderPersonalDashboard();};
 
 let personalDayDialogReturnFocus = null;
@@ -220,7 +220,16 @@ function openPersonalDayDetails(day, employee, year, month, trigger) {
   dialog.querySelector('.personal-day-dialog-close').focus();
 }
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') closePersonalDayDialog();
+  const overlay = $('personal-day-dialog');
+  if (!overlay || overlay.hidden) return;
+  if (event.key === 'Escape') { closePersonalDayDialog(); return; }
+  if (event.key !== 'Tab') return;
+  const dialog = overlay.querySelector('.personal-day-dialog');
+  const focusable = [...dialog.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')];
+  if (!focusable.length) { event.preventDefault(); dialog.focus(); return; }
+  const first = focusable[0], last = focusable[focusable.length - 1];
+  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
 });
 
 function renderPersonalDashboard(){
@@ -302,6 +311,7 @@ function renderOwnerSelfBinding() {
 }
 
 function closeAll() {
+  closePersonalDayDialog();
   document.querySelectorAll('.modal-overlay').forEach(node => { node.style.display = 'none'; });
   pendingAction = null; currentEditEmpId = null; currentEditDay = null; currentSettingsDay = null; currentReceiptDay = null;
 }
