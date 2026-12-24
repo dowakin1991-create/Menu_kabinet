@@ -955,7 +955,7 @@ function dayHeaderMarkup(day, dayIndex, thClass, duty, banquetLabel, clickHandle
             if (isToday) thClass += ' current-day-th';
             if (isBanquet) thClass += ' event-day-th';
             if (isBanquet) thClass += dayEvent.type==='cleaning' ? ' cleaning-th' : ' banquet-th';
-            else if (activeColDay === i) thClass += ' highlight-col';
+            else if ((isBanquet && dayEvent.type !== 'cleaning') || activeColDay === i) thClass += ' highlight-col';
             
             let banquetLabel = isBanquet ? `<span class="${dayEvent.type==='cleaning'?'cleaning-label':'banquet-label'}" title="${dayEvent.type==='cleaning'?'Генеральне прибирання':'Бенкет'}">${dayEvent.type==='cleaning'?'ГЕН.':'БЕНК.'}</span>` : '';
 
@@ -985,8 +985,10 @@ function dayHeaderMarkup(day, dayIndex, thClass, duty, banquetLabel, clickHandle
                     let tdClass = isWeekend ? 'weekend' : '';
                     if (isToday) tdClass += ' current-day-td';
                     if (isToday && isLastRow) tdClass += ' current-day-td-bottom';
-                    if (isBanquet) tdClass += banquets[day].type==='cleaning' ? ' cleaning-td' : ' banquet-td';
-                    else if (activeColDay === day) tdClass += ' highlight-col';
+                    if (isBanquet) {
+                        tdClass += banquets[day].type==='cleaning' ? ' cleaning-td' : ' banquet-td';
+                        if (banquets[day].type !== 'cleaning' || activeColDay === day) tdClass += ' highlight-col';
+                    } else if (activeColDay === day) tdClass += ' highlight-col';
 
                     let content = '';
                     if(emp.shifts.includes(day)) content = '<span class="shift-icon shift-full"></span>';
@@ -1033,7 +1035,7 @@ function dayHeaderMarkup(day, dayIndex, thClass, duty, banquetLabel, clickHandle
             if (isToday) thClass += ' current-day-th';
             if (isBanquet) thClass += ' event-day-th';
             if (isBanquet) thClass += dayEvent.type==='cleaning' ? ' cleaning-th' : ' banquet-th';
-            else if (activeColDay === i) thClass += ' highlight-col';
+            else if ((isBanquet && dayEvent.type !== 'cleaning') || activeColDay === i) thClass += ' highlight-col';
             
             let banquetLabel = isBanquet ? `<span class="${dayEvent.type==='cleaning'?'cleaning-label':'banquet-label'}" title="${dayEvent.type==='cleaning'?'Генеральне прибирання':'Бенкет'}">${dayEvent.type==='cleaning'?'ГЕН.':'БЕНК.'}</span>` : '';
 
@@ -1072,8 +1074,10 @@ function dayHeaderMarkup(day, dayIndex, thClass, duty, banquetLabel, clickHandle
                     let tdClass = isWeekend ? 'weekend' : '';
                     if (isToday) tdClass += ' current-day-td';
                     if (isToday && isLastRow) tdClass += ' current-day-td-bottom';
-                    if (isBanquet) tdClass += banquets[day].type==='cleaning' ? ' cleaning-td' : ' banquet-td';
-                    else if (activeColDay === day) tdClass += ' highlight-col';
+                    if (isBanquet) {
+                        tdClass += banquets[day].type==='cleaning' ? ' cleaning-td' : ' banquet-td';
+                        if (banquets[day].type !== 'cleaning' || activeColDay === day) tdClass += ' highlight-col';
+                    } else if (activeColDay === day) tdClass += ' highlight-col';
 
                     let content = '';
                     if(emp.shifts.includes(day)) content = '<span class="shift-icon shift-full"></span>';

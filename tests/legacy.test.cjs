@@ -77,7 +77,7 @@ test('compact event badges fit schedule cells and new-schedule dropdown is remov
  assert.match(ui,/await notifyTeamEvent\(month,oldType==='cleaning'\?'cancel-cleaning':'cancel-banquet'/);
  for(const html of [admin,viewer]) assert.ok(html.includes('event-labels.css?v=20261211.2'));
  assert.ok(admin.includes('js/legacy-ui.js?v=20261220.dutyicons1'));
- assert.ok(viewer.includes('js/legacy-ui.js?v=20261223.personal-day-details1'));
+ assert.ok(viewer.includes('js/legacy-ui.js?v=20261224.ui1'));
  assert.match(css,/max-width:calc\(100% - 2px\)/);
  assert.match(css,/white-space:nowrap/);
 });
@@ -176,5 +176,5 @@ test('personal calendar days open a separate details dialog with coworker and ba
  assert.match(ui,/personalDayDialogTicket/);
  assert.match(css,/backdrop-filter:blur\(13px\)/);
  assert.match(css,/\.personal-day-dialog-close/);
- assert.match(viewer,/js\/legacy-ui\.js\?v=20261223\.personal-day-details1/);
+ assert.match(viewer,/js\/legacy-ui\.js\?v=20261224\.ui1/);
 });
