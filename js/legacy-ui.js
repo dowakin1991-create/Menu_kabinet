@@ -9,10 +9,10 @@ import { dutyName as getDutyName, shiftCount, toast } from './ui.js?v=20261220.d
 import { withBusy, recordChange, changeJournal, clearChangeJournal } from './session.js?v=20261017.4';
 import { compressReceipt } from './receipts.js?v=20261015.2';
 import { exportHalfMonth as exportPNG } from './export.js?v=20261110.supra';
-import { initScheduleLayout } from './schedule-layout.js?v=20261221.adaptive-viewport1';
+import { initScheduleLayout } from './schedule-layout.js?v=20261221.adaptive-viewport1';\nimport { initSeasonalThemes } from './seasonal.js?v=20261224.1';
 
 // Keep the page controls unchanged; only the schedule surface adapts to the visible viewport.
-initScheduleLayout();
+initScheduleLayout();\ninitSeasonalThemes();
 
 function renderRoleBadge(user) {
   const badge = document.getElementById('role-badge');
@@ -985,7 +985,7 @@ function dayHeaderMarkup(day, dayIndex, thClass, duty, banquetLabel, clickHandle
                     let tdClass = isWeekend ? 'weekend' : '';
                     if (isToday) tdClass += ' current-day-td';
                     if (isToday && isLastRow) tdClass += ' current-day-td-bottom';
-                    if (isBanquet) tdClass += banquets[day].type==='cleaning' ? ' cleaning-td' : ' banquet-td';
+                    if (isBanquet) tdClass += (banquets[day].type==='cleaning' ? ' cleaning-td' : ' banquet-td') + (isLastRow && banquets[day].type!=='cleaning' ? ' banquet-td-bottom' : '');
                     else if (activeColDay === day) tdClass += ' highlight-col';
 
                     let content = '';
