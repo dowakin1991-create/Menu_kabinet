@@ -488,3 +488,20 @@ body.personal-day-dialog-open { overflow:hidden; }
   .personal-day-detail-card { padding:13px; border-radius:16px; }
 }
 @media (prefers-reduced-motion:reduce) { .personal-day-dialog-overlay { animation:none; } }
+
+/* Screenshot-aligned schedule and brand refinements. */
+body[data-page="index"] { --brand-primary:#32818b; --k-teal-a:var(--brand-primary); --k-teal-b:#3c929b; }
+body[data-page="index"] .worker-tabs button[aria-pressed="true"] { background:linear-gradient(180deg,#3b929b,var(--brand-primary)); }
+body[data-page="index"] .personal-total > strong { background:var(--brand-primary); }
+body[data-page="index"] .personal-day.is-full,body[data-page="index"] .personal-day.is-half,body[data-page="index"] .personal-day.is-half-first,body[data-page="index"] .personal-day.is-half-second { background:var(--brand-primary) !important; }
+body[data-page="index"] #schedule-view #schedule th:first-child,body[data-page="index"] #schedule-view #schedule td:first-child { z-index:30 !important;position:sticky;left:0;padding-left:15px !important;background:var(--k-name,#e9f1f3) !important;background-clip:padding-box;isolation:isolate;clip-path:inset(0 round 13px);box-shadow:8px 0 12px rgba(8,18,24,.13) !important; }
+body[data-page="index"] #schedule-view #schedule th:first-child { background:var(--k-card,#fff) !important; }
+body[data-page="index"] #schedule-view #schedule th.banquet-th,body[data-page="index"] #schedule-view #schedule td.banquet-td { position:relative; }
+body[data-page="index"] #schedule-view #schedule th.banquet-th::after,body[data-page="index"] #schedule-view #schedule td.banquet-td::after { content:"";position:absolute;inset:-5px 0;z-index:12;box-sizing:border-box;border-left:2px solid #d99a22;border-right:2px solid #d99a22;pointer-events:none; }
+body[data-page="index"] #schedule-view #schedule th.banquet-th::after { inset:-5px 0 -5px;border-top:2px solid #d99a22;border-radius:14px 14px 0 0; }
+body[data-page="index"] #schedule-view #schedule td.banquet-td-bottom::after { inset:-5px 0 0;border-bottom:2px solid #d99a22;border-radius:0 0 14px 14px; }
+body[data-page="index"] #schedule-view #schedule th.current-day-th.banquet-th::after { border-color:#d99a22;box-shadow:inset 0 0 0 1px rgba(239,83,80,.65); }
+body[data-page="index"] .worker-tabs button,body[data-page="index"] .personal-day,body[data-page="index"] .nav-btn,body[data-page="index"] button,body[data-page="index"] select { transition:transform 150ms cubic-bezier(.2,.8,.2,1),opacity 150ms ease; }
+body[data-page="index"] button:active,body[data-page="index"] .personal-day:active,body[data-page="index"] .nav-btn:active { transform:scale(.97); }
+@media (min-device-refresh-rate:120hz) { body[data-page="index"] .worker-tabs button,body[data-page="index"] .personal-day,body[data-page="index"] button { transition-duration:110ms; } }
+@media (prefers-reduced-motion:reduce) { body[data-page="index"] *,body[data-page="index"] *::before,body[data-page="index"] *::after { scroll-behavior:auto !important;animation-duration:.01ms !important;transition-duration:.01ms !important; } }
