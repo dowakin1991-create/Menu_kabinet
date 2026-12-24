@@ -12,7 +12,7 @@ test('all original static interface IDs and entire original CSS are retained on 
 });
 function setup(){
  const elements={};const el=id=>elements[id]??={innerHTML:'',textContent:'',value:'',style:{},addEventListener(){},querySelector:()=>({textContent:''})};
- const context={initPush:()=>{},initOwnerPanel:()=>{},initUserDirectory:()=>{},installOwnerSelfBinding:()=>{},initScheduleLayout:()=>{},console,document:{body:{dataset:{page:'admin'}},getElementById:el,querySelector:()=>({scrollLeft:0}),querySelectorAll:()=>[],addEventListener(){}},watchAuth:()=>{},withBusy:fn=>fn,setTimeout:()=>{},getDutyName:()=> 'Столи',monthId:()=> '2026-10',isAdmin:()=>true};context.window=context;
+ const context={initPush:()=>{},initOwnerPanel:()=>{},initUserDirectory:()=>{},installOwnerSelfBinding:()=>{},initScheduleLayout:()=>{},initSeasonalThemes:()=>{},console,document:{body:{dataset:{page:'admin'}},getElementById:el,querySelector:()=>({scrollLeft:0}),querySelectorAll:()=>[],addEventListener(){}},watchAuth:()=>{},withBusy:fn=>fn,setTimeout:()=>{},getDutyName:()=> 'Столи',monthId:()=> '2026-10',isAdmin:()=>true};context.window=context;
  vm.createContext(context);vm.runInContext(source,context);return {context,elements,run:s=>vm.runInContext(s,context)};
 }
 test('all original inline handlers resolve, including the previously broken pencil',()=>{
