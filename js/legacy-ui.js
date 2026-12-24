@@ -9,10 +9,12 @@ import { dutyName as getDutyName, shiftCount, toast } from './ui.js?v=20261220.d
 import { withBusy, recordChange, changeJournal, clearChangeJournal } from './session.js?v=20261017.4';
 import { compressReceipt } from './receipts.js?v=20261015.2';
 import { exportHalfMonth as exportPNG } from './export.js?v=20261110.supra';
-import { initScheduleLayout } from './schedule-layout.js?v=20261221.adaptive-viewport1';\nimport { initSeasonalThemes } from './seasonal.js?v=20261224.1';
+import { initScheduleLayout } from './schedule-layout.js?v=20261221.adaptive-viewport1';
+import { initSeasonalThemes } from './seasonal.js?v=20261224.1';
 
 // Keep the page controls unchanged; only the schedule surface adapts to the visible viewport.
-initScheduleLayout();\ninitSeasonalThemes();
+initScheduleLayout();
+initSeasonalThemes();
 
 function renderRoleBadge(user) {
   const badge = document.getElementById('role-badge');
@@ -566,7 +568,9 @@ window.addEmployee = action(async () => {
 });
 window.triggerEditName = action(async () => {
   const emp = findEmployee(currentEditEmpId); if (!admin || !emp) return;
-  const name = prompt(`Редагування: ${emp.name}\n\nВведіть нове ім’я:`,emp.name)?.trim();
+  const name = prompt(`Редагування: ${emp.name}
+
+Введіть нове ім’я:`,emp.name)?.trim();
   if (!name || name === emp.name) return;
   if (name.length > 80) throw new Error('Ім’я має містити до 80 символів.');
   const id = emp.id;
