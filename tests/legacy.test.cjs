@@ -176,7 +176,7 @@ test('personal calendar days open a separate details dialog with coworker and ba
  assert.match(ui,/personalDayDialogTicket/);
  assert.match(css,/backdrop-filter:blur\(13px\)/);
  assert.match(css,/\.personal-day-dialog-close/);
- assert.match(viewer,/js\/legacy-ui\.js\?v=20261223\.personal-day-details1/);
+ assert.match(viewer,/js\/legacy-ui\.js\?v=20261224\.seasonal1/);
 });
 
 test('season themes include automatic calendar dates, manual override and isolated decorative layer',()=>{
