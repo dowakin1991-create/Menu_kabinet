@@ -12,7 +12,7 @@ test('all original static interface IDs and entire original CSS are retained on 
 });
 function setup(){
  const elements={};const el=id=>elements[id]??={innerHTML:'',textContent:'',value:'',style:{},addEventListener(){},querySelector:()=>({textContent:''})};
- const context={initPush:()=>{},initOwnerPanel:()=>{},initUserDirectory:()=>{},installOwnerSelfBinding:()=>{},initScheduleLayout:()=>{},initSeasonalThemes:()=>{},console,document:{body:{dataset:{page:'admin'}},getElementById:el,querySelector:()=>({scrollLeft:0}),querySelectorAll:()=>[],addEventListener(){}},watchAuth:()=>{},withBusy:fn=>fn,setTimeout:()=>{},getDutyName:()=> 'Столи',monthId:()=> '2026-10',isAdmin:()=>true};context.window=context;
+ const context={initPush:()=>{},initOwnerPanel:()=>{},initUserDirectory:()=>{},installOwnerSelfBinding:()=>{},initScheduleLayout:()=>{},console,document:{body:{dataset:{page:'admin'}},getElementById:el,querySelector:()=>({scrollLeft:0}),querySelectorAll:()=>[],addEventListener(){}},watchAuth:()=>{},withBusy:fn=>fn,setTimeout:()=>{},getDutyName:()=> 'Столи',monthId:()=> '2026-10',isAdmin:()=>true};context.window=context;
  vm.createContext(context);vm.runInContext(source,context);return {context,elements,run:s=>vm.runInContext(s,context)};
 }
 test('all original inline handlers resolve, including the previously broken pencil',()=>{
@@ -77,7 +77,7 @@ test('compact event badges fit schedule cells and new-schedule dropdown is remov
  assert.match(ui,/await notifyTeamEvent\(month,oldType==='cleaning'\?'cancel-cleaning':'cancel-banquet'/);
  for(const html of [admin,viewer]) assert.ok(html.includes('event-labels.css?v=20261211.2'));
  assert.ok(admin.includes('js/legacy-ui.js?v=20261220.dutyicons1'));
- assert.ok(viewer.includes('js/legacy-ui.js?v=20261224.seasonal1'));
+ assert.ok(viewer.includes('js/legacy-ui.js?v=20261223.personal-day-details1'));
  assert.match(css,/max-width:calc\(100% - 2px\)/);
  assert.match(css,/white-space:nowrap/);
 });
@@ -176,15 +176,5 @@ test('personal calendar days open a separate details dialog with coworker and ba
  assert.match(ui,/personalDayDialogTicket/);
  assert.match(css,/backdrop-filter:blur\(13px\)/);
  assert.match(css,/\.personal-day-dialog-close/);
- assert.match(viewer,/js\/legacy-ui\.js\?v=20261224\.seasonal1/);
-});
-
-test('season themes include automatic calendar dates, manual override and isolated decorative layer',()=>{
- const js=fs.readFileSync(path.join(root,'js/seasonal.js'),'utf8'),css=fs.readFileSync(path.join(root,'assets/seasonal.css'),'utf8'),html=fs.readFileSync(path.join(root,'index.html'),'utf8');
- assert.match(js,/gregorianEaster/);assert.match(js,/orthodoxEaster/);assert.match(js,/Math\.abs\(dayDistance\(now,e\)\)<=3/);assert.match(js,/kabinet-season-theme/);
- assert.match(html,/Авто \(за календарем\)/);assert.match(html,/season-theme-select/);assert.match(css,/pointer-events:none/);assert.match(css,/prefers-reduced-motion/);
-});
-test('banquet highlight forms one outline through the last banquet cell and sticky names stay opaque',()=>{
- const js=fs.readFileSync(path.join(root,'js/legacy-ui.js'),'utf8'),css=fs.readFileSync(path.join(root,'assets/redesign.css'),'utf8');
- assert.match(js,/banquet-td-bottom/);assert.match(css,/th\.banquet-th::after/);assert.match(css,/td\.banquet-td-bottom::after/);assert.match(css,/padding-left:15px/);
+ assert.match(viewer,/js\/legacy-ui\.js\?v=20261223\.personal-day-details1/);
 });
