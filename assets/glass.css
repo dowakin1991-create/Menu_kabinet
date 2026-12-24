@@ -684,3 +684,11 @@ body:not(.personal-mode) #schedule-view .hint-legend { display:none !important; 
     border-color:#3b4a5a !important;
   }
 }
+
+@media (prefers-color-scheme:dark) {
+ body:not([data-theme="light"]) { background:#080c10 !important;background-image:none !important;color:#e8eef5; }
+ body:not([data-theme="light"]) header,body:not([data-theme="light"]) .account-panel,body:not([data-theme="light"]) .personal-card,body:not([data-theme="light"]) .table-wrapper { background:#151d24 !important;border-color:rgba(255,255,255,.08) !important; }
+ body:not([data-theme="light"]) .personal-day,body:not([data-theme="light"]) #schedule-view #schedule td:not(.current-day-td):not(.banquet-td) { background-color:#1c252e !important;border-color:rgba(255,255,255,.08) !important; }
+ body:not([data-theme="light"]) #schedule-view #schedule th:first-child,body:not([data-theme="light"]) #schedule-view #schedule td:first-child { background:#151d24 !important;z-index:30 !important;padding-left:15px !important;clip-path:inset(0 round 13px); }
+ body:not([data-theme="light"]) .personal-day.is-full,body:not([data-theme="light"]) .personal-day.is-half,body:not([data-theme="light"]) .personal-day.is-half-first,body:not([data-theme="light"]) .personal-day.is-half-second { background:#32818b !important; }
+}

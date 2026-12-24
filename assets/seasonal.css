@@ -1,0 +1,15 @@
+#seasonal-effects{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict}#seasonal-effects:before,#seasonal-effects:after{content:"";position:absolute;inset:-12%;pointer-events:none;opacity:0}.container{position:relative;z-index:1}
+#seasonal-effects[data-theme="christmas"]:before{opacity:.34;background-image:radial-gradient(circle,#fff 1.2px,transparent 1.8px),radial-gradient(circle,rgba(255,255,255,.8) 1px,transparent 1.7px);background-size:74px 74px,113px 113px;background-position:0 0,32px 24px;animation:season-fall 18s linear infinite}
+#seasonal-effects[data-theme="christmas"]:after{inset:0 0 auto;height:7px;opacity:.72;background:radial-gradient(circle at 8px 4px,#f5d98a 2px,transparent 3px) 0 0/32px 8px repeat-x}
+#seasonal-effects[data-theme="valentines"]{background:radial-gradient(ellipse at 50% 0,rgba(197,47,100,.08),transparent 55%)}
+.season-heart{position:absolute;left:var(--x);bottom:-8vh;color:rgba(208,65,115,.32);font-size:clamp(18px,3vw,30px);animation:season-float 13s ease-in-out var(--delay) infinite}
+#seasonal-effects[data-theme="easter"]:before{opacity:.22;background:radial-gradient(ellipse 5px 13px at 10% 14%,#d5a6bd 0 60%,transparent 66%),radial-gradient(ellipse 5px 13px at 82% 26%,#a5c6a0 0 60%,transparent 66%),radial-gradient(ellipse 4px 11px at 94% 72%,#e7c98b 0 60%,transparent 66%)}
+#seasonal-effects[data-theme="halloween"]{background:radial-gradient(ellipse at 0 0,rgba(235,127,35,.08),transparent 34%),radial-gradient(ellipse at 100% 0,rgba(120,75,180,.09),transparent 35%)}
+#seasonal-effects[data-theme="halloween"]:before{inset:0;opacity:.25;background:linear-gradient(135deg,transparent 0 8%,rgba(180,180,190,.4) 8.2% 8.5%,transparent 8.7%) top left/100px 100px no-repeat,radial-gradient(circle at 0 0,transparent 0 44px,rgba(180,180,190,.4) 45px 46px,transparent 47px)}
+@keyframes season-fall{to{transform:translate3d(3%,18%,0)}}@keyframes season-float{0%{transform:translate3d(0,0,0) rotate(-8deg);opacity:0}15%{opacity:.7}85%{opacity:.6}100%{transform:translate3d(-18px,-115vh,0) rotate(18deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){#seasonal-effects *,#seasonal-effects:before,#seasonal-effects:after{animation:none!important}}
+.season-theme-setting{margin:12px 0;padding:12px;border:1px solid var(--k-line,#dbe5ea);border-radius:15px;background:var(--k-card-soft,#fff)}
+.season-theme-setting label{display:block;margin-bottom:7px;color:var(--k-text,#14303b);font-size:13px;font-weight:800}
+.season-theme-setting select{width:100%;min-height:42px;padding:8px 10px;border:1px solid var(--k-line,#dbe5ea);border-radius:11px;background:var(--k-card,#fff);color:var(--k-text,#14303b);font:inherit}
+.season-theme-hint{margin:7px 0 0;color:var(--k-muted,#62768a);font-size:11px}
+@media(prefers-color-scheme:dark){.season-theme-setting{background:#151d24;border-color:rgba(255,255,255,.08)}}
